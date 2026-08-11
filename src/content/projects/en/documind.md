@@ -1,28 +1,30 @@
 ---
 title: "DocuMind"
-description: "Local offline Artificial Intelligence system that enables natural language interaction and querying of PDF document collections with total privacy."
+description: "Local AI system to query and analyze PDF document collections using natural language via Retrieval-Augmented Generation (RAG) architecture without sending data to third-party servers."
 image:
-  url: "/images/projects/documind.png"
-  alt: "DocuMind Interface"
+  url: "/images/projects/documind.webp"
+  alt: "DocuMind RAG AI Platform"
+website: ""
 github: "https://github.com/Medalcode/DocuMind"
-pubDate: 2026-03-15
+pubDate: 2026-01-15
 languages:
   - python
   - ai
-  - linux
+  - rag
+  - docker
 ---
 
-# DocuMind — Your Local Document Assistant
+# DocuMind — Private Document Intelligence & Local RAG
 
-**DocuMind** is an advanced Retrieval-Augmented Generation (RAG) system engineered for maximum corporate and personal privacy. It runs 100% offline using Large Language Models (LLMs) served locally via Ollama.
+DocuMind is an Artificial Intelligence system engineered to process, index, and query complex PDF document collections using **Retrieval-Augmented Generation (RAG)** in a completely local and private environment.
 
 ## Key Features
 
-- **Absolute Privacy (Offline First)**: No data ever leaves your machine. PDF parsing, embedding generation, and inference happen entirely on bare metal.
-- **Advanced RAG Pipeline**: Ingests complex PDFs, performs intelligent semantic chunking, and generates highly accurate vector embeddings.
-- **Inference Optimization**: Designed to run on consumer hardware by utilizing model quantization and local GPU acceleration integrations.
-- **Semantic Search & Chat**: Natural chat interface to "talk" to your technical manuals, legal contracts, or books and retrieve exact citations.
+- **🔒 Total Data Privacy**: Local embeddings processing without exposing documents to third-party APIs.
+- **⚡ High-Efficiency Vector Search**: Hierarchical indexing with FAISS / ChromaDB for sub-second responses.
+- **🤖 Natural Language Queries**: Direct conversational interface for precise extraction of clauses, technical data, and metrics.
+- **🐳 Containerized Deployment**: Reproducible setup with Docker and Docker Compose for local or private cloud servers.
 
-## Tech Stack
+## Technologies
 
-Built entirely in **Python** leveraging **LangChain / LlamaIndex**, a local vector store (ChromaDB / FAISS), and **Ollama** for model serving (e.g., Llama 3).
+Built with **Python**, **LangChain / LlamaIndex**, **FastAPI**, **FAISS**, and **Docker**.

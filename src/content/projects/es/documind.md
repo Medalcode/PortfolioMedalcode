@@ -1,28 +1,30 @@
 ---
 title: "DocuMind"
-description: "Sistema de Inteligencia Artificial local offline que permite interactuar y consultar colecciones de documentos PDF usando lenguaje natural con privacidad total."
+description: "Sistema de Inteligencia Artificial local para consultar y analizar colecciones de documentos PDF en lenguaje natural mediante arquitectura RAG (Retrieval-Augmented Generation) sin enviar datos a servidores externos."
 image:
-  url: "/images/projects/documind.png"
-  alt: "DocuMind Interface"
+  url: "/images/projects/documind.webp"
+  alt: "DocuMind RAG AI Platform"
+website: ""
 github: "https://github.com/Medalcode/DocuMind"
-pubDate: 2026-03-15
+pubDate: 2026-01-15
 languages:
   - python
   - ai
-  - linux
+  - rag
+  - docker
 ---
 
-# DocuMind — Tu Asistente Local de Documentos
+# DocuMind — Inteligencia Documental Privada & RAG Local
 
-**DocuMind** es un sistema avanzado de Retrieval-Augmented Generation (RAG) diseñado para la máxima privacidad corporativa y personal. Funciona 100% offline utilizando Modelos de Lenguaje Grandes (LLMs) ejecutados localmente a través de Ollama.
+DocuMind es un sistema de Inteligencia Artificial diseñado para procesar, indexar y consultar colecciones complejas de documentos PDF utilizando **Retrieval-Augmented Generation (RAG)** de forma completamente local y privada.
 
-## Características Clave
+## Características Principales
 
-- **Privacidad Absoluta (Offline First)**: Ningún dato sale de tu máquina. El análisis de PDFs, embeddings y generación de respuestas ocurren localmente.
-- **RAG Avanzado**: Ingesta documentos PDF complejos, extrae el texto, lo fragmenta inteligentemente y genera embeddings vectoriales precisos.
-- **Optimización de Inferencia**: Capaz de ejecutarse en hardware de consumo moderado al utilizar cuantización de modelos e integración con aceleración de GPU local.
-- **Búsqueda Semántica**: Interfaz de chat natural para "hablar" con tus manuales, contratos o libros técnicos y obtener citas exactas.
+- **🔒 Privacidad Total de Datos**: Procesamiento de embeddings en local sin exponer documentos a APIs externas de terceros.
+- **⚡ Búsqueda Vectorial de Alta Eficiencia**: Indexación jerárquica con FAISS / ChromaDB para respuestas en milisegundos.
+- **🤖 Consultas en Lenguaje Natural**: Interfaz conversacional directa para extracción precisa de cláusulas, datos técnicos y métricas.
+- **🐳 Despliegue en Contenedores**: Configuración reproducible con Docker y Docker Compose para servidores locales o nube privada.
 
-## Arquitectura y Stack
+## Tecnologías
 
-Construido íntegramente en **Python** aprovechando ecosistemas como **LangChain / LlamaIndex**, base de datos vectorial local (ChromaDB / FAISS) y **Ollama** para el despliegue del modelo (ej. Llama 3).
+Construido con **Python**, **LangChain / LlamaIndex**, **FastAPI**, **FAISS** y **Docker**.
