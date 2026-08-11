@@ -1,6 +1,6 @@
 {
   "include": [".astro/types.d.ts", "src/**/*"],
-  "exclude": ["dist"],
+  "exclude": ["dist", "src/test/e2e"],
   "compilerOptions": {
     "strict": true,
     "noUnusedLocals": true,

@@ -29,7 +29,8 @@ export default defineConfig({
         '**/*.spec.*',
       ],
     },
-    include: ['src/**/*.{test,spec}.{js,ts,jsx,tsx}'],
+    include: ['src/test/**/*.test.ts'],
+    exclude: ['node_modules', 'dist', 'src/test/e2e/**'],
   },
 });
 

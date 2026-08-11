@@ -1,0 +1,163 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  lang?: string;
+}
+
+const { lang = "es" } = Astro.props;
+
+const labels = {
+  es: {
+    title: "Grafo Interactivo de Habilidades & Arquitectura",
+    subtitle: "Visualización en vivo de relaciones entre tecnologías, experiencia y proyectos",
+    hint: "Haz clic o pasa el cursor sobre los nodos para inspeccionar las relaciones técnicas",
+  },
+  en: {
+    title: "Interactive Skill & Architecture Graph",
+    subtitle: "Live topology visualization of technologies, experience and projects",
+    hint: "Click or hover over nodes to inspect technical relationships",
+  },
+};
+
+const t = lang === "es" ? labels.es : labels.en;
+---
+
+<div class="w-full bg-linear-to-b from-zinc-900/90 to-zinc-950/90 border border-mint-500/30 rounded-2xl p-6 backdrop-blur-xl shadow-2xl my-8 reveal-on-scroll" data-skill-graph-root>
+  <div class="flex items-center justify-between border-b border-zinc-800 pb-4 mb-4">
+    <div class="flex items-center gap-3">
+      <div class="p-2 rounded-xl bg-mint-500/20 text-mint-400 border border-mint-500/30">
+        <Icon name="code" class="size-6" />
+      </div>
+      <div>
+        <h3 class="text-xl font-bold text-white font-outfit">{t.title}</h3>
+        <p class="text-xs text-zinc-400">{t.subtitle}</p>
+      </div>
+    </div>
+    <span class="px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-300 font-mono text-xs border border-blue-500/20">Canvas 2D Topology</span>
+  </div>
+
+  <p class="text-xs text-zinc-400 italic mb-4">{t.hint}</p>
+
+  <!-- Graph Canvas Container -->
+  <div class="relative w-full h-[360px] bg-zinc-950/80 border border-zinc-800/80 rounded-xl overflow-hidden flex items-center justify-center">
+    <canvas id="skill-graph-canvas" class="w-full h-full block cursor-pointer"></canvas>
+    <div id="graph-node-info" class="absolute bottom-3 left-3 bg-zinc-900/90 border border-mint-500/30 px-3.5 py-2 rounded-lg text-xs text-mint-300 font-mono hidden backdrop-blur-md">
+      Nodo seleccionado
+    </div>
+  </div>
+</div>
+
+<script>
+  const initSkillGraph = async () => {
+    const root = document.querySelector('[data-skill-graph-root]');
+    if (!root || root.hasAttribute('data-graph-init')) return;
+    root.setAttribute('data-graph-init', 'true');
+
+    const canvas = document.getElementById('skill-graph-canvas') as HTMLCanvasElement | null;
+    const infoBox = document.getElementById('graph-node-info');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    try {
+      const res = await fetch('/api/v1/graph.json');
+      const data = await res.json();
+      if (data.status !== 'success') return;
+
+      const rawNodes = data.nodes;
+      const rawEdges = data.edges;
+
+      let width = (canvas.width = canvas.parentElement?.clientWidth || 800);
+      let height = (canvas.height = canvas.parentElement?.clientHeight || 360);
+
+      window.addEventListener('resize', () => {
+        if (!canvas.parentElement) return;
+        width = canvas.width = canvas.parentElement.clientWidth;
+        height = canvas.height = canvas.parentElement.clientHeight;
+      });
+
+      // Map nodes with physics positions
+      const nodes = rawNodes.map((n: any, i: number) => {
+        const angle = (i / rawNodes.length) * 2 * Math.PI;
+        const radius = Math.min(width, height) * 0.35;
+        return {
+          ...n,
+          x: width / 2 + Math.cos(angle) * radius,
+          y: height / 2 + Math.sin(angle) * radius,
+          vx: 0,
+          vy: 0,
+          size: n.id === 'jonatthan' ? 18 : 12,
+          color: n.id === 'jonatthan' ? '#3b82f6' : n.group === 'data' ? '#38bdf8' : n.group === 'backend' ? '#a855f7' : n.group === 'devops' ? '#f59e0b' : '#10b981',
+        };
+      });
+
+      let hoveredNode: any = null;
+
+      const draw = () => {
+        ctx.clearRect(0, 0, width, height);
+
+        // Draw Edges
+        rawEdges.forEach((edge: any) => {
+          const s = nodes.find((n: any) => n.id === edge.source);
+          const tNode = nodes.find((n: any) => n.id === edge.target);
+          if (s && tNode) {
+            ctx.beginPath();
+            ctx.moveTo(s.x, s.y);
+            ctx.lineTo(tNode.x, tNode.y);
+            ctx.strokeStyle = 'rgba(59, 130, 246, 0.25)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          }
+        });
+
+        // Draw Nodes
+        nodes.forEach((node: any) => {
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, node.size, 0, 2 * Math.PI);
+          ctx.fillStyle = node.color;
+          ctx.shadowColor = node.color;
+          ctx.shadowBlur = hoveredNode === node ? 16 : 6;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+
+          // Draw Text Label
+          ctx.fillStyle = '#e4e4e7';
+          ctx.font = '11px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(node.label, node.x, node.y + node.size + 14);
+        });
+
+        requestAnimationFrame(draw);
+      };
+
+      draw();
+
+      // Hover interaction
+      canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+
+        hoveredNode = nodes.find((n: any) => {
+          const dx = mx - n.x;
+          const dy = my - n.y;
+          return Math.sqrt(dx * dx + dy * dy) <= n.size + 4;
+        });
+
+        if (hoveredNode && infoBox) {
+          infoBox.innerText = `${hoveredNode.label} (${hoveredNode.type.toUpperCase()})`;
+          infoBox.classList.remove('hidden');
+        } else if (infoBox) {
+          infoBox.classList.add('hidden');
+        }
+      });
+    } catch {
+      // Graceful fallback if API is not reached
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', initSkillGraph);
+  document.addEventListener('astro:page-load', initSkillGraph);
+</script>

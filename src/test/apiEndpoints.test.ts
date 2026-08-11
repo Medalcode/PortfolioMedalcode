@@ -3,8 +3,9 @@ import { GET as getProfile } from "../pages/api/v1/profile.json";
 import { GET as getSkills } from "../pages/api/v1/skills.json";
 import { GET as getTelemetry } from "../pages/api/v1/telemetry.json";
 import { POST as postAIChat } from "../pages/api/v1/ai-chat.json";
+import { GET as getGraph } from "../pages/api/v1/graph.json";
 
-describe("API Endpoints v1/v2 Contract Tests", () => {
+describe("API Endpoints v1/v2/v3 Contract Tests", () => {
   it("GET /api/v1/profile.json returns 200 OK and valid profile payload", async () => {
     const response = await getProfile();
     expect(response.status).toBe(200);
@@ -58,5 +59,16 @@ describe("API Endpoints v1/v2 Contract Tests", () => {
     expect(json.status).toBe("success");
     expect(json.answer).toContain("Soprole");
     expect(json.author).toBe("Jonatthan Medalla");
+  });
+
+  it("GET /api/v1/graph.json returns 200 OK and node-edge topology data", async () => {
+    const response = await getGraph();
+    expect(response.status).toBe(200);
+
+    const json = await response.json();
+    expect(json.status).toBe("success");
+    expect(Array.isArray(json.nodes)).toBe(true);
+    expect(Array.isArray(json.edges)).toBe(true);
+    expect(json.nodes.length).toBeGreaterThan(5);
   });
 });

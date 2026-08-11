@@ -6,6 +6,7 @@ import Contact from "@features/portfolio/components/Contact.astro";
 import ListProjects from "@features/portfolio/components/ListProjects.astro";
 import TelemetryDashboard from "@shared/components/ui/TelemetryDashboard.astro";
 import AIChatbot from "@shared/components/ui/AIChatbot.astro";
+import SkillGraph from "@shared/components/ui/SkillGraph.astro";
 import { getStaticData } from "@shared/utils/getStaticData";
 
 export async function getStaticPaths() {
@@ -26,6 +27,7 @@ const { pageTitle, pageDescription, OGImage } = await getStaticData(lang!);
   <div class="px-8 max-sm:px-4">
     <TelemetryDashboard lang={lang} />
     <AIChatbot lang={lang} />
+    <SkillGraph lang={lang} />
   </div>
   <Experience />
   <ListProjects />
