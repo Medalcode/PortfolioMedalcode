@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: PortfolioMedalcode Public REST API
   description: Official public API endpoints for Jonatthan Medalla (Medalcode) Portfolio Platform.
-  version: 1.0.0
+  version: 1.3.0
   contact:
     name: Jonatthan Medalla
     email: jonatthan.medalla@gmail.com
@@ -53,6 +53,79 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/Project'
+
+  /skills.json:
+    get:
+      summary: List all technical skills grouped by category
+      description: Returns skills categorized into Programming Languages, Frameworks, Data Analysis, Cloud & DevOps, and Tools.
+      responses:
+        '200':
+          description: Skills list retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  count:
+                    type: integer
+                    example: 14
+                  categories:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        category:
+                          type: string
+                        skills:
+                          type: array
+                          items:
+                            type: string
+
+  /experience.json:
+    get:
+      summary: Retrieve work experience and education timeline
+      description: Returns work history, Soprole internship achievements, and educational degrees.
+      responses:
+        '200':
+          description: Experience data retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  experienceCount:
+                    type: integer
+                    example: 3
+                  experience:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        title:
+                          type: string
+                        company:
+                          type: string
+                        date:
+                          type: string
+                        description:
+                          type: string
+                  education:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        degree:
+                          type: string
+                        institution:
+                          type: string
+                        period:
+                          type: string
 
 components:
   schemas:
