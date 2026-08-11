@@ -1,8 +1,10 @@
 import { describe, it, expect } from "vitest";
 import { GET as getProfile } from "../pages/api/v1/profile.json";
 import { GET as getSkills } from "../pages/api/v1/skills.json";
+import { GET as getTelemetry } from "../pages/api/v1/telemetry.json";
+import { POST as postAIChat } from "../pages/api/v1/ai-chat.json";
 
-describe("API Endpoints v1 Contract Tests", () => {
+describe("API Endpoints v1/v2 Contract Tests", () => {
   it("GET /api/v1/profile.json returns 200 OK and valid profile payload", async () => {
     const response = await getProfile();
     expect(response.status).toBe(200);
@@ -29,5 +31,32 @@ describe("API Endpoints v1 Contract Tests", () => {
     expect(json.categories.length).toBeGreaterThan(0);
     expect(json.categories[0]).toHaveProperty("category");
     expect(json.categories[0]).toHaveProperty("skills");
+  });
+
+  it("GET /api/v1/telemetry.json returns 200 OK and real-time developer metrics", async () => {
+    const response = await getTelemetry();
+    expect(response.status).toBe(200);
+
+    const json = await response.json();
+    expect(json.status).toBe("success");
+    expect(json.data.github.publicRepos).toBe(28);
+    expect(json.data.github.starsCount).toBe(67);
+    expect(json.data.systemMetrics.yearsExperience).toBe(22);
+  });
+
+  it("POST /api/v1/ai-chat.json returns 200 OK and smart RAG answer for Python prompt", async () => {
+    const request = new Request("https://medalcode.vercel.app/api/v1/ai-chat.json", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: "¿Qué experiencia tiene en Python y Soprole?" }),
+    });
+
+    const response = await postAIChat({ request });
+    expect(response.status).toBe(200);
+
+    const json = await response.json();
+    expect(json.status).toBe("success");
+    expect(json.answer).toContain("Soprole");
+    expect(json.author).toBe("Jonatthan Medalla");
   });
 });

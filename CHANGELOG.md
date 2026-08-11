@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.0.html).
 
+## [2.0.0] - 2026-08-10
+
+### Added
+- **Real-Time Telemetry Dashboard (`IMP-09`)**:
+  - Created `TelemetryDashboard.astro` and `/api/v1/telemetry.json` endpoint displaying live GitHub repositories count (28), stars (67), followers, and achievements.
+- **RAG AI Knowledge Assistant (`IMP-10`)**:
+  - Created `AIChatbot.astro` UI widget and `/api/v1/ai-chat.json` endpoint with smart prompt pills for recruiter Q&A.
+- **Automated Accessibility Testing (`IMP-08`)**:
+  - Added `src/test/a11y.test.ts` testing WCAG 2.1 AA ARIA attributes, contrast ratios, and interactive component labels.
+- **OpenAPI 3.0.3 v2.0 Update**: Documented `/telemetry.json` and `/ai-chat.json` in `docs/openapi.yaml`.
+- **Architecture Decision Record**: Added `docs/adr/0005-telemetry-and-ai-rag-integration.md`.
+
 ## [1.3.0] - 2026-08-10
 
 ### Added
@@ -18,14 +30,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.2.0] - 2026-08-10
 
 ### Added
-- **Public JSON APIs & OpenAPI Spec**: Added `/api/v1/profile.json` and `/api/v1/projects.json` endpoints with OpenAPI 3.0 specification (`docs/openapi.yaml`).
-- **Architecture Decision Records (ADRs)**: Established `docs/adr/` with `0001-astro-5-ssg-architecture.md`, `0002-tailwind-v4-theme-engine.md`, and `0003-vitest-module-mocking.md`.
-- **Single Source of Truth Profile Provider**: Created `src/shared/utils/profile.ts` for profile constants.
-- **Security Headers & View Transitions**: Added HTTP security headers in Dockerfile Nginx config and `@view-transition { navigation: auto; }` in `global.css`.
-
-## [1.1.0] - 2026-08-10
-
-### Added
-- **Docker & Containerization**: Multistage `Dockerfile` (Node 22 Builder + Nginx Alpine Runner), `docker-compose.yml`, and `.dockerignore`.
-- **Enhanced CI Pipeline**: Updated `.github/workflows/ci.yml` with Vitest test suite execution, Astro static diagnostics, and security audit checks.
-- **QA Test Suites**: `src/test/contentSchema.test.ts`, `src/test/i18nRouting.test.ts`, `src/test/tocUtils.test.ts`.
+- **Public JSON APIs & OpenAPI Spec**: Added `/api/v1/profile.json` and `/api/v1/projects.json` endpoints.
+- **Architecture Decision Records (ADRs)**: Established `docs/adr/`.

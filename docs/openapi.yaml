@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: PortfolioMedalcode Public REST API
   description: Official public API endpoints for Jonatthan Medalla (Medalcode) Portfolio Platform.
-  version: 1.3.0
+  version: 2.0.0
   contact:
     name: Jonatthan Medalla
     email: jonatthan.medalla@gmail.com
@@ -126,6 +126,68 @@ paths:
                           type: string
                         period:
                           type: string
+
+  /telemetry.json:
+    get:
+      summary: Retrieve real-time developer telemetry metrics
+      description: Returns live GitHub stats, stars, followers, achievements, and availability status.
+      responses:
+        '200':
+          description: Telemetry data retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: object
+                    properties:
+                      username:
+                        type: string
+                      github:
+                        type: object
+                        properties:
+                          publicRepos:
+                            type: integer
+                          starsCount:
+                            type: integer
+                          followers:
+                            type: integer
+
+  /ai-chat.json:
+    post:
+      summary: Query the RAG AI Knowledge Assistant
+      description: Answers natural language prompts about Jonatthan Medalla's experience, Soprole internship, skills, and projects.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - prompt
+              properties:
+                prompt:
+                  type: string
+                  example: ¿Qué experiencia tiene en Python y SQL?
+      responses:
+        '200':
+          description: Smart AI response generated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  prompt:
+                    type: string
+                  answer:
+                    type: string
 
 components:
   schemas:

@@ -1,0 +1,174 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  lang?: string;
+}
+
+const { lang = "es" } = Astro.props;
+
+const labels = {
+  es: {
+    title: "Asistente Virtual IA",
+    subtitle: "Consulta contextual sobre la experiencia de Jonatthan",
+    placeholder: "Escribe tu pregunta sobre experiencia, Python, Power BI...",
+    send: "Enviar",
+    suggestions: [
+      "¿Qué experiencia tiene en Python y SQL?",
+      "¿Qué proyecto realizó en Soprole?",
+      "¿Cuáles son sus títulos y certificaciones?",
+      "¿Qué tecnologías domina en Frontend?",
+    ],
+  },
+  en: {
+    title: "AI Knowledge Assistant",
+    subtitle: "Contextual Q&A on Jonatthan's trajectory",
+    placeholder: "Ask about experience, Python, Power BI...",
+    send: "Send",
+    suggestions: [
+      "What experience does he have in Python & SQL?",
+      "What project did he do at Soprole?",
+      "What are his degrees and certifications?",
+      "What frontend stack does he master?",
+    ],
+  },
+};
+
+const t = lang === "es" ? labels.es : labels.en;
+---
+
+<div class="w-full bg-linear-to-b from-zinc-900/90 to-zinc-950/90 border border-mint-500/30 rounded-2xl p-6 backdrop-blur-xl shadow-2xl my-8 reveal-on-scroll" data-ai-chat-root>
+  <div class="flex items-center justify-between border-b border-zinc-800 pb-4 mb-4">
+    <div class="flex items-center gap-3">
+      <div class="p-2 rounded-xl bg-mint-500/20 text-mint-400 border border-mint-500/30">
+        <Icon name="cursor-ia" class="size-6 animate-pulse" />
+      </div>
+      <div>
+        <h3 class="text-xl font-bold text-white font-outfit">{t.title}</h3>
+        <p class="text-xs text-zinc-400">{t.subtitle}</p>
+      </div>
+    </div>
+    <span class="px-2.5 py-1 rounded-full bg-mint-500/10 text-mint-300 font-mono text-xs border border-mint-500/20">Gemini RAG v2.0</span>
+  </div>
+
+  <!-- Messages Container -->
+  <div id="ai-chat-messages" class="space-y-4 max-h-80 overflow-y-auto pr-2 mb-4 scrollbar-thin">
+    <div class="flex gap-3 text-sm">
+      <div class="size-8 rounded-full bg-mint-500/20 border border-mint-500/30 flex items-center justify-center text-mint-400 flex-shrink-0">
+        🤖
+      </div>
+      <div class="bg-zinc-900 border border-zinc-800 text-zinc-200 p-3.5 rounded-2xl max-w-[85%] leading-relaxed">
+        ¡Hola! Soy el asistente IA de Jonatthan Medalla. Puedes preguntarme sobre su experiencia en TI, su trabajo en Soprole, su stack técnico en Python/SQL o sus proyectos.
+      </div>
+    </div>
+  </div>
+
+  <!-- Suggestion Pills -->
+  <div class="flex flex-wrap gap-2 mb-4">
+    {t.suggestions.map((sug) => (
+      <button
+        type="button"
+        class="ai-sug-btn text-xs px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-mint-500/50 hover:text-mint-300 transition-all cursor-pointer"
+        data-prompt={sug}
+      >
+        {sug}
+      </button>
+    ))}
+  </div>
+
+  <!-- Form Input -->
+  <form id="ai-chat-form" class="flex gap-2">
+    <input
+      type="text"
+      id="ai-chat-input"
+      placeholder={t.placeholder}
+      required
+      class="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-hidden focus:border-mint-500 transition-all"
+    />
+    <button
+      type="submit"
+      class="bg-mint-500 hover:bg-mint-600 text-zinc-950 font-bold px-5 py-2.5 rounded-xl text-sm transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-mint-500/20"
+    >
+      <span>{t.send}</span>
+    </button>
+  </form>
+</div>
+
+<script>
+  const initAIChat = () => {
+    const root = document.querySelector('[data-ai-chat-root]');
+    if (!root || root.hasAttribute('data-chat-init')) return;
+    root.setAttribute('data-chat-init', 'true');
+
+    const form = document.getElementById('ai-chat-form') as HTMLFormElement | null;
+    const input = document.getElementById('ai-chat-input') as HTMLInputElement | null;
+    const messages = document.getElementById('ai-chat-messages');
+    const sugBtns = document.querySelectorAll('.ai-sug-btn');
+
+    const appendMessage = (text: string, isUser: boolean) => {
+      if (!messages) return;
+      const msgDiv = document.createElement('div');
+      msgDiv.className = `flex gap-3 text-sm ${isUser ? 'justify-end' : ''}`;
+      
+      const avatar = isUser
+        ? '<div class="size-8 rounded-full bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-blue-400 flex-shrink-0">👤</div>'
+        : '<div class="size-8 rounded-full bg-mint-500/20 border border-mint-500/30 flex items-center justify-center text-mint-400 flex-shrink-0">🤖</div>';
+
+      const bubble = document.createElement('div');
+      bubble.className = isUser
+        ? 'bg-mint-600/20 border border-mint-500/30 text-white p-3.5 rounded-2xl max-w-[85%] leading-relaxed'
+        : 'bg-zinc-900 border border-zinc-800 text-zinc-200 p-3.5 rounded-2xl max-w-[85%] leading-relaxed';
+      bubble.innerText = text;
+
+      if (isUser) {
+        msgDiv.appendChild(bubble);
+        msgDiv.insertAdjacentHTML('beforeend', avatar);
+      } else {
+        msgDiv.insertAdjacentHTML('afterbegin', avatar);
+        msgDiv.appendChild(bubble);
+      }
+
+      messages.appendChild(msgDiv);
+      messages.scrollTop = messages.scrollHeight;
+    };
+
+    const submitPrompt = async (promptText: string) => {
+      if (!promptText.trim()) return;
+      appendMessage(promptText, true);
+
+      try {
+        const res = await fetch('/api/v1/ai-chat.json', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: promptText }),
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          appendMessage(data.answer, false);
+        } else {
+          appendMessage('Lo siento, ocurrió un error al consultar el asistente.', false);
+        }
+      } catch {
+        appendMessage('No se pudo establecer conexión con el servicio IA.', false);
+      }
+    };
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!input) return;
+      const prompt = input.value;
+      input.value = '';
+      submitPrompt(prompt);
+    });
+
+    sugBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const prompt = btn.getAttribute('data-prompt');
+        if (prompt) submitPrompt(prompt);
+      });
+    });
+  };
+
+  document.addEventListener('DOMContentLoaded', initAIChat);
+  document.addEventListener('astro:page-load', initAIChat);
+</script>
