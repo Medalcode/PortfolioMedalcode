@@ -1,9 +1,10 @@
 ---
-title: "DocuMind"
-description: "Sistema de Inteligencia Artificial local para consultar y analizar colecciones de documentos PDF en lenguaje natural mediante arquitectura RAG (Retrieval-Augmented Generation) sin enviar datos a servidores externos."
+title: "DocuMind RAG Analytics"
+description: "Sistema de Inteligencia de Datos y RAG local para la extracción, análisis conversacional y visualización de métricas estructuradas en documentos complejos."
 image:
   url: "/images/projects/documind.webp"
   alt: "DocuMind RAG AI Platform"
+category: "data"
 website: ""
 github: "https://github.com/Medalcode/DocuMind"
 pubDate: 2026-01-15
@@ -14,16 +15,15 @@ languages:
   - docker
 ---
 
-# DocuMind — Inteligencia Documental Privada & RAG Local
+# DocuMind — Inteligencia Documental & RAG Analytics
 
-DocuMind es un sistema de Inteligencia Artificial diseñado para procesar, indexar y consultar colecciones complejas de documentos PDF utilizando **Retrieval-Augmented Generation (RAG)** de forma completamente local y privada.
+DocuMind es una plataforma de analítica de datos e Inteligencia Artificial diseñada para procesar, indexar y extraer métricas cuantitativas y cualitativas de grandes volumenes de documentos PDF mediante **Retrieval-Augmented Generation (RAG)** de forma local.
 
 ## Características Principales
 
-- **🔒 Privacidad Total de Datos**: Procesamiento de embeddings en local sin exponer documentos a APIs externas de terceros.
-- **⚡ Búsqueda Vectorial de Alta Eficiencia**: Indexación jerárquica con FAISS / ChromaDB para respuestas en milisegundos.
-- **🤖 Consultas en Lenguaje Natural**: Interfaz conversacional directa para extracción precisa de cláusulas, datos técnicos y métricas.
-- **🐳 Despliegue en Contenedores**: Configuración reproducible con Docker y Docker Compose para servidores locales o nube privada.
+- **🔒 Analítica Privada de Datos**: Procesamiento de vectores sin enviar información confidencial a servidores externos.
+- **⚡ Extracción de Métricas Estructuradas**: Convierte tablas y reportes planos en datos JSON listos para análisis.
+- **🤖 Consultas Conversacionales**: Interfaz de lenguaje natural para explorar tendencias documentales.
 
 ## Tecnologías
 

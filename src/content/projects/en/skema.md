@@ -1,17 +1,18 @@
 ---
-title: "Skema"
+title: "Skema AI Engine"
 description: "AI-powered automation platform for intelligent triage, categorization, and routing of software requirements and engineering tickets."
 image:
   url: "/images/projects/skema.webp"
   alt: "Skema AI Requirements Engine"
+category: "software"
 website: ""
 github: "https://github.com/Medalcode/Skema"
 pubDate: 2026-02-01
 languages:
   - python
+  - fastapi
   - ai
   - automation
-  - api
 ---
 
 # Skema — Intelligent Software Requirements Triage

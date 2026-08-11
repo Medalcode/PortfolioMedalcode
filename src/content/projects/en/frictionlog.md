@@ -1,9 +1,10 @@
 ---
-title: "FrictionLog"
+title: "FrictionLog API"
 description: "Lightweight API and AI analytics dashboard to capture, analyze, and prioritize operational friction points and developer workflow pain points."
 image:
   url: "/images/projects/frictionlog.webp"
   alt: "FrictionLog Analytics Platform"
+category: "software"
 website: ""
 github: "https://github.com/Medalcode/FrictionLog"
 pubDate: 2026-02-10

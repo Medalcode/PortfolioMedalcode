@@ -1,9 +1,10 @@
 ---
-title: "TheMutation"
+title: "TheMutation Engine"
 description: "Servicio backend desacoplado diseñado para refinar, estructurar y humanizar salidas de texto generadas por modelos de lenguaje de gran escala (LLMs)."
 image:
   url: "/images/projects/themutation.webp"
   alt: "TheMutation LLM Engine"
+category: "software"
 website: ""
 github: "https://github.com/Medalcode/TheMutation"
 pubDate: 2026-01-10

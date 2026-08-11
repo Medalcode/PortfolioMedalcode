@@ -67,6 +67,7 @@ const projectsCollection = defineCollection({
       url: z.string(),
       alt: z.string(),
     }),
+    category: z.enum(["software", "data", "security"]).optional().default("software"),
     website: z.string().optional(),
     github: z.string().url().optional(),
     pubDate: z.date(),

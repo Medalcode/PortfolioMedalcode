@@ -1,17 +1,18 @@
 ---
-title: "Skema"
-description: "Plataforma de automatización impulsada por IA para la priorización, categorización y enrutamiento inteligente de requerimientos y tickets de software."
+title: "Skema AI Engine"
+description: "Plataforma de automatización impulsada por IA para el triaje, categorización automática y enrutamiento inteligente de requerimientos y tickets de software."
 image:
   url: "/images/projects/skema.webp"
   alt: "Skema AI Requirements Engine"
+category: "software"
 website: ""
 github: "https://github.com/Medalcode/Skema"
 pubDate: 2026-02-01
 languages:
   - python
+  - fastapi
   - ai
   - automation
-  - api
 ---
 
 # Skema — Triaje Inteligente de Requerimientos de Software

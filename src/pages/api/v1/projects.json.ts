@@ -7,6 +7,7 @@ export async function GET() {
     slug: project.slug,
     title: project.data.title,
     description: project.data.description,
+    category: project.data.category,
     website: project.data.website || null,
     github: project.data.github || null,
     pubDate: project.data.pubDate,
