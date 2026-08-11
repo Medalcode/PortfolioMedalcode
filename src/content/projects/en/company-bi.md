@@ -1,9 +1,9 @@
 ---
-title: "Soprole BI & Data Migration Engine"
+title: "Company BI & Data Migration Engine"
 description: "Data consistency platform and automated migration of 22 critical operational Excel reports into modern corporate Power BI & SQL Server interactive dashboards."
 image:
-  url: "/images/projects/soprole-bi.webp"
-  alt: "Soprole Power BI Dashboard Engine"
+  url: "/images/projects/company-bi.webp"
+  alt: "Company BI Dashboard Engine"
 category: "data"
 website: ""
 pubDate: 2024-04-15
@@ -14,9 +14,9 @@ languages:
   - pandas
 ---
 
-# Soprole BI & Data Consistency — 22 Operational Reports Migration
+# Company BI & Data Consistency — 22 Operational Reports Migration
 
-Project engineered during professional internship at **Soprole**, focused on eliminating operational friction in the Data Consistency department by automating and migrating **22 massive Excel operational reports** into a modern business intelligence system.
+Project engineered during professional internship in Data Consistency, focused on eliminating operational friction by automating and migrating **22 massive Excel operational reports** into a modern business intelligence system.
 
 ## Key Features
 
