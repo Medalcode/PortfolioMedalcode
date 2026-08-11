@@ -19,7 +19,7 @@ const filteredPosts = allPosts.filter((post) => {
 });
 
 // Get the latest post using reduce or sort
-const latestPost = filteredPosts.reduce((latest, current) => {
+const latestPost = filteredPosts.reduce<CollectionEntry<"blog"> | null>((latest, current) => {
   if (!latest) return current;
   const latestDate = new Date(latest.data.pubDate).getTime();
   const currentDate = new Date(current.data.pubDate).getTime();
@@ -28,8 +28,8 @@ const latestPost = filteredPosts.reduce((latest, current) => {
 
 const tags = latestPost ? [...new Set(latestPost.data.tags ?? [])] : [];
 const languages = latestPost ? [...new Set(latestPost.data.languages ?? [])] : [];
-const image = latestPost?.data.image.url;
-const imageAlt = latestPost?.data.image.alt || latestPost?.data.title;
+const image = latestPost?.data.image.url || "/images/imagedefault.webp";
+const imageAlt = latestPost?.data.image.alt || latestPost?.data.title || "Blog post image";
 
 import type { CollectionEntry } from "astro:content";
 

@@ -1,0 +1,93 @@
+openapi: 3.0.3
+info:
+  title: PortfolioMedalcode Public REST API
+  description: Official public API endpoints for Jonatthan Medalla (Medalcode) Portfolio Platform.
+  version: 1.0.0
+  contact:
+    name: Jonatthan Medalla
+    email: jonatthan.medalla@gmail.com
+    url: https://github.com/Medalcode
+
+servers:
+  - url: https://medalcode.vercel.app/api/v1
+    description: Production API Server
+
+paths:
+  /profile.json:
+    get:
+      summary: Retrieve developer profile details
+      description: Returns structured profile metadata, bio, skills, and social links.
+      responses:
+        '200':
+          description: Profile data retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/Profile'
+
+  /projects.json:
+    get:
+      summary: List all portfolio showcase projects
+      description: Returns a list of all completed projects with tech stack and repository URLs.
+      responses:
+        '200':
+          description: List of projects retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  count:
+                    type: integer
+                    example: 10
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Project'
+
+components:
+  schemas:
+    Profile:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Jonatthan Medalla
+        alias:
+          type: string
+          example: Medalcode
+        location:
+          type: string
+          example: Santiago de Chile
+        skills:
+          type: array
+          items:
+            type: string
+          example: ["Python", "SQL", "Power BI", "Astro", "React"]
+
+    Project:
+      type: object
+      properties:
+        id:
+          type: string
+          example: es/matrixcalc.md
+        title:
+          type: string
+          example: MatrixCalc Pro
+        description:
+          type: string
+          example: High-performance linear algebra matrix calculator.
+        languages:
+          type: array
+          items:
+            type: string
+          example: ["TypeScript", "React", "Tailwind"]

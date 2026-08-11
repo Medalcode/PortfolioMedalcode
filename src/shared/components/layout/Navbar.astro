@@ -41,8 +41,6 @@ const baseClasses = {
 
 <script>
   const initNavigation = () => {
-    const currentPathname = window.location.pathname;
-
     const linkClasses = {
       active: [
         "text-mint-500",
@@ -73,7 +71,7 @@ const baseClasses = {
         const path = link.getAttribute("data-path");
         if (path) {
           // Check if path matches current exactly or if it's a section on the same page
-          const isActive = path === currentPath || (currentHash && path.endsWith(currentHash));
+          const isActive = Boolean(path === currentPath || (currentHash && path.endsWith(currentHash)));
           toggleLinkClasses(link, isActive);
         }
       });

@@ -15,8 +15,8 @@ export async function getStaticData(lang: string) {
   }
 
   const entry =
-    collection.find((e) => e.id === lang) ||
-    collection.find((e) => e.id === "es") ||
+    collection.find((e: { id: string }) => e.id === lang) ||
+    collection.find((e: { id: string }) => e.id === "es") ||
     collection[0];
 
   if (!entry) {

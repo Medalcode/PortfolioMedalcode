@@ -37,13 +37,18 @@
   </div>
 </div>
 
-<script is:inline>
-  document.addEventListener('DOMContentLoaded', () => {
+<script>
+  const initTerminal = () => {
     const terminal = document.getElementById('easter-egg-terminal');
     const terminalWindow = document.getElementById('terminal-window');
     const closeBtn = document.getElementById('close-terminal');
-    const input = document.getElementById('terminal-input');
+    const input = document.getElementById('terminal-input') as HTMLInputElement | null;
     const output = document.getElementById('terminal-output');
+
+    if (!terminal || !terminalWindow || !closeBtn || !input || !output || terminal.hasAttribute('data-terminal-init')) {
+      return;
+    }
+    terminal.setAttribute('data-terminal-init', 'true');
     
     let isOpen = false;
 
@@ -51,7 +56,6 @@
       isOpen = !isOpen;
       if (isOpen) {
         terminal.classList.remove('hidden');
-        // trigger reflow
         void terminal.offsetWidth;
         terminal.classList.remove('opacity-0');
         terminalWindow.classList.remove('scale-95');
@@ -65,14 +69,11 @@
       }
     };
 
-    // Listen for Ctrl + \ or Cmd + \
     document.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key === '\\') {
         e.preventDefault();
         toggleTerminal();
       }
-      
-      // Close on Escape
       if (e.key === 'Escape' && isOpen) {
         toggleTerminal();
       }
@@ -83,7 +84,7 @@
       if (e.target === terminal) toggleTerminal();
     });
 
-    const commands = {
+    const commands: Record<string, string> = {
       help: `Available commands:
   <span class="text-yellow-400">help</span>    - Show this message
   <span class="text-yellow-400">whoami</span>  - About me
@@ -106,20 +107,46 @@
         input.value = '';
         
         if (cmd) {
-          // Echo command
-          output.innerHTML += `<div class="mt-2"><span class="text-mint-400">➜</span> <span class="text-blue-400">~</span> <span class="text-zinc-100">${cmd}</span></div>`;
+          // Safe command echo node
+          const echoLine = document.createElement('div');
+          echoLine.className = 'mt-2';
+          
+          const arrow = document.createElement('span');
+          arrow.className = 'text-mint-400';
+          arrow.textContent = '➜ ';
+          
+          const tilde = document.createElement('span');
+          tilde.className = 'text-blue-400';
+          tilde.textContent = '~ ';
+
+          const cmdText = document.createElement('span');
+          cmdText.className = 'text-zinc-100';
+          cmdText.textContent = cmd;
+
+          echoLine.appendChild(arrow);
+          echoLine.appendChild(tilde);
+          echoLine.appendChild(cmdText);
+          output.appendChild(echoLine);
           
           if (cmd === 'clear') {
             output.innerHTML = '';
           } else if (commands[cmd]) {
-            output.innerHTML += `<div class="text-zinc-300 whitespace-pre-wrap mt-1">${commands[cmd]}</div>`;
+            const responseLine = document.createElement('div');
+            responseLine.className = 'text-zinc-300 whitespace-pre-wrap mt-1';
+            responseLine.innerHTML = commands[cmd];
+            output.appendChild(responseLine);
           } else {
-            output.innerHTML += `<div class="text-red-400 mt-1">Command not found: ${cmd}. Type 'help' for available commands.</div>`;
+            const errLine = document.createElement('div');
+            errLine.className = 'text-red-400 mt-1';
+            errLine.textContent = `Command not found: ${cmd}. Type 'help' for available commands.`;
+            output.appendChild(errLine);
           }
           
           output.scrollTop = output.scrollHeight;
         }
       }
     });
-  });
+  };
+
+  document.addEventListener('astro:page-load', initTerminal);
 </script>

@@ -2,20 +2,18 @@
 import Layout from "@/layouts/Layout.astro";
 import { Icon } from "astro-icon/components";
 import Heading from "@shared/components/ui/Heading.astro";
-import Experience from "@features/portfolio/components/Experience.astro";
+import Experience from "@shared/components/sections/Experience.astro";
 import TableOfContents from "@shared/components/ui/TableOfContents.astro";
 import Button from "@shared/components/ui/Button.astro";
-import Contact from "@features/portfolio/components/Contact.astro";
-import Tools from "@features/portfolio/components/Tools.astro";
-import { getCollection } from "astro:content";
-
+import Contact from "@shared/components/sections/Contact.astro";
+import Tools from "@shared/components/sections/Tools.astro";
 import { Image } from "astro:assets";
 
 import type { AboutFrontmatter } from "@shared/utils/types";
 import { getStaticData } from "@shared/utils/getStaticData";
 
 const { lang } = Astro.params;
-const staticData = await getStaticData(lang);
+const staticData = await getStaticData(lang || "es");
 const {
   profileName,
   profileImage,

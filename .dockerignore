@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+.git
+.github
+graphify-out
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store

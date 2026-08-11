@@ -14,7 +14,7 @@ export async function getStaticPaths() {
   // Strategy: For each language (es, en), find standard tags.
   const languages = ["es", "en"];
 
-  let paths = [];
+  let paths: any[] = [];
 
   for (const lang of languages) {
     // Filter posts for this language
@@ -40,7 +40,7 @@ export async function getStaticPaths() {
 }
 
 const { tag, lang } = Astro.params;
-const { posts } = Astro.props;
+const { posts } = Astro.props as { posts: CollectionEntry<"blog">[] };
 ---
 
 <Layout pageTitle={tag}>
@@ -48,7 +48,7 @@ const { posts } = Astro.props;
     <div class="flex flex-col gap-8 max-w-4xl mx-auto">
       <Heading text="Posts about" textGradient={tag} />
       {
-        posts.map((post: CollectionEntry<"blog">) => {
+        posts.map((post) => {
           const [_, ...slugParts] = post.slug.split("/");
           const cleanSlug = slugParts.join("/");
           return (

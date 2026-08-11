@@ -4,6 +4,8 @@ import Header from "@shared/components/layout/Header.astro";
 import Footer from "@shared/components/layout/Footer.astro";
 import TerminalEasterEgg from "@shared/components/ui/TerminalEasterEgg.astro";
 import { ClientRouter } from "astro:transitions";
+import { PROFILE_DATA } from "@shared/utils/profile";
+
 interface Props {
   pageTitle?: string;
   description?: string;
@@ -14,21 +16,21 @@ interface Props {
 }
 
 const {
-  pageTitle = "NeonMint by EFEELE 🚀",
-  description = "Welcome to NeonMint by EFEELE, where I develop software and share knowledge.",
+  pageTitle = `Portfolio | ${PROFILE_DATA.name} (${PROFILE_DATA.alias}) 🚀`,
+  description = PROFILE_DATA.bio.es,
   ogimage = {
     url: "/images/imagedefault.webp",
-    alt: "Default image of EFEELE",
+    alt: `Imagen de portada de ${PROFILE_DATA.name} (${PROFILE_DATA.alias})`,
   },
 } = Astro.props;
 
 const siteUrl = new URL(Astro.url).origin;
 const SEO = {
-  sitename: "NeonMint by EFEELE🚀",
+  sitename: `Portfolio | ${PROFILE_DATA.name} (${PROFILE_DATA.alias})`,
   url: siteUrl,
-  locale: "en_US",
-  author: "Fernando Lopez | EFEELE",
-  twitter: "@efeeledev",
+  locale: "es_CL",
+  author: `${PROFILE_DATA.name} | ${PROFILE_DATA.alias}`,
+  twitter: PROFILE_DATA.social.twitter.handle,
 };
 
 const { lang = "en" } = Astro.params;
@@ -114,14 +116,14 @@ const twitterimage = `${siteUrl}${ogimage.url}`;
         "url": SEO.url,
         "image": twitterimage,
         "description": description,
-        "jobTitle": "Full Stack Developer",
+        "jobTitle": "Full Stack Developer & Data Analyst",
         "gender": "male",
         "sameAs": [
-          `https://twitter.com/${SEO.twitter.replace("@", "")}`,
+          "https://x.com/TryH4rdGame",
           "https://github.com/Medalcode",
-          "https://www.linkedin.com/in/efeele"
+          "https://www.linkedin.com/in/medalcode/"
         ],
-        "knowsAbout": ["Web Development", "Astro", "TailwindCSS", "JavaScript", "TypeScript", "UI/UX Design"]
+        "knowsAbout": ["Full Stack Development", "Python", "SQL", "Power BI", "Data Analytics", "Astro", "TailwindCSS", "JavaScript", "TypeScript", "Django", "React", "AWS"]
       })}
     />
     <ClientRouter />
@@ -143,8 +145,8 @@ const twitterimage = `${siteUrl}${ogimage.url}`;
         const ctx = canvas.getContext('2d');
         
         let width, height;
-        let particles = [];
-        let mouse = { x: -9999, y: -9999 };
+        const particles = [];
+        const mouse = { x: -9999, y: -9999 };
         
         const resize = () => {
           width = window.innerWidth;
@@ -284,12 +286,15 @@ const twitterimage = `${siteUrl}${ogimage.url}`;
         updateScroll(); // Initial check
 
         // Scroll To Top Action
-        scrollBtn?.addEventListener('click', () => {
-          window.scrollTo({
+        if (scrollBtn && !scrollBtn.hasAttribute('data-scroll-init')) {
+          scrollBtn.setAttribute('data-scroll-init', 'true');
+          scrollBtn.addEventListener('click', () => {
+            window.scrollTo({
               top: 0,
               behavior: 'smooth'
+            });
           });
-        });
+        }
       };
 
       // Run on initial load

@@ -19,7 +19,7 @@ describe('languages utility', () => {
 
     it('should have specific languages', () => {
       expect(languages.javascript).toBeDefined();
-      expect(languages.typescript).toBeUndefined(); // It's 'ts' not 'typescript'
+      expect(languages.typescript).toBeDefined();
       expect(languages.ts).toBeDefined();
       expect(languages.react).toBeDefined();
       expect(languages.astro).toBeDefined();

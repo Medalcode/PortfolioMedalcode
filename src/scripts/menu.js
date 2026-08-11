@@ -1,12 +1,13 @@
-const initMenu = () => {
+export const initMenu = () => {
   const hamburger = document.querySelector(".hamburger");
   const navLinks = document.querySelector(".nav-links");
 
-  hamburger?.addEventListener("click", () => {
-    // Toggle the 'expanded' class to show or hide the menu
+  if (!hamburger || hamburger.hasAttribute("data-menu-init")) return;
+  hamburger.setAttribute("data-menu-init", "true");
+
+  hamburger.addEventListener("click", () => {
     navLinks?.classList.toggle("expanded");
-    // Toggle the 'active' class for the hamburger icon
-    hamburger?.classList.toggle("active");
+    hamburger.classList.toggle("active");
   });
 };
 

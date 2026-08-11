@@ -4,8 +4,8 @@ import { getCollection } from "astro:content";
 export async function GET(context) {
   const blog = await getCollection("blog");
   return rss({
-    title: "EFEELE | Web Development & Tech Blog",
-    description: "Personal portfolio and blog of Fernando López, sharing insights on web development and design.",
+    title: "Jonatthan Medalla (Medalcode) | Blog de Desarrollo & Datos",
+    description: "Portafolio y blog personal de Jonatthan Medalla (Medalcode), compartiendo sobre desarrollo full stack, análisis de datos y tecnología.",
     site: context.site,
     items: blog.map((post) => {
       const [lang, ...slugParts] = post.slug.split("/");

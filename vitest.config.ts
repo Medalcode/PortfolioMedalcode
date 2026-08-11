@@ -1,7 +1,17 @@
 /// <reference types="vitest" />
 import { defineConfig } from 'vitest/config';
+import path from 'path';
 
 export default defineConfig({
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src'),
+      '@shared': path.resolve(__dirname, './src/shared'),
+      '@features': path.resolve(__dirname, './src/features'),
+      '@assets': path.resolve(__dirname, './src/assets'),
+      'astro:content': path.resolve(__dirname, './src/test/mocks/astro-content.ts'),
+    },
+  },
   test: {
     globals: true,
     environment: 'jsdom',
@@ -22,3 +32,4 @@ export default defineConfig({
     include: ['src/**/*.{test,spec}.{js,ts,jsx,tsx}'],
   },
 });
+

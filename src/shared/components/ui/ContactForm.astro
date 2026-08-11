@@ -61,58 +61,65 @@ import { Icon } from "astro-icon/components";
   <div id="result" class="text-center text-sm font-medium mt-2"></div>
 </form>
 
-<script is:inline>
-  const form = document.querySelector('form[action="https://api.web3forms.com/submit"]');
-  const result = document.getElementById('result');
-  const submitBtn = document.getElementById('submit-btn');
-  const btnText = document.getElementById('btn-text');
+<script>
+  const initContactForm = () => {
+    const form = document.querySelector('form[action="https://api.web3forms.com/submit"]') as HTMLFormElement | null;
+    const result = document.getElementById('result');
+    const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+    const btnText = document.getElementById('btn-text');
 
-  if (form) {
+    if (!form || form.hasAttribute('data-contact-init')) return;
+    form.setAttribute('data-contact-init', 'true');
+
     form.addEventListener('submit', function(e) {
       e.preventDefault();
       const formData = new FormData(form);
       const object = Object.fromEntries(formData);
       const json = JSON.stringify(object);
       
-      // Loading state
-      submitBtn.disabled = true;
-      btnText.innerText = "Sending...";
-      result.innerText = "";
-      result.classList.remove('text-green-500', 'text-red-500');
-      result.classList.add('text-zinc-500');
+      if (submitBtn && btnText && result) {
+        submitBtn.disabled = true;
+        btnText.innerText = "Sending...";
+        result.innerText = "";
+        result.classList.remove('text-green-500', 'text-red-500');
+        result.classList.add('text-zinc-500');
 
-      fetch('https://api.web3forms.com/submit', {
-              method: 'POST',
-              headers: {
-                  'Content-Type': 'application/json',
-                  'Accept': 'application/json'
-              },
-              body: json
-          })
-          .then(async (response) => {
-              let json = await response.json();
-              if (response.status == 200) {
-                  result.innerText = "Message sent successfully! ✨";
-                  result.classList.replace('text-zinc-500', 'text-green-500');
-                  form.reset();
-              } else {
-                  console.log(response);
-                  result.innerText = json.message || "Something went wrong.";
-                  result.classList.replace('text-zinc-500', 'text-red-500');
-              }
-          })
-          .catch(error => {
-              console.log(error);
-              result.innerText = "Error connecting to service.";
-              result.classList.replace('text-zinc-500', 'text-red-500');
-          })
-          .then(function() {
-              submitBtn.disabled = false;
-              btnText.innerText = "Send Message";
-              setTimeout(() => {
-                  result.innerText = "";
-              }, 5000);
-          });
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: json
+        })
+        .then(async (response) => {
+          const resData = await response.json();
+          if (response.status === 200) {
+            result.innerText = "Message sent successfully! ✨";
+            result.classList.replace('text-zinc-500', 'text-green-500');
+            form.reset();
+          } else {
+            result.innerText = resData.message || "Something went wrong.";
+            result.classList.replace('text-zinc-500', 'text-red-500');
+          }
+        })
+        .catch(error => {
+          console.error("Form error:", error);
+          result.innerText = "Error connecting to service.";
+          result.classList.replace('text-zinc-500', 'text-red-500');
+        })
+        .finally(() => {
+          if (submitBtn && btnText) {
+            submitBtn.disabled = false;
+            btnText.innerText = "Send Message";
+          }
+          setTimeout(() => {
+            if (result) result.innerText = "";
+          }, 5000);
+        });
+      }
     });
-  }
+  };
+
+  document.addEventListener('astro:page-load', initContactForm);
 </script>

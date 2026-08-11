@@ -9,7 +9,7 @@ export async function getStaticPaths() {
   const allPosts = await getCollection("blog");
 
   const languages = ["es", "en"];
-  let paths = [];
+  let paths: any[] = [];
 
   for (const lang of languages) {
     // Filter posts for this language
@@ -39,7 +39,7 @@ export async function getStaticPaths() {
 }
 
 const { category, lang } = Astro.params;
-const { posts } = Astro.props;
+const { posts } = Astro.props as { posts: CollectionEntry<"blog">[] };
 ---
 
 <Layout pageTitle={category}>
@@ -48,7 +48,7 @@ const { posts } = Astro.props;
       <Heading text="Posts about" textGradient={category} />
 
       {
-        posts.map((post: CollectionEntry<"blog">) => {
+        posts.map((post) => {
           const [_, ...slugParts] = post.slug.split("/");
           const cleanSlug = slugParts.join("/");
           return (
