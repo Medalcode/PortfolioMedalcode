@@ -1,0 +1,1 @@
+{"status":"success","service":"AI Knowledge Assistant RAG Endpoint","author":"Jonatthan Medalla","description":"Query this endpoint via POST { prompt: string } or use the interactive chatbot widget on the homepage."}
