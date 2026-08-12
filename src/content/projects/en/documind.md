@@ -1,6 +1,6 @@
 ---
-title: "DocuMind RAG Analytics"
-description: "Data Intelligence and local RAG system for structured metric extraction, conversational analytics, and insights on complex PDF collections."
+title: "DocuMind"
+description: "Local AI system for conversational analytics and structured data extraction from PDF collections using Retrieval-Augmented Generation (RAG) architecture."
 image:
   url: "/images/projects/documind.webp"
   alt: "DocuMind RAG AI Platform"
@@ -12,18 +12,17 @@ languages:
   - python
   - ai
   - rag
-  - docker
 ---
 
-# DocuMind — Private Document Intelligence & Local RAG Analytics
+# DocuMind — Private Document Intelligence & Local RAG
 
-DocuMind is a data analytics and Artificial Intelligence system engineered to process, index, and query complex PDF document collections using **Retrieval-Augmented Generation (RAG)** in a completely local and private environment.
+DocuMind is a data analytics and AI system engineered to process, index, and query complex PDF document collections using **Retrieval-Augmented Generation (RAG)** in a private environment.
 
 ## Key Features
 
-- **🔒 Total Data Privacy**: Local embeddings processing without exposing confidential data to third-party APIs.
-- **⚡ Structured Metric Extraction**: Transforms flat tables and PDF reports into structured JSON datasets ready for analytics.
-- **🤖 Conversational Queries**: Direct natural language interface to explore trends across document sets.
+- **🔒 Total Data Privacy**: Local embeddings processing without exposing confidential data to external APIs.
+- **⚡ Structured Metric Extraction**: Transforms flat tables and PDF reports into structured datasets ready for analytics.
+- **🤖 Natural Language Queries**: Direct conversational interface for precise extraction of clauses and technical data.
 
 ## Technologies
 

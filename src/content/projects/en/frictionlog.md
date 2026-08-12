@@ -1,6 +1,6 @@
 ---
-title: "FrictionLog API"
-description: "Lightweight API and AI analytics dashboard to capture, analyze, and prioritize operational friction points and developer workflow pain points."
+title: "FrictionLog"
+description: "Lightweight API and tool designed to capture, analyze, and prioritize daily friction points and workflow frustrations using AI."
 image:
   url: "/images/projects/frictionlog.webp"
   alt: "FrictionLog Analytics Platform"
@@ -12,12 +12,11 @@ languages:
   - python
   - fastapi
   - ai
-  - react
 ---
 
 # FrictionLog — Developer Friction & Pain Point Analytics
 
-FrictionLog is an API service and analytics dashboard engineered to log and evaluate bottlenecks in developer experience (DevEx) and product workflows, using AI clustering to accelerate continuous improvement.
+FrictionLog is an API tool engineered to log and evaluate bottlenecks in developer experience (DevEx) and product workflows, using AI clustering to accelerate continuous improvement.
 
 ## Key Features
 

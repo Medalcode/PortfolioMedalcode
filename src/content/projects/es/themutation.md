@@ -1,6 +1,6 @@
 ---
-title: "TheMutation Engine"
-description: "Servicio backend desacoplado diseñado para refinar, estructurar y humanizar salidas de texto generadas por modelos de lenguaje de gran escala (LLMs)."
+title: "TheMutation"
+description: "Monorepo con servicio backend diseñado para refinar, estructurar y humanizar salidas de texto generadas por modelos de lenguaje de gran escala (LLMs)."
 image:
   url: "/images/projects/themutation.webp"
   alt: "TheMutation LLM Engine"
@@ -12,12 +12,11 @@ languages:
   - python
   - fastapi
   - llm
-  - ai
 ---
 
 # TheMutation — Servicio Backend para Optimización de Salidas LLM
 
-TheMutation es un microservicio backend en **Python** enfocado en post-procesar y mejorar la calidad de textos generados por IA, ajustando tono, legibilidad y estructura gramatical.
+TheMutation es un monorepo y servicio backend en **Python** enfocado en post-procesar y mejorar la calidad de textos generados por IA, ajustando tono, legibilidad y estructura gramatical.
 
 ## Características Principales
 
