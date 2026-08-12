@@ -15,7 +15,7 @@ const labels = {
     send: "Enviar",
     suggestions: [
       "¿Qué experiencia tiene en Python y SQL?",
-      "¿Qué proyecto realizó en Soprole?",
+      "¿Qué proyectos ha desarrollado?",
       "¿Cuáles son sus títulos y certificaciones?",
       "¿Qué tecnologías domina en Frontend?",
     ],
@@ -27,7 +27,7 @@ const labels = {
     send: "Send",
     suggestions: [
       "What experience does he have in Python & SQL?",
-      "What project did he do at Soprole?",
+      "What projects has he developed?",
       "What are his degrees and certifications?",
       "What frontend stack does he master?",
     ],
@@ -58,7 +58,7 @@ const t = lang === "es" ? labels.es : labels.en;
         🤖
       </div>
       <div class="bg-zinc-900 border border-zinc-800 text-zinc-200 p-3.5 rounded-2xl max-w-[85%] leading-relaxed">
-        ¡Hola! Soy el asistente IA de Jonatthan Medalla. Puedes preguntarme sobre su experiencia en TI, su trabajo en Soprole, su stack técnico en Python/SQL o sus proyectos.
+        ¡Hola! Soy el asistente IA de Jonatthan Medalla. Puedes preguntarme sobre su experiencia en TI, sus habilidades en Python/SQL, sus estudios en INACAP o sus proyectos.
       </div>
     </div>
   </div>
@@ -132,6 +132,29 @@ const t = lang === "es" ? labels.es : labels.en;
       messages.scrollTop = messages.scrollHeight;
     };
 
+    // Client-side RAG Knowledge Engine Fallback
+    const generateClientRAGResponse = (prompt: string): string => {
+      const p = prompt.toLowerCase();
+
+      if (p.includes('python') || p.includes('sql') || p.includes('datos') || p.includes('data')) {
+        return 'Jonatthan Medalla cuenta con sólida experiencia en Python, SQL y Análisis de Datos. Posee conocimientos avanzados en desarrollo full stack, automatización y visualización en Power BI. En el área de Consistencia de Datos lideró la migración de 22 reportes críticos hacia tableros interactivos corporativos.';
+      }
+      if (p.includes('practica') || p.includes('práctica') || p.includes('empresa') || p.includes('internship') || p.includes('experiencia')) {
+        return 'En su trayectoria profesional en Consistencia de Datos, Jonatthan automatizó y migró exitosamente 22 reportes operativos de Excel a tableros dinámicos en Power BI, mejorando sustancialmente la consistencia de datos y la toma de decisiones gerenciales.';
+      }
+      if (p.includes('estudios') || p.includes('inacap') || p.includes('educacion') || p.includes('educación') || p.includes('titulo') || p.includes('título') || p.includes('certifica')) {
+        return 'Jonatthan cursa actualmente el 7mo semestre de Ingeniería en Informática en INACAP (2023 - Presente), es Analista Programador (INACAP, 2024) y Técnico en Telecomunicaciones (2002). Posee certificaciones en AWS Cloud Quest, Generative AI y Excel Avanzado.';
+      }
+      if (p.includes('frontend') || p.includes('astro') || p.includes('react') || p.includes('tailwind') || p.includes('stack')) {
+        return 'Jonatthan domina Astro 5, React, Preact, TypeScript y Tailwind CSS v4. Ha construido esta plataforma con arquitectura de islas, endpoints API OpenAPI 3.0 y 48+ pruebas unitarias automatizadas.';
+      }
+      if (p.includes('ciberseguridad') || p.includes('seguridad') || p.includes('privia') || p.includes('equiscan') || p.includes('netops')) {
+        return 'Jonatthan cuenta con proyectos y conocimientos en Ciberseguridad y Redes, destacando herramientas como Privia (protección de datos), NetOpsToolkit (auditoría de red) y EquiScan (escaneo de infraestructura).';
+      }
+
+      return 'Jonatthan Medalla (Medalcode) es Analista Programador & Desarrollador Full Stack / Analista de Datos con más de 22 años de experiencia en TI. Domina Python, SQL, Power BI, Astro, React y AWS. ¿Te gustaría saber más sobre sus proyectos o su trayectoria académica?';
+    };
+
     const submitPrompt = async (promptText: string) => {
       if (!promptText.trim()) return;
       appendMessage(promptText, true);
@@ -142,14 +165,21 @@ const t = lang === "es" ? labels.es : labels.en;
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ prompt: promptText }),
         });
-        const data = await res.json();
-        if (data.status === 'success') {
-          appendMessage(data.answer, false);
-        } else {
-          appendMessage('Lo siento, ocurrió un error al consultar el asistente.', false);
+
+        if (res.ok) {
+          const data = await res.json();
+          if (data.status === 'success' && data.answer) {
+            appendMessage(data.answer, false);
+            return;
+          }
         }
+        // Fallback to client-side RAG engine on SSG static hosts
+        const fallbackAnswer = generateClientRAGResponse(promptText);
+        appendMessage(fallbackAnswer, false);
       } catch {
-        appendMessage('No se pudo establecer conexión con el servicio IA.', false);
+        // Fallback to client-side RAG engine on SSG static hosts
+        const fallbackAnswer = generateClientRAGResponse(promptText);
+        appendMessage(fallbackAnswer, false);
       }
     };
 

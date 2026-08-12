@@ -49,7 +49,7 @@ describe("API Endpoints v1/v2/v3 Contract Tests", () => {
     const request = new Request("https://medalcode.vercel.app/api/v1/ai-chat.json", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt: "¿Qué experiencia tiene en Python y Soprole?" }),
+      body: JSON.stringify({ prompt: "¿Qué experiencia tiene en Python y SQL?" }),
     });
 
     const response = await postAIChat({ request });
@@ -57,7 +57,7 @@ describe("API Endpoints v1/v2/v3 Contract Tests", () => {
 
     const json = await response.json();
     expect(json.status).toBe("success");
-    expect(json.answer).toContain("Soprole");
+    expect(json.answer).toContain("Python");
     expect(json.author).toBe("Jonatthan Medalla");
   });
 
