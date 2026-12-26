@@ -1,0 +1,44 @@
+---
+import { getCollection } from "astro:content";
+import Social from "./Social.astro";
+import LanguagePicker from "./LanguagePicker.astro";
+import Search from "./Search.astro";
+import ThemeIcon from "./ThemeIcon.astro";
+
+const currentLang = Astro.params.lang === "en" ? "en" : "es";
+const staticDataCollection = await getCollection("staticData");
+const staticDataEntry =
+  staticDataCollection.find((entry) => entry.id === currentLang) ||
+  staticDataCollection[0];
+const { github, githubIconName, linkedin, linkedinIconName } =
+  staticDataEntry?.data || {};
+---
+
+<div class="nav-actions" role="group" aria-label="Herramientas y redes">
+  <div class="nav-social">
+    <Social link={github} iconName={githubIconName} />
+    <Social link={linkedin} iconName={linkedinIconName} />
+  </div>
+  <LanguagePicker />
+  <Search />
+  <ThemeIcon />
+</div>
+
+<style>
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 1.15rem;
+  }
+  .nav-social {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  @media (max-width: 640px) {
+    .nav-social {
+      display: none;
+    }
+  }
+</style>
