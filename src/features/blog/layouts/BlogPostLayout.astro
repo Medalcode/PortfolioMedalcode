@@ -1,13 +1,9 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import DatePub from "@features/blog/components/DatePub.astro";
-import Tag from "@shared/components/ui/Tag.astro";
-import Capsule from "@shared/components/ui/Capsule.astro";
 import TableOfContents from "@shared/components/ui/TableOfContents.astro";
-import ListPosts from "@features/blog/components/ListPosts.astro";
 import PostPagination from "@features/blog/components/PostPagination.astro";
 import Share from "@shared/components/ui/Share.astro";
-import Heading from "@shared/components/ui/Heading.astro";
 import { Icon } from "astro-icon/components";
 import { Image } from "astro:assets";
 import { getStaticData } from "@shared/utils/getStaticData";
@@ -15,21 +11,16 @@ import type { BlogFrontmatter } from "@shared/utils/types";
 
 const { frontmatter } = Astro.props as { frontmatter: BlogFrontmatter };
 const { lang = "es" } = Astro.params;
+const isEn = lang === "en";
 
 const staticData = await getStaticData(lang);
-const {
-  profileImage,
-  profileAlt,
-  OGImage,
-} = staticData;
+const { profileImage, profileAlt, OGImage } = staticData;
 
 const currentUrl = `${Astro.site}${Astro.url.pathname}`;
 const tweetText = encodeURIComponent(
   `"${frontmatter.title}" - by ${frontmatter.author} | MEDALCODE`
 );
-const readingTimeLabel = lang === "en" ? "min read" : "min de lectura";
-
-// OG image fallback: use staticData default if frontmatter has no image
+const readingTimeLabel = isEn ? "min read" : "min de lectura";
 const ogImage = frontmatter.image ?? OGImage;
 ---
 
@@ -38,84 +29,313 @@ const ogImage = frontmatter.image ?? OGImage;
   document.addEventListener("astro:page-load", initCopyCode);
 </script>
 
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@500&display=swap"
+/>
+
 <Layout
   pageTitle={frontmatter.title}
   description={frontmatter.description}
   ogimage={ogImage}
+  bare
 >
-  <section class="relative mx-auto px-8 max-sm:px-4 flex flex-row justify-center gap-6">
-    <div class="w-64 max-xl:hidden"></div>
-    <article
-      class="flex flex-col gap-8 max-w-3xl max-md:w-full pb-10 pt-8 mt-8 px-14 max-md:px-10 max-sm:px-4 dark:bg-transparent bg-white dark:border-0 border border-neutral-100 rounded-2xl"
-    >
-      <header class="flex flex-col gap-4" id="start">
-        <div class="flex gap-2 flex-wrap">
-          {frontmatter.languages?.map((language: string) => <Capsule lang={language} />)}
-        </div>
-        <div class="gap-3 flex flex-wrap justify-start items-center">
-          {frontmatter.tags.map((tag: string) => <Tag tag={tag}>{tag}</Tag>)}
-        </div>
-        <div class="flex items-center gap-4">
-          <DatePub date={frontmatter.pubDate} />
-          {
-            frontmatter.readingTime && (
-              <span class="flex items-center gap-1 text-zinc-500 dark:text-zinc-400 text-sm font-medium">
+  <div id="pbi-post">
+    <header class="pbi-bar pbi-pad">
+      <a class="pbi-brand" href={`/${lang}/`}>
+        <img src="/images/jonatthan-profile.webp" alt="" width="28" height="28" />
+        <span>Portafolio_Jonatthan_Medalla</span>
+      </a>
+      <div class="pbi-top">
+        <span class="pbi-email">jonatthan.medalla@gmail.com</span>
+        <button id="pbi-post-theme" type="button"></button>
+      </div>
+    </header>
+
+    <div class="pbi-ribbon pbi-pad">
+      <a href={`/${lang}/#blog`}>← {isEn ? "Back to Blog" : "Volver al Blog"}</a>
+      <a href={`/${lang}/#resumen`}>{isEn ? "Overview" : "Resumen"}</a>
+      <a href={`/${lang}/#proyectos`}>{isEn ? "Projects" : "Proyectos"}</a>
+      <a href="/cv/Jonatthan-Medalla-CV.pdf" target="_blank" rel="noopener">{isEn ? "Export CV" : "Exportar CV"}</a>
+      <a href="https://github.com/Medalcode" target="_blank" rel="noopener">{isEn ? "View code" : "Ver código"}</a>
+    </div>
+
+    <div class="pbi-shell pbi-pad">
+      <article class="pbi-card pbi-article">
+        <div class="pbi-article-head" id="start">
+          <div class="pbi-chips">
+            {frontmatter.tags.map((tag: string) => (
+              <a class="pbi-chip" href={`/${lang}/blog/tags/${encodeURIComponent(tag)}/`}>{tag}</a>
+            ))}
+          </div>
+
+          <div class="pbi-meta">
+            <DatePub date={frontmatter.pubDate} />
+            {frontmatter.readingTime && (
+              <span class="pbi-read">
                 <Icon name="clock" class="size-4" />
                 {frontmatter.readingTime} {readingTimeLabel}
               </span>
-            )
-          }
-        </div>
+            )}
+          </div>
 
-        <Heading text={frontmatter.title} />
+          <h1>{frontmatter.title}</h1>
 
-        <div class="flex items-center max-sm:flex-col gap-2 max-sm:items-start justify-between">
-          <div class="white flex items-center gap-4">
+          <div class="pbi-author">
             <Image
               src={profileImage}
               alt={profileAlt}
               width={80}
               height={80}
-              class="size-10 rounded-full drop-shadow-lg object-cover"
+              class="size-9 rounded-full object-cover"
             />
-            <a
-              id={frontmatter.title}
-              class="leading-0 text-sm font-semibold items-center gap-3 text-blacktext dark:text-riptide-50"
-              href={`/${lang}/blog`}
-              >{frontmatter.author}
-            </a>
+            <a href={`/${lang}/#blog`}>{frontmatter.author}</a>
           </div>
         </div>
-      </header>
 
-      <figure>
-        {
-          frontmatter.image?.url && (
+        {frontmatter.image?.url && (
+          <figure class="pbi-cover">
             <Image
-              class="w-full rounded-xl object-cover h-auto"
               src={frontmatter.image.url}
               alt={frontmatter.image.alt || "Article image"}
               width={1200}
               height={675}
             />
-          )
-        }
-      </figure>
+          </figure>
+        )}
 
-      <div class="markdown" id="content">
-        <slot />
-      </div>
-      <Share currentUrl={currentUrl} tweetText={tweetText} />
-    </article>
-    <TableOfContents title={frontmatter.title} />
-  </section>
-  <div class="flex flex-col gap-6 max-w-4xl max-lg:py-2 py-3 max-xl:py-2 mx-auto">
-    <div class="px-8">
-      <PostPagination />
-      <hr class="text-mint-300/50" />
+        <div class="markdown pbi-prose" id="content">
+          <slot />
+        </div>
+
+        <div class="pbi-share">
+          <Share currentUrl={currentUrl} tweetText={tweetText} />
+        </div>
+
+        <PostPagination currentSlug={Astro.url.pathname} lang={lang} />
+      </article>
+
+      <aside class="pbi-card pbi-toc" aria-label={isEn ? "Table of contents" : "Tabla de contenidos"}>
+        <TableOfContents />
+      </aside>
     </div>
-    <div class="px-8 max-sm:px-4">
-      <ListPosts currentPostUrl={Astro.url.pathname} />
-    </div>
+
+    <nav class="pbi-tabs pbi-pad" aria-label="Dashboard tabs">
+      <a href={`/${lang}/#resumen`}>{isEn ? "Overview" : "Resumen"}</a>
+      <a href={`/${lang}/#experiencia`}>{isEn ? "Experience" : "Experiencia"}</a>
+      <a href={`/${lang}/#proyectos`}>{isEn ? "Projects" : "Proyectos"}</a>
+      <a href={`/${lang}/#blog`} aria-current="page">Blog</a>
+      <a href={`/${lang}/#habilidades`}>{isEn ? "Skills" : "Habilidades"}</a>
+      <a href={`/${lang}/#contacto`}>{isEn ? "Contact" : "Contacto"}</a>
+    </nav>
   </div>
 </Layout>
+
+<script is:inline>
+  function initPostTheme() {
+    const btn = document.getElementById("pbi-post-theme");
+    if (!btn || btn.dataset.ready === "1") return;
+    btn.dataset.ready = "1";
+    const isDark = () => {
+      const t = document.documentElement.dataset.theme;
+      return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    };
+    const sync = () => {
+      const lang = document.documentElement.lang === "en" ? "en" : "es";
+      btn.textContent = isDark()
+        ? (lang === "en" ? "☀ Light" : "☀ Claro")
+        : (lang === "en" ? "☾ Dark" : "☾ Oscuro");
+    };
+    btn.addEventListener("click", () => {
+      const next = isDark() ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      document.documentElement.classList.toggle("dark", next === "dark");
+      try { localStorage.setItem("theme", next); } catch {}
+      sync();
+    });
+    sync();
+  }
+  initPostTheme();
+  document.addEventListener("astro:page-load", initPostTheme);
+</script>
+
+<style is:global>
+  #pbi-post {
+    --ink: #1f1f1f;
+    --mut: #616161;
+    --canvas: #f3f2f1;
+    --card: #fff;
+    --line: #e1dfdd;
+    --accent: #f2c811;
+    --blue: #118dff;
+    --link: #0b64c0;
+    --bar: #1f1f1f;
+    --tabs: #eaeaea;
+    --sans: "IBM Plex Sans", system-ui, sans-serif;
+    --disp: "Oswald", "Arial Narrow", sans-serif;
+    background: var(--canvas);
+    color: var(--ink);
+    font: 15px/1.6 var(--sans);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  :root[data-theme="dark"] #pbi-post,
+  :root.dark #pbi-post {
+    --ink: #f3f2f1;
+    --mut: #b9b6b3;
+    --canvas: #1b1a19;
+    --card: #262524;
+    --line: #44423f;
+    --link: #6cb6ff;
+    --bar: #141312;
+    --tabs: #201f1e;
+  }
+  #pbi-post .pbi-pad {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  #pbi-post .pbi-bar {
+    background: var(--bar);
+    color: #fff;
+    padding-block: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  #pbi-post .pbi-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+  }
+  #pbi-post .pbi-brand img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+  }
+  #pbi-post .pbi-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  #pbi-post .pbi-email { font-size: 13px; color: #ddd; }
+  #pbi-post .pbi-top button {
+    background: none;
+    border: 1px solid #ffffff40;
+    border-radius: 3px;
+    color: #fff;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  #pbi-post .pbi-top button:hover { background: #ffffff1a; }
+
+  #pbi-post .pbi-ribbon {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    padding-block: 6px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  #pbi-post .pbi-ribbon a {
+    padding: 6px 12px;
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: 2px;
+    font-size: 13.5px;
+  }
+  #pbi-post .pbi-ribbon a:hover { background: var(--canvas); }
+
+  #pbi-post .pbi-shell {
+    flex: 1;
+    max-width: 1180px;
+    width: 100%;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 16px;
+    padding-block: 16px;
+    align-items: start;
+  }
+  #pbi-post .pbi-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 3px #0000000d;
+  }
+  #pbi-post .pbi-article {
+    border-left: 6px solid var(--accent);
+    padding: clamp(18px, 3.5vw, 36px);
+    min-width: 0;
+  }
+  #pbi-post .pbi-article-head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  #pbi-post .pbi-article-head h1 {
+    font: 500 clamp(26px, 3.4vw, 38px)/1.15 var(--disp);
+    margin: 0;
+    color: var(--ink);
+  }
+  #pbi-post .pbi-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  #pbi-post .pbi-chip {
+    border: 1px solid var(--line);
+    background: var(--canvas);
+    color: var(--ink);
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-size: 12.5px;
+    text-decoration: none;
+  }
+  #pbi-post .pbi-chip:hover { border-color: var(--blue); color: var(--link); }
+  #pbi-post .pbi-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--mut); }
+  #pbi-post .pbi-read { display: inline-flex; align-items: center; gap: 5px; }
+  #pbi-post .pbi-author { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
+  #pbi-post .pbi-author a { color: var(--link); text-decoration: none; }
+  #pbi-post .pbi-cover { margin: 20px 0; }
+  #pbi-post .pbi-cover img { width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--line); display: block; }
+  #pbi-post .pbi-prose { margin-top: 16px; color: var(--ink); }
+  #pbi-post .pbi-prose a { color: var(--link); }
+  #pbi-post .pbi-share { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+  #pbi-post .pbi-toc {
+    padding: 14px 16px;
+    position: sticky;
+    top: 16px;
+    font-size: 13px;
+  }
+
+  #pbi-post .pbi-tabs {
+    position: sticky;
+    bottom: 0;
+    background: var(--tabs);
+    border-top: 1px solid var(--line);
+    display: flex;
+    overflow-x: auto;
+    z-index: 5;
+  }
+  #pbi-post .pbi-tabs a {
+    padding: 10px 20px;
+    text-decoration: none;
+    color: var(--ink);
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    font-size: 14px;
+  }
+  #pbi-post .pbi-tabs a[aria-current="page"] {
+    background: var(--card);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+  }
+
+  @media (max-width: 960px) {
+    #pbi-post .pbi-shell { grid-template-columns: minmax(0, 1fr); }
+    #pbi-post .pbi-toc { display: none; }
+  }
+</style>
