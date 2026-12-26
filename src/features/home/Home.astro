@@ -1,8 +1,35 @@
 ---
+import { getCollection } from "astro:content";
 const lang = Astro.params.lang === "en" ? "en" : "es";
+
+const allBlog = await getCollection("blog");
+const blogData = {
+  es: allBlog
+    .filter((p) => p.id.startsWith("es/"))
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+    .map((p) => ({
+      title: p.data.title,
+      desc: p.data.description,
+      date: p.data.pubDate.toISOString().slice(0, 10),
+      tags: p.data.tags,
+      url: `/es/blog/posts/${p.slug.split("/").pop()}/`,
+      img: p.data.image.url,
+    })),
+  en: allBlog
+    .filter((p) => p.id.startsWith("en/"))
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+    .map((p) => ({
+      title: p.data.title,
+      desc: p.data.description,
+      date: p.data.pubDate.toISOString().slice(0, 10),
+      tags: p.data.tags,
+      url: `/en/blog/posts/${p.slug.split("/").pop()}/`,
+      img: p.data.image.url,
+    })),
+};
 ---
 
-<div id="pbi-app" data-initial-lang={lang}>
+<div id="pbi-app" data-initial-lang={lang} data-blog={JSON.stringify(blogData)}>
   <header class="pad">
     <b>
       <img src="/images/jonatthan-profile.webp" alt="" width="28" height="28" />
@@ -20,7 +47,7 @@ const lang = Astro.params.lang === "en" ? "en" : "es";
     <button id="copy" type="button">Copiar correo</button>
     <a href="https://github.com/Medalcode" target="_blank" rel="noopener">Ver código</a>
     <a href="#contacto">Contactar</a>
-    <a id="blog-link" href={`/${lang}/blog/`}>Blog</a>
+    <a id="blog-link" href="#blog">Blog</a>
   </div>
 
   <div class="work">
@@ -393,9 +420,12 @@ const lang = Astro.params.lang === "en" ? "en" : "es";
       ["resumen", "Resumen", "Overview"],
       ["experiencia", "Experiencia", "Experience"],
       ["proyectos", "Proyectos", "Projects"],
+      ["blog", "Blog", "Blog"],
       ["habilidades", "Habilidades", "Skills"],
       ["contacto", "Contacto", "Contact"],
     ];
+    const BLOG = JSON.parse(app.dataset.blog || '{"es":[],"en":[]}');
+    let blogTag = "";
     const F = { area: "", y: "", o: "", t: "" };
     let sel = "Grünenthal";
     const $ = (s) => app.querySelector(s);
@@ -445,6 +475,14 @@ const lang = Astro.params.lang === "en" ? "en" : "es";
       },
       proyectos() {
         return cards() + `<section class="v"><h2>${T("Otros trabajos", "Other work")}</h2><div class="chips">${OTHER.map((o) => `<span><a href="${gh + o}" target="_blank" rel="noopener">${o}</a></span>`).join("")}</div></section>`;
+      },
+      blog() {
+        const posts = BLOG[L] || [];
+        const allTags = [...new Set(posts.flatMap((p) => p.tags))];
+        const list = blogTag ? posts.filter((p) => p.tags.includes(blogTag)) : posts;
+        return `<section class="v hero"><h1>${T("Blog: notas de ingeniería, datos y automatización", "Blog: engineering, data and automation notes")}</h1><p class="mut">${T(`${posts.length} artículos publicados · filtra por etiqueta`, `${posts.length} published articles · filter by tag`)}</p></section>
+        <section class="v"><div class="chips"><button type="button" data-btag="" aria-pressed="${!blogTag}">${T("Todos", "All")}</button>${allTags.map((t) => `<button type="button" data-btag="${t}" aria-pressed="${blogTag === t}">${t}</button>`).join("")}</div></section>
+        <div class="cards">${list.map((p) => `<article class="v"><p class="tag">${p.date}</p><h3><a href="${p.url}">${p.title}</a></h3><p>${p.desc}</p><p class="tag">${p.tags.slice(0, 3).join(" · ")}</p><a href="${p.url}">${T("Leer artículo", "Read article")} →</a></article>`).join("")}</div>`;
       },
       habilidades() {
         const g =
@@ -541,7 +579,7 @@ const lang = Astro.params.lang === "en" ? "en" : "es";
         if (r[i]) r[i].textContent = t;
       });
       const blogLink = $("#blog-link");
-      if (blogLink) blogLink.setAttribute("href", `/${L}/blog/`);
+      if (blogLink) blogLink.setAttribute("href", "#blog");
       app.querySelector("aside h2").textContent = T("Filtros", "Filters");
       [["#fy", T("Año", "Year")], ["#fo", T("Organización", "Organisation")], ["#ft", T("Tecnología", "Technology")]].forEach(([id, t]) => {
         $(id).parentNode.firstChild.textContent = t;
@@ -628,6 +666,10 @@ const lang = Astro.params.lang === "en" ? "en" : "es";
       }
       if (b.dataset.job) {
         sel = b.dataset.job;
+        render();
+      }
+      if (b.dataset.btag !== undefined) {
+        blogTag = b.dataset.btag;
         render();
       }
       if (b.dataset.area) {
