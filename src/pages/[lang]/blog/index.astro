@@ -1,26 +1,26 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import Hero from "@features/blog/components/Hero.astro";
-import Tags from "@features/blog/components/Tags.astro";
-import ListPosts from "@features/blog/components/ListPosts.astro";
+import BlogHome from "@features/blog/BlogHome.astro";
 
 export async function getStaticPaths() {
   return [{ params: { lang: "es" } }, { params: { lang: "en" } }];
 }
 
-const pageTitle = "Blog de Desarrollo Web, Datos & Tecnología | Jonatthan Medalla (Medalcode)";
+const lang = Astro.params.lang === "en" ? "en" : "es";
+const pageTitle =
+  lang === "es"
+    ? "Blog de Desarrollo, Datos & Automatización | Jonatthan Medalla"
+    : "Development, Data & Automation Blog | Jonatthan Medalla";
 const description =
-  "Bienvenido a mi blog, donde comparto sobre desarrollo full stack, análisis de datos, Python, SQL y las últimas tendencias tecnológicas.";
+  lang === "es"
+    ? "Artículos sobre desarrollo full stack, análisis de datos, Python, SQL, Power BI y automatización."
+    : "Articles on full stack development, data analytics, Python, SQL, Power BI, and automation.";
 const ogimage = {
   url: "/images/blogimage.webp",
-  alt: "Blog de Desarrollo Web, Datos y Tecnología - Jonatthan Medalla (Medalcode)",
+  alt: pageTitle,
 };
 ---
 
-<Layout pageTitle={pageTitle} description={description} ogimage={ogimage}>
-  <Hero />
-  <Tags />
-  <div class="px-8 max-sm:px-4">
-    <ListPosts />
-  </div>
+<Layout pageTitle={pageTitle} description={description} ogimage={ogimage} bare>
+  <BlogHome />
 </Layout>
