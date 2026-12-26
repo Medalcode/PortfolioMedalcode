@@ -8,20 +8,16 @@
       } else {
         document.documentElement.classList.remove("dark");
       }
-    </script><meta name="viewport" content="width=device-width"><title>Jonatthan Medalla | Applied AI, automation and data</title><!-- Favicon for different platforms --><link rel="icon" href="/favicon-32x32.png" sizes="32x32"><link rel="icon" href="/favicon-16x16.png" sizes="16x16"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/android-chrome-192x192.png" sizes="192x192"><link rel="icon" href="/android-chrome-512x512.png" sizes="512x512"><!-- Service Worker Registration --><script>
+    </script><meta name="viewport" content="width=device-width"><title>Jonatthan Medalla | Applied AI, automation and data</title><!-- Favicon for different platforms --><link rel="icon" href="/favicon-32x32.png" sizes="32x32"><link rel="icon" href="/favicon-16x16.png" sizes="16x16"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/android-chrome-192x192.png" sizes="192x192"><link rel="icon" href="/android-chrome-512x512.png" sizes="512x512"><!-- Unregister legacy Service Worker --><script>
       if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js')
-            .then(registration => {
-              console.log('SW registered: ', registration);
-            })
-            .catch(registrationError => {
-              console.log('SW registration failed: ', registrationError);
-            });
-        });
+        navigator.serviceWorker.getRegistrations().then((registrations) => {
+          for (const registration of registrations) {
+            registration.unregister();
+          }
+        }).catch(() => {});
       }
-    </script><!-- Web manifest --><link rel="manifest" href="/site.webmanifest"><meta name="description" content="Computer engineer in Santiago, Chile. I automate processes with AI and build data and BI solutions."><meta name="author" content="Jonatthan Medalla | Medalcode"><meta name="robots" content="index, follow"><link rel="canonical" href="https://medalcode.github.io//en/"><!-- Open Graph / Facebook --><meta property="og:title" content="Jonatthan Medalla | Applied AI, automation and data"><meta property="og:description" content="Computer engineer in Santiago, Chile. I automate processes with AI and build data and BI solutions."><meta property="og:image" content="/images/imagedefault.webp"><meta property="og:image:alt" content="Imagen de portada de Jonatthan Medalla (Medalcode)"><meta property="og:url" content="https://medalcode.github.io"><meta property="og:type" content="website"><meta property="og:site_name" content="Portfolio | Jonatthan Medalla (Medalcode)"><meta property="og:locale" content="es_CL"><!-- Twitter Cards --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Jonatthan Medalla | Applied AI, automation and data"><meta name="twitter:description" content="Computer engineer in Santiago, Chile. I automate processes with AI and build data and BI solutions."><meta name="twitter:image" content="https://medalcode.github.io/images/imagedefault.webp"><meta name="twitter:image:alt" content="Imagen de portada de Jonatthan Medalla (Medalcode)"><meta name="twitter:site" content="@TryH4rdGame"><meta name="theme-color" content="#0E0E11"><!-- Sitemap --><link rel="sitemap" href="/sitemap-index.xml"><!-- Schema.org JSON-LD --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jonatthan Medalla | Medalcode","url":"https://medalcode.github.io","image":"https://medalcode.github.io/images/imagedefault.webp","description":"Computer engineer in Santiago, Chile. I automate processes with AI and build data and BI solutions.","jobTitle":"Computer Engineer - Applied AI, Automation and Data","sameAs":["https://x.com/TryH4rdGame","https://github.com/Medalcode","https://www.linkedin.com/in/medalcode/"],"knowsAbout":["Full Stack Development","Python","SQL","Power BI","Data Analytics","Astro","TailwindCSS","JavaScript","TypeScript","Django","React","AWS"]}</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CMTcOisY.js"></script><link rel="stylesheet" href="/_astro/about-me.CJFyEZAG.css">
-<link rel="stylesheet" href="/_astro/index.hR1-fQsI.css"></head> <body class="overflow-x-hidden">  <script>
+    </script><!-- Web manifest --><link rel="manifest" href="/site.webmanifest"><meta name="description" content="Computer engineer in Santiago, Chile. I automate processes with AI and build data and BI solutions."><meta name="author" content="Jonatthan Medalla | Medalcode"><meta name="robots" content="index, follow"><link rel="canonical" href="https://medalcode.vercel.app/en/"><!-- Open Graph / Facebook --><meta property="og:title" content="Jonatthan Medalla | Applied AI, automation and data"><meta property="og:description" content="Computer engineer in Santiago, Chile. I automate processes with AI and build data and BI solutions."><meta property="og:image" content="https://medalcode.vercel.app/images/imagedefault.webp"><meta property="og:image:alt" content="Imagen de portada de Jonatthan Medalla (Medalcode)"><meta property="og:url" content="https://medalcode.vercel.app/en/"><meta property="og:type" content="website"><meta property="og:site_name" content="Portfolio | Jonatthan Medalla (Medalcode)"><meta property="og:locale" content="es_CL"><!-- Twitter Cards --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Jonatthan Medalla | Applied AI, automation and data"><meta name="twitter:description" content="Computer engineer in Santiago, Chile. I automate processes with AI and build data and BI solutions."><meta name="twitter:image" content="https://medalcode.vercel.app/images/imagedefault.webp"><meta name="twitter:image:alt" content="Imagen de portada de Jonatthan Medalla (Medalcode)"><meta name="twitter:site" content="@TryH4rdGame"><meta name="theme-color" content="#0E0E11"><!-- Sitemap --><link rel="sitemap" href="/sitemap-index.xml"><!-- Schema.org JSON-LD --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jonatthan Medalla | Medalcode","url":"https://medalcode.vercel.app","image":"https://medalcode.vercel.app/images/imagedefault.webp","description":"Computer engineer in Santiago, Chile. I automate processes with AI and build data and BI solutions.","jobTitle":"Computer Engineer - Applied AI, Automation and Data","sameAs":["https://x.com/TryH4rdGame","https://github.com/Medalcode","https://www.linkedin.com/in/medalcode/"],"knowsAbout":["Full Stack Development","Python","SQL","Power BI","Data Analytics","Astro","TailwindCSS","JavaScript","TypeScript","Django","React","AWS"]}</script><link rel="stylesheet" href="/_astro/about-me.DnRJQx_g.css">
+<link rel="stylesheet" href="/_astro/index.CegkLHy2.css"></head> <body class="overflow-x-hidden">  <script>
       // Interactive Canvas Background
       const initCanvas = () => {
         const canvas = document.getElementById('bg-canvas');
@@ -119,182 +115,80 @@
       
       initCanvas();
       document.addEventListener('astro:after-swap', initCanvas);
-    </script>  <!-- Reading Progress Bar --> <div id="progress-container" class="fixed top-0 left-0 w-full h-1 z-[100] bg-transparent"> <div id="progress-bar" class="h-full bg-mint-500 w-0 transition-all duration-150 ease-out shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div> </div> <!-- Scroll To Top Button --> <button id="scroll-to-top" aria-label="Scroll to top" class="fixed bottom-8 right-8 z-50 p-3 rounded-full bg-mint-500 hover:bg-mint-600 text-white shadow-lg transition-all duration-300 opacity-0 translate-y-10 group"> <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 group-hover:-translate-y-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path> </svg> </button> <script type="module">const n=()=>{const t=document.querySelector(".hamburger"),e=document.querySelector(".nav-links");!t||t.hasAttribute("data-menu-init")||(t.setAttribute("data-menu-init","true"),t.addEventListener("click",()=>{e?.classList.toggle("expanded"),t.classList.toggle("active")}))};document.addEventListener("astro:page-load",n);console.log("%cPsst! Try pressing Ctrl + \\ (or Cmd + \\)","color: #3b82f6; font-size: 14px; font-weight: bold;");</script> <div class="min-h-[85vh]">  <div id="pbi-app" data-initial-lang="en"> <script type="application/json" id="pbi-blog-data">{"es":[{"title":"Consejos para Nuevos Programadores – Parte 3: Aprende a Buscar Soluciones","desc":"Nadie programa de memoria. Te enseño las técnicas avanzadas para usar Google, Stack Overflow y leer documentación técnica sin perderte en el intento.","date":"2025-12-26","tags":["programación","aprendizaje","desarrollo","debugging"],"url":"/es/blog/posts/consejos-programadores-p3/","img":"/images/posts/blog/search-solutions-banner.webp"},{"title":"Django vs Flask: ¿Cuál Framework de Python Elegir para tu Proyecto?","desc":"Comparación completa entre Django y Flask. Descubre las diferencias, ventajas y desventajas de cada framework para que elijas el mejor para tu proyecto.","date":"2025-12-23","tags":["python","django","flask","backend","desarrollo-web","comparación"],"url":"/es/blog/posts/django-vs-flask/","img":"/images/posts/django-vs-flask/banner.webp"},{"title":"Herramientas que Uso para Mejorar en Programación – Parte 2: GitHub y Control de Versiones","desc":"GitHub es mucho más que un lugar para guardar código. Descubre cómo usar Git y GitHub para mejorar tu flujo de trabajo, colaborar en proyectos y construir tu portafolio.","date":"2025-12-23","tags":["programación","github","git","desarrollo","herramientas"],"url":"/es/blog/posts/herramientas-mejorar-p2/","img":"/images/posts/github-guide/banner.webp"},{"title":"Integración de Transbank en tu Tienda Online: Caso Práctico Tuniforme","desc":"Aprende a integrar la pasarela de pagos Transbank en tu tienda online. Tutorial paso a paso basado en un caso real de e-commerce en Chile.","date":"2025-12-23","tags":["ecommerce","transbank","pagos","chile","django","desarrollo-web"],"url":"/es/blog/posts/integracion-transbank-tutorial/","img":"/images/posts/transbank-tutorial/banner.webp"},{"title":"De Técnico en Telecomunicaciones a Full Stack Developer: Mi Historia","desc":"Mi transición de Técnico en Telecomunicaciones a Full Stack Developer. Desafíos, aprendizajes y consejos para quienes están haciendo un cambio de carrera en tech.","date":"2025-12-23","tags":["carrera","desarrollo","aprendizaje","motivación","historia-personal"],"url":"/es/blog/posts/mi-historia-developer/","img":"/images/posts/mi-historia/banner.webp"},{"title":"Recursos Gratuitos para Aprender Programación en Español","desc":"Guía completa de los mejores recursos gratuitos en español para aprender programación: cursos, canales de YouTube, blogs, comunidades y más.","date":"2025-12-23","tags":["aprendizaje","recursos","español","gratis","educación","programación"],"url":"/es/blog/posts/recursos-gratis-programacion/","img":"/images/posts/recursos-gratis/banner.webp"},{"title":"¿Qué es una API? Explicación para Principiantes","desc":"Descubre qué es una API, cómo funciona y los diferentes tipos que existen. Aprende a hacer peticiones a APIs públicas con Postman.","date":"2025-12-19","tags":["APIs","desarrollo-web","backend","REST","GraphQL","SOAP"],"url":"/es/blog/posts/que-es-una-api/","img":"/images/posts/apis/what-is-an-api.webp"},{"title":"Automatización de Reportes en PDF con Power BI y Power Automate","desc":"Aprende a generar reportes en PDF de manera automática utilizando Power BI y Power Automate. Optimiza la creación y distribución de reportes sin intervención manual.","date":"2025-12-12","tags":["power-automate","power-bi","automatización","reportes"],"url":"/es/blog/posts/power-automate-pasoapaso/","img":"/images/posts/power-automate/banner.webp"},{"title":"Herramientas que Uso para Mejorar en Programación – Parte 1: LeetCode","desc":"LeetCode es una de las mejores plataformas para mejorar en programación competitiva y entrevistas técnicas. Descubre cómo sacarle el máximo provecho.","date":"2025-12-05","tags":["programación","leetcode","desarrollo","aprendizaje"],"url":"/es/blog/posts/herramientas-mejorar-p1/","img":"/images/posts/leetcode/banner.webp"},{"title":"Herramientas que Uso para Mejorar en Programación – Parte 1: LeetCode","desc":"LeetCode es una de las mejores plataformas para mejorar en programación competitiva y entrevistas técnicas. Descubre cómo sacarle el máximo provecho.","date":"2025-12-04","tags":["programación","leetcode","desarrollo","aprendizaje"],"url":"/es/blog/posts/herramientas-mejorar-leetcode/","img":"/images/posts/leetcode/banner.webp"},{"title":"Consejos para Nuevos Programadores – Parte 2: ¡Practica!","desc":"Saber teoría no es suficiente. Si quieres mejorar como programador, tienes que escribir código todos los días. En esta entrada te cuento cómo practicar de manera efectiva para mejorar rápido.","date":"2025-11-28","tags":["programación","aprendizaje","desarrollo"],"url":"/es/blog/posts/consejos-programadores-p2/","img":"/images/posts/practice/banner.webp"},{"title":"Consejos para Nuevos Programadores – Parte 1: ¡Enfócate!","desc":"Si estás empezando en programación, el enfoque es clave. Aprende por qué evitar la dispersión te hará avanzar más rápido y cómo mantener la concentración en tu camino como programador.","date":"2025-11-21","tags":["programación","aprendizaje","desarrollo"],"url":"/es/blog/posts/consejos-programadores-p1/","img":"/images/posts/focus/banner.webp"},{"title":"¿Por qué Todo Programador Debería Tener un Blog?","desc":"Un blog de programación no solo te ayuda a aprender más, sino que también puede abrirte muchas puertas en la industria tech. Descubre por qué deberías tener uno.","date":"2025-11-14","tags":["blogging","programación","desarrollo-web","carrera"],"url":"/es/blog/posts/porque-un-blog/","img":"/images/posts/blog-programacion/banner.webp"},{"title":"The Complete Markdown Guide","desc":"A comprehensive guide to Markdown syntax, covering everything from basic formatting to advanced features. Learn how to create headers, lists, emphasis, and more with this essential markup language for content creation.","date":"2025-04-05","tags":["documentation","tutorial","web-development","content-creation","writing"],"url":"/es/blog/posts/markdown-tutorial/","img":"/images/posts/markdown.webp"},{"title":"NeonMint Template Documentation","desc":"NeonMint is a modern, minimalist template crafted for developers and digital creatives. Its dark-themed layout with mint green highlights delivers a sleek, elegant, and functional visual experience—perfect for portfolios, dashboards, or tech landing pages.","date":"2025-04-04","tags":["documentation","portfolio","web-development","astro","tailwindcss"],"url":"/es/blog/posts/readme-neonmint/","img":"/images/projects/neonmint.webp"},{"title":"Create an Animated Border with Tailwind CSS","desc":"Add a dynamic touch to your designs with an animated border in Tailwind CSS. Learn how to use conic-gradient and animations to achieve an impressive visual effect. 🚀✨","date":"2025-03-27","tags":["CSS","Tailwind","Animation","Frontend","UI"],"url":"/es/blog/posts/how-to-create-an-animated-border-with-tailwind/","img":"/images/posts/animated-borders-tailwind.webp"}],"en":[{"title":"Tips for New Programmers – Part 3: Learn to Search for Solutions","desc":"Nobody programs from memory. I teach you advanced techniques to use Google, Stack Overflow, and read technical documentation without getting lost in the attempt.","date":"2025-12-26","tags":["programming","learning","development","debugging"],"url":"/en/blog/posts/programming-tips-p3/","img":"/images/posts/blog/search-solutions-banner.webp"},{"title":"Django vs Flask: Which Python Framework to Choose for Your Project?","desc":"Complete comparison between Django and Flask. Discover the differences, advantages, and disadvantages of each framework so you can choose the best one for your project.","date":"2025-12-23","tags":["python","django","flask","backend","web-development","comparison"],"url":"/en/blog/posts/django-vs-flask/","img":"/images/posts/django-vs-flask/banner.webp"},{"title":"Free Resources to Learn Programming in English","desc":"Complete guide of the best free resources to learn programming: courses, YouTube channels, blogs, communities, and more.","date":"2025-12-23","tags":["learning","resources","free","education","programming"],"url":"/en/blog/posts/free-programming-resources/","img":"/images/posts/recursos-gratis/banner.webp"},{"title":"From Telecommunications Technician to Full Stack Developer: My Story","desc":"My transition from Telecommunications Technician to Full Stack Developer. Challenges, learnings, and advice for those making a career change in tech.","date":"2025-12-23","tags":["career","development","learning","motivation","personal-story"],"url":"/en/blog/posts/my-developer-story/","img":"/images/posts/mi-historia/banner.webp"},{"title":"Tools I Use to Improve at Programming – Part 2: GitHub and Version Control","desc":"GitHub is much more than a place to store code. Discover how to use Git and GitHub to improve your workflow, collaborate on projects, and build your portfolio.","date":"2025-12-23","tags":["programming","github","git","development","tools"],"url":"/en/blog/posts/tools-to-improve-p2/","img":"/images/posts/github-guide/banner.webp"},{"title":"Transbank Integration in Your Online Store: Tuniforme Case Study","desc":"Learn how to integrate the Transbank payment gateway into your online store. Step-by-step tutorial based on a real e-commerce case in Chile.","date":"2025-12-23","tags":["ecommerce","transbank","payments","chile","django","web-development"],"url":"/en/blog/posts/transbank-integration-tutorial/","img":"/images/posts/transbank-tutorial/banner.webp"},{"title":"What is an API? Explanation for Beginners","desc":"Discover what an API is, how it works, and the different types that exist. Learn to make requests to public APIs with Postman.","date":"2025-12-19","tags":["APIs","web-development","backend","REST","GraphQL","SOAP"],"url":"/en/blog/posts/what-is-an-api/","img":"/images/posts/apis/what-is-an-api.webp"},{"title":"PDF Report Automation with Power BI and Power Automate","desc":"Learn to automatically generate PDF reports using Power BI and Power Automate. Optimize report creation and distribution without manual intervention.","date":"2025-12-12","tags":["power-automate","power-bi","automation","reports"],"url":"/en/blog/posts/power-automate-step-by-step/","img":"/images/posts/power-automate/banner.webp"},{"title":"Tools I Use to Improve at Programming – Part 1: LeetCode","desc":"LeetCode is one of the best platforms to improve at competitive programming and technical interviews. Discover how to get the most out of it.","date":"2025-12-05","tags":["programming","leetcode","development","learning"],"url":"/en/blog/posts/tools-to-improve-p1/","img":"/images/posts/leetcode/banner.webp"},{"title":"Tips for New Programmers – Part 2: Practice!","desc":"Knowing theory is not enough. If you want to improve as a programmer, you have to write code every day. In this post I tell you how to practice effectively to improve quickly.","date":"2025-11-28","tags":["programming","learning","development"],"url":"/en/blog/posts/programming-tips-p2/","img":"/images/posts/practice/banner.webp"},{"title":"Tips for New Programmers – Part 1: Stay Focused!","desc":"If you are starting in programming, focus is key. Learn why avoiding dispersion will make you progress faster and how to maintain concentration on your path as a programmer.","date":"2025-11-21","tags":["programming","learning","development"],"url":"/en/blog/posts/programming-tips-p1/","img":"/images/posts/focus/banner.webp"},{"title":"Why Every Programmer Should Have a Blog?","desc":"A programming blog not only helps you learn more, but can also open many doors in the tech industry. Discover why you should have one.","date":"2025-11-14","tags":["blogging","programming","web-development","career"],"url":"/en/blog/posts/why-a-blog/","img":"/images/posts/blog-programacion/banner.webp"},{"title":"The Complete Markdown Guide","desc":"A comprehensive guide to Markdown syntax, covering everything from basic formatting to advanced features. Learn how to create headers, lists, emphasis, and more with this essential markup language for content creation.","date":"2025-04-05","tags":["documentation","tutorial","web-development","content-creation","writing"],"url":"/en/blog/posts/markdown-tutorial/","img":"/images/posts/markdown.webp"},{"title":"NeonMint Template Documentation","desc":"NeonMint is a modern, minimalist template crafted for developers and digital creatives. Its dark-themed layout with mint green highlights delivers a sleek, elegant, and functional visual experience—perfect for portfolios, dashboards, or tech landing pages.","date":"2025-04-04","tags":["documentation","portfolio","web-development","astro","tailwindcss"],"url":"/en/blog/posts/readme-neonmint/","img":"/images/projects/neonmint.webp"},{"title":"Create an Animated Border with Tailwind CSS","desc":"Add a dynamic touch to your designs with an animated border in Tailwind CSS. Learn how to use conic-gradient and animations to achieve an impressive visual effect. 🚀✨","date":"2025-03-27","tags":["CSS","Tailwind","Animation","Frontend","UI"],"url":"/en/blog/posts/how-to-create-an-animated-border-with-tailwind/","img":"/images/posts/animated-borders-tailwind.webp"}]}</script> <header class="pad"> <b> <img src="/images/jonatthan-profile.webp" alt="" width="28" height="28">
-Portafolio_Jonatthan_Medalla
-</b> <div class="top"> <span>jonatthan.medalla@gmail.com</span> <button id="theme" type="button"></button> <button id="lang" type="button"></button> </div> </header> <div class="ribbon pad"> <a href="/cv/Jonatthan-Medalla-CV.pdf" target="_blank" rel="noopener">Exportar CV</a> <button id="copy" type="button">Copiar correo</button> <a href="https://github.com/Medalcode" target="_blank" rel="noopener">Ver código</a> <a href="#contacto">Contactar</a> <a id="blog-link" href="#blog">Blog</a> </div> <div class="work"> <div class="rail" id="rail"></div> <div class="shell pad" id="shell"> <main id="main" class="page"></main> <aside class="v" aria-label="Filtros"> <h2>Filtros</h2> <div class="chips" id="areas" role="group" aria-label="Área"></div> <label>Año<select id="fy"></select></label> <label>Organización<select id="fo"></select></label> <label>Tecnología<select id="ft"></select></label> <button class="btn" id="reset" type="button">Borrar filtros</button> </aside> </div> </div> <nav class="pad" id="tabs"></nav> <div class="status pad" id="status"></div> </div> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@500&display=swap">  <script>
-  function initPbiApp() {
+    </script>  <!-- Reading Progress Bar --> <div id="progress-container" class="fixed top-0 left-0 w-full h-1 z-[100] bg-transparent"> <div id="progress-bar" class="h-full bg-mint-500 w-0 transition-all duration-150 ease-out shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div> </div> <!-- Scroll To Top Button --> <button id="scroll-to-top" aria-label="Scroll to top" class="fixed bottom-8 right-8 z-50 p-3 rounded-full bg-mint-500 hover:bg-mint-600 text-white shadow-lg transition-all duration-300 opacity-0 translate-y-10 group"> <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 group-hover:-translate-y-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path> </svg> </button> <script type="module">const n=()=>{const t=document.querySelector(".hamburger"),e=document.querySelector(".nav-links");!t||t.hasAttribute("data-menu-init")||(t.setAttribute("data-menu-init","true"),t.addEventListener("click",()=>{e?.classList.toggle("expanded"),t.classList.toggle("active")}))};document.addEventListener("astro:page-load",n);console.log("%cPsst! Try pressing Ctrl + \\ (or Cmd + \\)","color: #3b82f6; font-size: 14px; font-weight: bold;");</script> <div class="min-h-[85vh]">  <div id="pbi-app" data-lang="en"> <script type="application/json" id="pbi-data">{"lang":"en","otherLang":"es","email":"jonatthan.medalla@gmail.com","github":"https://github.com/Medalcode","headline":"I used to connect systems. Now I teach them to decide.","lead":"Jonatthan Medalla, computer engineer. Applied AI, automation and data. Over 13 years around data and telecom. Today I automate processes with AI.","contactTitle":"Still running a process by hand?","contactText":"I am open to applied AI, automation and data / BI roles, in Santiago or remote.","web3formsKey":"","jobs":[{"id":"Konecta","company":"Konecta Chile","c":"#8a8886","a":[2007,1],"b":[2009,7],"r":"Systems Support Executive","areas":["Support & systems"],"tec":[],"h":["Handled technical requests, diagnosed software incidents and documented fixes."]},{"id":"VTR","company":"VTR","c":"#118dff","a":[2009,8],"b":[2023,1],"r":"Senior Backoffice Executive: systems and process analysis","areas":["Data & BI","Support & systems"],"tec":["SQL"],"h":["Wrote SQL queries and consolidated operational indicators to support decisions.","Diagnosed data inconsistencies and complex incidents with technical teams."]},{"id":"Toalla a la Carta","company":"Toalla a la Carta","c":"#118dff","a":[2023,9],"b":[2025,2],"r":"Co-Founder: web development and digital solutions","areas":[],"tec":[],"h":["Designed, built and ran the company website and digital tools.","Connected sales and operations processes and analysed customer and order indicators."]},{"id":"Soprole","company":"Soprole","c":"#e66c37","a":[2025,3],"b":[2025,6],"r":"Programmer Analyst Intern: Data and BI","areas":["Data & BI","Automation"],"tec":["SQL","Power BI","Power Automate"],"h":["Took part in migrating 22 operational reports from Excel to Power BI.","Designed data models, Power Query transformations and DAX measures for logistics and inventory indicators.","Automated report refresh and distribution with Power Automate."]},{"id":"EntelConnect","company":"EntelConnect","c":"var(--purple)","a":[2026,3],"b":[2026,6],"r":"Help Desk Executive: incident analysis","areas":["Support & systems"],"tec":[],"h":["Diagnosed incidents in technology services and documented root causes and fixes.","Triaged, escalated and tracked technical cases against service levels (SLA)."]},{"id":"Grünenthal","company":"Grünenthal Group","c":"#d9a800","a":[2026,9],"b":[2026,12],"r":"Computer Engineering Intern: AI and Automation","areas":["Applied AI","Automation","Data & BI"],"tec":["IA / ML","Power BI","Power Automate"],"h":["Designed and built an AI-assisted quality evaluation solution for safety leadership routines (EHS), with structured, weighted criteria.","Automated capture, evaluation and follow-up across Microsoft Forms, SharePoint, Power Automate and Outlook, with traceability.","Built Power BI dashboards and wrote the technical and functional documentation."]}],"projects":[{"id":"SecureCode","t":"Repository security","d":"Checks security controls on GitHub repositories and stores the evidence behind each result with a SHA-256 hash.","s":"Python, FastAPI, PostgreSQL, Docker","url":"https://github.com/Medalcode/SecureCode","areas":["Development","Automation"],"tec":["Python"]},{"id":"FraudSense","t":"Fraud risk","d":"Scores the risk of a transaction and explains which signals drive it. Capstone project, trained on synthetic data.","s":"XGBoost, SHAP, FastAPI, Streamlit","url":"https://github.com/Medalcode/FraudSense","areas":["Applied AI","Data & BI","Development"],"tec":["Python","IA / ML"]},{"id":"CodeAgent","t":"Code agents","d":"Agents that plan, explore, edit and verify changes on repositories, using local or cloud models.","s":"Python, Ollama","url":"https://github.com/Medalcode/CodeAgent","areas":["Applied AI","Development"],"tec":["Python","IA / ML"]},{"id":"AgentHire","t":"Job applications","d":"Finds job offers, scores the fit and prepares tailored applications.","s":"FastAPI, n8n, Next.js, PostgreSQL","url":"https://github.com/Medalcode/AgentHire","areas":["Applied AI","Automation","Development"],"tec":["Python","IA / ML"]}],"others":[{"id":"NetOpsToolkit","url":"https://github.com/Medalcode/NetOpsToolkit"},{"id":"EquiScan","url":"https://github.com/Medalcode/EquiScan"},{"id":"Privia","url":"https://github.com/Medalcode/Privia"},{"id":"DocuMind","url":"https://github.com/Medalcode/DocuMind"},{"id":"FrictionLog","url":"https://github.com/Medalcode/FrictionLog"},{"id":"portafolio_bi","url":"https://github.com/Medalcode/portafolio_bi"},{"id":"Skema","url":"https://github.com/Medalcode/Skema"},{"id":"portafolio_data","url":"https://github.com/Medalcode/portafolio_data"},{"id":"ToallaALaCarta","url":"https://github.com/Medalcode/Toallaalacarta"}],"blog":[{"title":"Tips for New Programmers – Part 3: Learn to Search for Solutions","desc":"Nobody programs from memory. I teach you advanced techniques to use Google, Stack Overflow, and read technical documentation without getting lost in the attempt.","date":"2025-12-26","tags":["programming","learning","development","debugging"],"url":"/en/blog/posts/programming-tips-p3/"},{"title":"Django vs Flask: Which Python Framework to Choose for Your Project?","desc":"Complete comparison between Django and Flask. Discover the differences, advantages, and disadvantages of each framework so you can choose the best one for your project.","date":"2025-12-23","tags":["python","django","flask","backend","web-development","comparison"],"url":"/en/blog/posts/django-vs-flask/"},{"title":"Free Resources to Learn Programming in English","desc":"Complete guide of the best free resources to learn programming: courses, YouTube channels, blogs, communities, and more.","date":"2025-12-23","tags":["learning","resources","free","education","programming"],"url":"/en/blog/posts/free-programming-resources/"},{"title":"From Telecommunications Technician to Full Stack Developer: My Story","desc":"My transition from Telecommunications Technician to Full Stack Developer. Challenges, learnings, and advice for those making a career change in tech.","date":"2025-12-23","tags":["career","development","learning","motivation","personal-story"],"url":"/en/blog/posts/my-developer-story/"},{"title":"Tools I Use to Improve at Programming – Part 2: GitHub and Version Control","desc":"GitHub is much more than a place to store code. Discover how to use Git and GitHub to improve your workflow, collaborate on projects, and build your portfolio.","date":"2025-12-23","tags":["programming","github","git","development","tools"],"url":"/en/blog/posts/tools-to-improve-p2/"},{"title":"Transbank Integration in Your Online Store: Tuniforme Case Study","desc":"Learn how to integrate the Transbank payment gateway into your online store. Step-by-step tutorial based on a real e-commerce case in Chile.","date":"2025-12-23","tags":["ecommerce","transbank","payments","chile","django","web-development"],"url":"/en/blog/posts/transbank-integration-tutorial/"},{"title":"What is an API? Explanation for Beginners","desc":"Discover what an API is, how it works, and the different types that exist. Learn to make requests to public APIs with Postman.","date":"2025-12-19","tags":["APIs","web-development","backend","REST","GraphQL","SOAP"],"url":"/en/blog/posts/what-is-an-api/"},{"title":"PDF Report Automation with Power BI and Power Automate","desc":"Learn to automatically generate PDF reports using Power BI and Power Automate. Optimize report creation and distribution without manual intervention.","date":"2025-12-12","tags":["power-automate","power-bi","automation","reports"],"url":"/en/blog/posts/power-automate-step-by-step/"},{"title":"Tools I Use to Improve at Programming – Part 1: LeetCode","desc":"LeetCode is one of the best platforms to improve at competitive programming and technical interviews. Discover how to get the most out of it.","date":"2025-12-05","tags":["programming","leetcode","development","learning"],"url":"/en/blog/posts/tools-to-improve-p1/"},{"title":"Tips for New Programmers – Part 2: Practice!","desc":"Knowing theory is not enough. If you want to improve as a programmer, you have to write code every day. In this post I tell you how to practice effectively to improve quickly.","date":"2025-11-28","tags":["programming","learning","development"],"url":"/en/blog/posts/programming-tips-p2/"},{"title":"Tips for New Programmers – Part 1: Stay Focused!","desc":"If you are starting in programming, focus is key. Learn why avoiding dispersion will make you progress faster and how to maintain concentration on your path as a programmer.","date":"2025-11-21","tags":["programming","learning","development"],"url":"/en/blog/posts/programming-tips-p1/"},{"title":"Why Every Programmer Should Have a Blog?","desc":"A programming blog not only helps you learn more, but can also open many doors in the tech industry. Discover why you should have one.","date":"2025-11-14","tags":["blogging","programming","web-development","career"],"url":"/en/blog/posts/why-a-blog/"}],"areas":["Applied AI","Automation","Data & BI","Development","Support & systems"],"tec":["SQL","Python","Power BI","Power Automate","IA / ML"],"pages":[["resumen","Overview"],["experiencia","Experience"],["proyectos","Projects"],["blog","Blog"],["habilidades","Skills"],["contacto","Contact"]],"skillsGroups":[{"title":"AI and automation","items":["Generative AI","agents","Machine Learning","AI Builder","prompt design and evaluation","Power Automate","SharePoint","Microsoft Forms"]},{"title":"Data and BI","items":["SQL","Power BI","Power Query","DAX","ETL","data modelling","MySQL","MongoDB"]},{"title":"Development","items":["Python","FastAPI","Django","REST APIs","JavaScript","React","Node.js","Git"]},{"title":"Cloud and infrastructure","items":["AWS","Google Cloud","Docker","Linux","Jira"]},{"title":"Languages","items":["Spanish (native)","English (intermediate)"]},{"title":"Education","items":["Computer Engineering degree — INACAP, 2023 to 2026","Programmer Analyst — INACAP, 2023 to 2024","Telecommunications Technician — Liceo Industrial Hardware, 1999 to 2002"]},{"title":"Selected certifications","items":["Analysis and Visualization of Data with Power BI, Microsoft (2026)","Google Cloud Essentials, Google (2026)","AWS Cloud Quest: Generative AI Practitioner (2025)","AWS Cloud Quest: Cloud Practitioner (2025)"]}],"formLabels":{"name":"Name","email":"Email","message":"Message","send":"Send message","sending":"Sending…","ok":"Message sent. I will reply soon.","err":"Could not send. Email me directly at jonatthan.medalla@gmail.com.","missingKey":"Form key not configured yet. Please email jonatthan.medalla@gmail.com directly."}}</script> <header class="pad"> <b> <img src="/images/jonatthan-profile.webp" alt="Jonatthan Medalla" width="28" height="28"> <span>Portafolio_Jonatthan_Medalla</span> </b> <div class="top"> <span class="top-email">jonatthan.medalla@gmail.com</span> <button id="theme" type="button">☾ Dark</button> <a id="lang-link" class="top-lang" href="/es/" hreflang="es"> 🌐 ES </a> </div> </header> <div class="ribbon pad"> <a href="/cv/Jonatthan-Medalla-CV.pdf" target="_blank" rel="noopener">Export CV</a> <button id="copy" type="button">Copy email</button> <a href="https://github.com/Medalcode" target="_blank" rel="noopener">View code</a> <a href="#contacto">Contact</a> <a href="#blog">Blog</a> </div> <div class="work"> <div class="rail" id="rail"> <a href="#resumen" title="Report view" aria-label="Report view" aria-current="page"> <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 21h18M6 21v-8h3v8M11 21V4h3v17M16 21v-11h3v11"></path></svg> </a> <a href="#tabla" title="Table view" aria-label="Table view"> <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M3 14.5h18M9 9v11M15 9v11"></path></svg> </a> <a href="#modelo" title="Model view" aria-label="Model view"> <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3h7v6H3zM14 9h7v6h-7zM3 15h7v6H3zM10 6h2v12h-2M12 12h2"></path></svg> </a> <a href="#dax" title="DAX queries" aria-label="DAX queries"> <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M10 12l-2 3 2 3M14 12l2 3-2 3"></path></svg> </a> </div> <div class="shell pad" id="shell"> <main id="main" class="page"> <section class="v hero"> <h1>I used to connect systems. Now I teach them to decide.</h1> <p class="mut">Jonatthan Medalla, computer engineer. Applied AI, automation and data. Over 13 years around data and telecom. Today I automate processes with AI.</p> </section> <div class="kpis"> <div class="v kpi"><strong>13+</strong><span>years analysing data with SQL</span></div> <div class="v kpi"><strong>22</strong><span>reports in the Excel to Power BI migration I took part in</span></div> <div class="v kpi"><strong>4</strong><span>personal projects in selection</span></div> <div class="v kpi"><strong>6</strong><span>organisations in selection</span></div> </div> <section class="v"> <h2>Career by year (select a bar to see details)</h2> <button type="button" class="row" data-job="Konecta" aria-pressed="false" title="Konecta: 01/2007 a 07/2009"> <span style="font-weight:400">Konecta</span> <span class="track"> <span class="bar" style="left:0%;width:12.916666666666288%;background:#8a8886"></span> </span> </button><button type="button" class="row" data-job="VTR" aria-pressed="false" title="VTR: 08/2009 a 01/2023"> <span style="font-weight:400">VTR</span> <span class="track"> <span class="bar" style="left:12.916666666666288%;width:67.5%;background:#118dff"></span> </span> </button><button type="button" class="row" data-job="Toalla a la Carta" aria-pressed="false" title="Toalla a la Carta: 09/2023 a 02/2025"> <span style="font-weight:400">Toalla a la Carta</span> <span class="track"> <span class="bar" style="left:83.33333333333371%;width:7.5%;background:#118dff"></span> </span> </button><button type="button" class="row" data-job="Soprole" aria-pressed="false" title="Soprole: 03/2025 a 06/2025"> <span style="font-weight:400">Soprole</span> <span class="track"> <span class="bar" style="left:90.83333333333371%;width:1.6666666666662877%;background:#e66c37"></span> </span> </button><button type="button" class="row" data-job="EntelConnect" aria-pressed="false" title="EntelConnect: 03/2026 a 06/2026"> <span style="font-weight:400">EntelConnect</span> <span class="track"> <span class="bar" style="left:95.83333333333371%;width:1.6666666666662877%;background:var(--purple)"></span> </span> </button><button type="button" class="row" data-job="Grünenthal" aria-pressed="true" title="Grünenthal: 09/2026 a 12/2026"> <span style="font-weight:700">Grünenthal</span> <span class="track"> <span class="bar" style="left:98.33333333333371%;width:1.6666666666662877%;background:#d9a800"></span> </span> </button> <div class="axis"><span>2007</span><span>2012</span><span>2017</span><span>2022</span><span>2027</span></div> </section> <div class="two"> <section class="v"> <h2>Matrix: skill by destination</h2> <div class="scroll"> <table> <thead><tr><th>Destination</th><th>SQL</th><th>Python</th><th>Power BI</th><th>Power Automate</th><th>IA / ML</th></tr></thead> <tbody> <tr class> <td><button type="button" data-job="SecureCode">SecureCode</button></td> <td></td><td class="on" aria-label="yes">●</td><td></td><td></td><td></td> </tr><tr class> <td><button type="button" data-job="FraudSense">FraudSense</button></td> <td></td><td class="on" aria-label="yes">●</td><td></td><td></td><td class="on" aria-label="yes">●</td> </tr><tr class> <td><button type="button" data-job="CodeAgent">CodeAgent</button></td> <td></td><td class="on" aria-label="yes">●</td><td></td><td></td><td class="on" aria-label="yes">●</td> </tr><tr class> <td><button type="button" data-job="AgentHire">AgentHire</button></td> <td></td><td class="on" aria-label="yes">●</td><td></td><td></td><td class="on" aria-label="yes">●</td> </tr><tr class> <td><button type="button" data-job="VTR">VTR</button></td> <td class="on" aria-label="yes">●</td><td></td><td></td><td></td><td></td> </tr><tr class> <td><button type="button" data-job="Soprole">Soprole</button></td> <td class="on" aria-label="yes">●</td><td></td><td class="on" aria-label="yes">●</td><td class="on" aria-label="yes">●</td><td></td> </tr><tr class="sel"> <td><button type="button" data-job="Grünenthal">Grünenthal</button></td> <td></td><td></td><td class="on" aria-label="yes">●</td><td class="on" aria-label="yes">●</td><td class="on" aria-label="yes">●</td> </tr> </tbody> </table> </div> </section> <section class="v" aria-live="polite"> <h2>Details: Grünenthal</h2>  <p><b>Computer Engineering Intern: AI and Automation</b><br><span class="mut">09/2026 a 12/2026</span></p> <ul><li>Designed and built an AI-assisted quality evaluation solution for safety leadership routines (EHS), with structured, weighted criteria.</li><li>Automated capture, evaluation and follow-up across Microsoft Forms, SharePoint, Power Automate and Outlook, with traceability.</li><li>Built Power BI dashboards and wrote the technical and functional documentation.</li></ul>  </section> </div> </main> <aside id="filters-panel" class="v" aria-label="Filters"> <details id="filters-details" open> <summary>Filters</summary> <div class="filters-body"> <div class="chips" id="areas" role="group" aria-label="Area"> <button type="button" data-area="Applied AI" aria-pressed="false">Applied AI</button><button type="button" data-area="Automation" aria-pressed="false">Automation</button><button type="button" data-area="Data &#38; BI" aria-pressed="false">Data &amp; BI</button><button type="button" data-area="Development" aria-pressed="false">Development</button><button type="button" data-area="Support &#38; systems" aria-pressed="false">Support &amp; systems</button> </div> <label>Year<select id="fy"><option value="">All</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option></select></label> <label>Organisation<select id="fo"><option value="">All</option><option>Konecta</option><option>VTR</option><option>Toalla a la Carta</option><option>Soprole</option><option>EntelConnect</option><option>Grünenthal</option></select></label> <label>Technology<select id="ft"><option value="">All</option><option>SQL</option><option>Python</option><option>Power BI</option><option>Power Automate</option><option>IA / ML</option></select></label> <button class="btn" id="reset" type="button">Clear filters</button> </div> </details> </aside> </div> </div> <nav class="pad" id="tabs" aria-label="Report sheets"> <a href="#resumen" aria-current="page">Overview</a><a href="#experiencia">Experience</a><a href="#proyectos">Projects</a><a href="#blog">Blog</a><a href="#habilidades">Skills</a><a href="#contacto">Contact</a> </nav> <div class="status pad" id="status">Page 1 of 6</div> </div> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@500&display=swap">  <script>
+  (() => {
     const app = document.getElementById("pbi-app");
-    if (!app || app.dataset.pbiReady === "1") return;
+    const dataEl = document.getElementById("pbi-data");
+    if (!app || !dataEl || app.dataset.pbiReady === "1") return;
     app.dataset.pbiReady = "1";
 
-    let L = app.dataset.initialLang === "en" ? "en" : "es";
-    try {
-      const saved = localStorage.getItem("lang");
-      if (saved === "en" || saved === "es") L = saved;
-    } catch {}
-
+    const D = JSON.parse(dataEl.textContent || "{}");
+    const L = D.lang === "en" ? "en" : "es";
     const T = (es, en) => (L === "en" ? en : es);
-    const AREAS_EN = ["Applied AI", "Automation", "Data & BI", "Development", "Support & systems"];
-    const EN = {
-      "Ejecutivo de Soporte de Sistemas": "Systems Support Executive",
-      "Gestioné requerimientos técnicos, diagnostiqué incidencias de software y documenté soluciones.": "Handled technical requests, diagnosed software incidents and documented solutions.",
-      "Ejecutivo Senior Backoffice: análisis de sistemas y procesos": "Senior Backoffice Executive: systems and process analysis",
-      "Elaboré consultas SQL y consolidé indicadores operacionales para la toma de decisiones.": "Wrote SQL queries and consolidated operational indicators for decision making.",
-      "Diagnostiqué inconsistencias de datos e incidencias complejas junto a equipos técnicos.": "Diagnosed data inconsistencies and complex incidents with technical teams.",
-      "Co-Fundador: desarrollo web y soluciones digitales": "Co-founder: web development and digital solutions",
-      "Diseñé, desarrollé y administré el sitio web y las herramientas digitales.": "Designed, built and ran the website and digital tools.",
-      "Integré procesos comerciales y analicé indicadores de clientes y pedidos.": "Integrated sales processes and analysed customer and order indicators.",
-      "Practicante Analista Programador: Datos y BI": "Programmer Analyst Intern: Data & BI",
-      "Participé en la migración de 22 reportes operacionales de Excel a Power BI.": "Took part in moving 22 operational reports from Excel to Power BI.",
-      "Diseñé modelos de datos, transformaciones con Power Query y medidas DAX.": "Designed data models, Power Query transformations and DAX measures.",
-      "Automaticé la actualización y distribución de reportes con Power Automate.": "Automated report refresh and distribution with Power Automate.",
-      "Ejecutivo Help Desk: análisis de incidencias": "Help Desk Executive: incident analysis",
-      "Diagnostiqué incidencias y documenté causas raíz y resoluciones.": "Diagnosed incidents and documented root causes and fixes.",
-      "Clasifiqué, derivé y seguí casos según niveles de servicio (SLA).": "Triaged, escalated and tracked cases against service levels (SLA).",
-      "Práctica de Ingeniería Informática: IA y Automatización": "Computer Engineering Internship: AI and Automation",
-      "Diseñé e implementé una evaluación de calidad asistida por IA para rutinas de liderazgo en seguridad (EHS), con AI Builder y criterios ponderados.": "Designed and built an AI-assisted quality evaluation for safety leadership routines (EHS), with AI Builder and weighted criteria.",
-      "Integré Microsoft Forms, SharePoint, Power Automate y Outlook con trazabilidad.": "Integrated Microsoft Forms, SharePoint, Power Automate and Outlook with traceability.",
-      "Desarrollé dashboards en Power BI y la documentación técnica y funcional.": "Built Power BI dashboards and wrote the technical and functional documentation.",
-      "Seguridad en repositorios": "Repository security",
-      "Riesgo de fraude": "Fraud risk",
-      "Agentes de código": "Code agents",
-      "Postulaciones": "Job applications",
-      "Evalúa controles de seguridad en repositorios de GitHub y guarda la evidencia de cada resultado con hash SHA-256.": "Checks security controls on GitHub repositories and stores the evidence behind each result with a SHA-256 hash.",
-      "Puntúa el riesgo de una transacción y explica qué señales lo justifican. Proyecto de título, entrenado con datos sintéticos.": "Scores transaction risk and explains which signals drive it. Capstone project, trained on synthetic data.",
-      "Agentes que planifican, exploran, editan y verifican cambios sobre repositorios, con modelos locales o en la nube.": "Agents that plan, explore, edit and verify repository changes, using local or cloud models.",
-      "Busca ofertas laborales, evalúa su compatibilidad y prepara postulaciones personalizadas.": "Finds job offers, scores the fit and prepares tailored applications.",
-    };
-    const tx = (s) => (L === "en" ? EN[s] || s : s);
-    const AREAS = ["IA aplicada", "Automatización", "Datos y BI", "Desarrollo", "Soporte y sistemas"];
-    const [IA, AU, DA, DE, SO] = AREAS;
-    const areaName = (a) => (L === "en" ? AREAS_EN[AREAS.indexOf(a)] : a);
+    const JOBS = D.jobs || [];
+    const PROJ = D.projects || [];
+    const OTHER = D.others || [];
+    const BLOG = D.blog || [];
+    const AREAS = D.areas || [];
+    const TEC = D.tec || [];
+    const PAGES = D.pages || [];
 
-    const JOBS = [
-      { id: "Konecta", c: "#8a8886", a: [2007, 1], b: [2009, 7], r: "Ejecutivo de Soporte de Sistemas", areas: [SO], tec: [], h: ["Gestioné requerimientos técnicos, diagnostiqué incidencias de software y documenté soluciones."] },
-      { id: "VTR", c: "#118dff", a: [2009, 8], b: [2023, 1], r: "Ejecutivo Senior Backoffice: análisis de sistemas y procesos", areas: [DA, SO], tec: ["SQL"], h: ["Elaboré consultas SQL y consolidé indicadores operacionales para la toma de decisiones.", "Diagnostiqué inconsistencias de datos e incidencias complejas junto a equipos técnicos."] },
-      { id: "Toalla a la Carta", c: "var(--navy)", a: [2023, 9], b: [2025, 2], r: "Co-Fundador: desarrollo web y soluciones digitales", areas: [DE], tec: [], h: ["Diseñé, desarrollé y administré el sitio web y las herramientas digitales.", "Integré procesos comerciales y analicé indicadores de clientes y pedidos."] },
-      { id: "Soprole", c: "#e66c37", a: [2025, 3], b: [2025, 6], r: "Practicante Analista Programador: Datos y BI", areas: [DA, AU], tec: ["SQL", "Power BI", "Power Automate"], h: ["Participé en la migración de 22 reportes operacionales de Excel a Power BI.", "Diseñé modelos de datos, transformaciones con Power Query y medidas DAX.", "Automaticé la actualización y distribución de reportes con Power Automate."] },
-      { id: "EntelConnect", c: "var(--purple)", a: [2026, 3], b: [2026, 6], r: "Ejecutivo Help Desk: análisis de incidencias", areas: [SO], tec: [], h: ["Diagnostiqué incidencias y documenté causas raíz y resoluciones.", "Clasifiqué, derivé y seguí casos según niveles de servicio (SLA)."] },
-      { id: "Grünenthal", c: "#d9a800", a: [2026, 9], b: [2026, 12], r: "Práctica de Ingeniería Informática: IA y Automatización", areas: [IA, AU, DA], tec: ["IA / ML", "Power BI", "Power Automate"], h: ["Diseñé e implementé una evaluación de calidad asistida por IA para rutinas de liderazgo en seguridad (EHS), con AI Builder y criterios ponderados.", "Integré Microsoft Forms, SharePoint, Power Automate y Outlook con trazabilidad.", "Desarrollé dashboards en Power BI y la documentación técnica y funcional."] },
-    ];
-    const gh = "https://github.com/Medalcode/";
-    const PROJ = [
-      { id: "SecureCode", t: "Seguridad en repositorios", d: "Evalúa controles de seguridad en repositorios de GitHub y guarda la evidencia de cada resultado con hash SHA-256.", s: "Python, FastAPI, PostgreSQL, Docker", areas: [DE, AU], tec: ["Python"] },
-      { id: "FraudSense", t: "Riesgo de fraude", d: "Puntúa el riesgo de una transacción y explica qué señales lo justifican. Proyecto de título, entrenado con datos sintéticos.", s: "XGBoost, SHAP, FastAPI, Streamlit", areas: [IA, DA, DE], tec: ["Python", "IA / ML"] },
-      { id: "CodeAgent", t: "Agentes de código", d: "Agentes que planifican, exploran, editan y verifican cambios sobre repositorios, con modelos locales o en la nube.", s: "Python, Ollama", areas: [IA, DE], tec: ["Python", "IA / ML"] },
-      { id: "AgentHire", t: "Postulaciones", d: "Busca ofertas laborales, evalúa su compatibilidad y prepara postulaciones personalizadas.", s: "FastAPI, n8n, Next.js, PostgreSQL", areas: [IA, AU, DE], tec: ["Python", "IA / ML"] },
-    ];
-    const OTHER = ["FrictionLog", "Skema", "DocuMind", "EquiScan", "NetOpsToolkit", "Privia", "portafolio_bi", "portafolio_data"];
-    const TEC = ["SQL", "Python", "Power BI", "Power Automate", "IA / ML"];
-    const PAGES = [
-      ["resumen", "Resumen", "Overview"],
-      ["experiencia", "Experiencia", "Experience"],
-      ["proyectos", "Proyectos", "Projects"],
-      ["blog", "Blog", "Blog"],
-      ["habilidades", "Habilidades", "Skills"],
-      ["contacto", "Contacto", "Contact"],
-    ];
-    let BLOG = { es: [], en: [] };
-    try {
-      const blogEl = document.getElementById("pbi-blog-data");
-      if (blogEl && blogEl.textContent) BLOG = JSON.parse(blogEl.textContent);
-    } catch {}
-    let blogTag = "";
     const F = { area: "", y: "", o: "", t: "" };
-    let sel = "Grünenthal";
+    let sel = (JOBS.find((j) => j.id === "Grünenthal") || JOBS[JOBS.length - 1] || {}).id || "";
+    let blogTag = "";
+    let q = 0;
+    let ran = true;
+    const FILTER_VIEWS = new Set(["resumen", "experiencia", "proyectos"]);
+
     const $ = (s) => app.querySelector(s);
     const okBase = (x) => (!F.area || x.areas.includes(F.area)) && (!F.t || x.tec.includes(F.t));
     const okJob = (j) => okBase(j) && (!F.o || j.id === F.o) && (!F.y || (+F.y >= j.a[0] && +F.y <= j.b[0]));
-    const okProj = okBase;
-    const fecha = (d) => String(d[1]).padStart(2, "0") + "/" + d[0];
+    const okProj = (p) => okBase(p);
+    const fecha = (d) => `${String(d[1]).padStart(2, "0")}/${d[0]}`;
     const pos = (d) => ((d[0] + (d[1] - 1) / 12 - 2007) / 20) * 100;
-    const code = (p) => `<a href="${gh + p}" target="_blank" rel="noopener">${T("Ver código", "View code")}</a>`;
+    const codeLink = (url) => `<a href="${url}" target="_blank" rel="noopener">${T("Ver código", "View code")}</a>`;
+    const meses = (j) => (j.b[0] - j.a[0]) * 12 + j.b[1] - j.a[1] + 1;
+    const table = (head, rows) => `<div class="scroll"><table class="grid"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+
+    function ensureVisibleSelection() {
+      const visibleJobs = JOBS.filter(okJob);
+      const visibleProj = PROJ.filter(okProj);
+      const curJob = visibleJobs.find((j) => j.id === sel);
+      const curProj = visibleProj.find((p) => p.id === sel);
+      if (!curJob && !curProj) {
+        sel = (visibleJobs[visibleJobs.length - 1] || visibleProj[0] || {}).id || "";
+      }
+    }
 
     function gantt() {
       return `<section class="v"><h2>${T("Trayectoria por año (selecciona una barra para ver el detalle)", "Career by year (select a bar to see details)")}</h2>
       ${JOBS.map((j) => `<button type="button" class="row" data-job="${j.id}" aria-pressed="${sel === j.id}" title="${j.id}: ${fecha(j.a)} a ${fecha(j.b)}"><span style="font-weight:${sel === j.id ? 700 : 400}">${j.id}</span><span class="track"><span class="bar ${okJob(j) ? "" : "dim"}" style="left:${pos(j.a)}%;width:${pos([j.b[0], j.b[1] + 1]) - pos(j.a)}%;background:${j.c}"></span></span></button>`).join("")}
       <div class="axis"><span>2007</span><span>2012</span><span>2017</span><span>2022</span><span>2027</span></div></section>`;
     }
+
     function cards() {
       const l = PROJ.filter(okProj);
       return l.length
-        ? `<div class="cards">${l.map((p) => `<article class="v"><h3>${p.id}</h3><p class="tag">${tx(p.t)}</p><p>${tx(p.d)}</p><p class="tag">${p.s}</p>${code(p.id)}</article>`).join("")}</div>`
+        ? `<div class="cards">${l.map((p) => `<article class="v"><h3>${p.id}</h3><p class="tag">${p.t}</p><p>${p.d}</p><p class="tag">${p.s}</p>${codeLink(p.url)}</article>`).join("")}</div>`
         : `<p class="v mut">${T("Ningún proyecto propio coincide. Borra un filtro para verlos todos.", "No personal project matches. Clear a filter to see them all.")}</p>`;
     }
+
     function matrix() {
       const all = [...PROJ, ...JOBS.filter((j) => j.tec.length)];
       return `<section class="v"><h2>${T("Matriz: capacidad por destino", "Matrix: skill by destination")}</h2><div class="scroll"><table><thead><tr><th>${T("Destino", "Destination")}</th>${TEC.map((t) => `<th>${t}</th>`).join("")}</tr></thead><tbody>
       ${all.map((x) => `<tr class="${x.id === sel ? "sel" : ""} ${(x.r ? okJob(x) : okProj(x)) ? "" : "dim"}"><td><button type="button" data-job="${x.id}">${x.id}</button></td>${TEC.map((t) => (x.tec.includes(t) ? `<td class="on" aria-label="${T("sí", "yes")}">●</td>` : "<td></td>")).join("")}</tr>`).join("")}</tbody></table></div></section>`;
     }
-    function detail() {
-      const j = JOBS.find((x) => x.id === sel);
-      const p = PROJ.find((x) => x.id === sel);
-      return `<section class="v" aria-live="polite"><h2>${T("Detalle", "Details")}: ${sel}</h2>${j ? `<p><b>${tx(j.r)}</b><br><span class="mut">${fecha(j.a)} a ${fecha(j.b)}</span></p><ul>${j.h.map((h) => `<li>${tx(h)}</li>`).join("")}</ul>` : `<p>${tx(p.d)}</p><p class="mut">${p.s}</p>${code(p.id)}`}</section>`;
-    }
-    const VIEWS = {
-      resumen() {
-        const n = JOBS.filter(okJob).length;
-        return `<section class="v hero"><h1>${T("Antes conectaba sistemas. Ahora les enseño a decidir.", "I used to connect systems. Now I teach them to decide.")}</h1><p class="mut">${T("Jonatthan Medalla, Ingeniero en Informática en Santiago. IA aplicada, automatización y datos.", "Jonatthan Medalla, computer engineer in Santiago. Applied AI, automation and data.")}</p></section>
-        <div class="kpis">${[
-          ["13+", T("años analizando datos con SQL", "years analysing data with SQL")],
-          ["22", T("reportes en la migración de Excel a Power BI en la que participé", "reports in the Excel to Power BI migration I took part in")],
-          [PROJ.filter(okProj).length, T("proyectos propios en la selección", "personal projects in selection")],
-          [n, T("organizaciones en la selección", "organisations in selection")],
-        ].map((k) => `<div class="v kpi"><strong>${k[0]}</strong><span>${k[1]}</span></div>`).join("")}</div>
-        ${gantt()}<div class="two">${matrix()}${detail()}</div>`;
-      },
-      experiencia() {
-        const l = JOBS.filter(okJob).reverse();
-        return gantt() + (l.map((j) => `<article class="v job" style="--c:${j.c}"><h3>${j.id}</h3><p><b>${tx(j.r)}</b> <span class="mut">${fecha(j.a)} a ${fecha(j.b)}</span></p><ul>${j.h.map((h) => `<li>${tx(h)}</li>`).join("")}</ul></article>`).join("") || `<p class="v mut">${T("Ninguna experiencia coincide con los filtros.", "No experience matches the filters.")}</p>`);
-      },
-      proyectos() {
-        return cards() + `<section class="v"><h2>${T("Otros trabajos", "Other work")}</h2><div class="chips">${OTHER.map((o) => `<span><a href="${gh + o}" target="_blank" rel="noopener">${o}</a></span>`).join("")}</div></section>`;
-      },
-      blog() {
-        const posts = BLOG[L] || [];
-        const allTags = [...new Set(posts.flatMap((p) => p.tags))];
-        const list = blogTag ? posts.filter((p) => p.tags.includes(blogTag)) : posts;
-        return `<section class="v hero"><h1>${T("Blog: notas de ingeniería, datos y automatización", "Blog: engineering, data and automation notes")}</h1><p class="mut">${T(`${posts.length} artículos publicados · filtra por etiqueta`, `${posts.length} published articles · filter by tag`)}</p></section>
-        <section class="v"><div class="chips"><button type="button" data-btag="" aria-pressed="${!blogTag}">${T("Todos", "All")}</button>${allTags.map((t) => `<button type="button" data-btag="${t}" aria-pressed="${blogTag === t}">${t}</button>`).join("")}</div></section>
-        <div class="cards">${list.map((p) => `<article class="v"><p class="tag">${p.date}</p><h3><a href="${p.url}">${p.title}</a></h3><p>${p.desc}</p><p class="tag">${p.tags.slice(0, 3).join(" · ")}</p><a href="${p.url}">${T("Leer artículo", "Read article")} →</a></article>`).join("")}</div>`;
-      },
-      habilidades() {
-        const g =
-          L === "en"
-            ? [
-                ["AI and automation", "Generative AI, Agents, Machine Learning, AI Builder, Prompts and evaluation, Power Automate, SharePoint, Microsoft Forms"],
-                ["Data & BI", "SQL, Power BI, Power Query, DAX, ETL, Data modelling, MySQL, MongoDB"],
-                ["Development", "Python, FastAPI, Django, REST APIs, JavaScript, React, Node.js, Git"],
-                ["Cloud and infrastructure", "AWS, Google Cloud, Docker, Linux, Jira"],
-                ["Languages", "Spanish (native), English (intermediate)"],
-                ["Education", "Computer Engineering degree (INACAP), Programmer Analyst (INACAP), Telecommunications Technician"],
-                ["Certifications", "Power BI: Microsoft 2026, Data visualisation: PUC 2026, Google Cloud Essentials 2026, Cisco Learn-A-Thon 2026, AWS Generative AI Practitioner 2025, AWS Cloud Practitioner 2025"],
-              ]
-            : [
-                ["IA y automatización", "IA generativa, Agentes, Machine Learning, AI Builder, Prompts y evaluación, Power Automate, SharePoint, Microsoft Forms"],
-                ["Datos y BI", "SQL, Power BI, Power Query, DAX, ETL, Modelado de datos, MySQL, MongoDB"],
-                ["Desarrollo", "Python, FastAPI, Django, APIs REST, JavaScript, React, Node.js, Git"],
-                ["Cloud e infraestructura", "AWS, Google Cloud, Docker, Linux, Jira"],
-                ["Idiomas", "Español (nativo), Inglés (intermedio)"],
-                ["Formación", "Ingeniero en Informática, INACAP (titulado), Analista Programador, INACAP, Técnico en Telecomunicaciones"],
-                ["Certificaciones", "Power BI: Microsoft 2026, Visualización de datos: PUC 2026, Google Cloud Essentials 2026, Cisco Learn-A-Thon 2026, AWS Generative AI Practitioner 2025, AWS Cloud Practitioner 2025"],
-              ];
-        return `<div class="cards">${g.map((x) => `<section class="v"><h2>${x[0]}</h2><div class="chips">${x[1].split(/, (?!INACAP|Microsoft)/).map((s) => `<span>${s}</span>`).join("")}</div></section>`).join("")}</div>`;
-      },
-      contacto() {
-        return `<section class="v hero"><h1>${T("¿Tienes un proceso que todavía se hace a mano?", "Still running a process by hand?")}</h1><p>${T("Disponible para roles de IA aplicada, automatización y datos / BI, en Santiago o en remoto.", "Open to applied AI, automation and data / BI roles, in Santiago or remote.")}</p><p style="font-size:20px;user-select:all">jonatthan.medalla@gmail.com</p><p><button type="button" class="btn solid" data-copy>${T("Copiar correo", "Copy email")}</button> <a class="btn" href="/${L}/blog/">Blog</a></p></section>`;
-      },
-    };
 
-    const ico = (d) => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${d}</svg>`;
-    const RAIL = [
-      ["resumen", "Vista de informe", "Report view", '<path d="M3 21h18M6 21v-8h3v8M11 21V4h3v17M16 21v-11h3v11"/>'],
-      ["tabla", "Vista de tabla", "Table view", '<path d="M3 4h18v16H3zM3 9h18M3 14.5h18M9 9v11M15 9v11"/>'],
-      ["modelo", "Vista de modelo", "Model view", '<path d="M3 3h7v6H3zM14 9h7v6h-7zM3 15h7v6H3zM10 6h2v12h-2M12 12h2"/>'],
-      ["dax", "Consultas DAX", "DAX queries", '<path d="M5 3h9l5 5v13H5zM14 3v5h5M10 12l-2 3 2 3M14 12l2 3-2 3"/>'],
-    ];
-    const meses = (j) => (j.b[0] - j.a[0]) * 12 + j.b[1] - j.a[1] + 1;
-    const table = (head, rows) => `<div class="scroll"><table class="grid"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    function detail() {
+      ensureVisibleSelection();
+      if (!sel) {
+        return `<section class="v" aria-live="polite"><h2>${T("Detalle", "Details")}</h2><p class="mut">${T("Ningún elemento coincide con los filtros actuales.", "No item matches the current filters.")}</p></section>`;
+      }
+      const j = JOBS.find((x) => x.id === sel && okJob(x));
+      const p = PROJ.find((x) => x.id === sel && okProj(x));
+      return `<section class="v" aria-live="polite"><h2>${T("Detalle", "Details")}: ${sel}</h2>${j ? `<p><b>${j.r}</b><br><span class="mut">${fecha(j.a)} a ${fecha(j.b)}</span></p><ul>${j.h.map((h) => `<li>${h}</li>`).join("")}</ul>` : p ? `<p>${p.d}</p><p class="mut">${p.s}</p>${codeLink(p.url)}` : ""}</section>`;
+    }
+
     const QUERIES = [
       {
         es: "Meses por organización",
@@ -315,12 +209,51 @@ Portafolio_Jonatthan_Medalla
         run: () => table([T("Organización", "Organisation")], JOBS.filter((j) => j.tec.includes("Power BI")).map((j) => [j.id])),
       },
     ];
-    let q = 0;
-    let ran = true;
-    Object.assign(VIEWS, {
+
+    const VIEWS = {
+      resumen() {
+        const n = JOBS.filter(okJob).length;
+        return `<section class="v hero"><h1>${D.headline}</h1><p class="mut">${D.lead}</p></section>
+        <div class="kpis">${[
+          ["13+", T("años analizando datos con SQL", "years analysing data with SQL")],
+          ["22", T("reportes en la migración de Excel a Power BI en la que participé", "reports in the Excel to Power BI migration I took part in")],
+          [PROJ.filter(okProj).length, T("proyectos propios en la selección", "personal projects in selection")],
+          [n, T("organizaciones en la selección", "organisations in selection")],
+        ].map((k) => `<div class="v kpi"><strong>${k[0]}</strong><span>${k[1]}</span></div>`).join("")}</div>
+        ${gantt()}<div class="two">${matrix()}${detail()}</div>`;
+      },
+      experiencia() {
+        const l = JOBS.filter(okJob).slice().reverse();
+        return gantt() + (l.map((j) => `<article class="v job" style="--c:${j.c}"><h3>${j.id}</h3><p><b>${j.r}</b> <span class="mut">${fecha(j.a)} a ${fecha(j.b)}</span></p><ul>${j.h.map((h) => `<li>${h}</li>`).join("")}</ul></article>`).join("") || `<p class="v mut">${T("Ninguna experiencia coincide con los filtros.", "No experience matches the filters.")}</p>`);
+      },
+      proyectos() {
+        return cards() + `<section class="v"><h2>${T("Otros trabajos", "Other work")}</h2><div class="chips">${OTHER.map((o) => `<span><a href="${o.url}" target="_blank" rel="noopener">${o.id}</a></span>`).join("")}</div></section>`;
+      },
+      blog() {
+        const allTags = [...new Set(BLOG.flatMap((p) => p.tags))];
+        const list = blogTag ? BLOG.filter((p) => p.tags.includes(blogTag)) : BLOG;
+        return `<section class="v hero"><h1>${T("Blog: notas de ingeniería, datos y automatización", "Blog: engineering, data and automation notes")}</h1><p class="mut">${T(`${BLOG.length} artículos publicados · filtra por etiqueta`, `${BLOG.length} published articles · filter by tag`)}</p></section>
+        <section class="v"><div class="chips"><button type="button" data-btag="" aria-pressed="${!blogTag}">${T("Todos", "All")}</button>${allTags.map((t) => `<button type="button" data-btag="${t}" aria-pressed="${blogTag === t}">${t}</button>`).join("")}</div></section>
+        <div class="cards">${list.map((p) => `<article class="v"><p class="tag">${p.date}</p><h3><a href="${p.url}">${p.title}</a></h3><p>${p.desc}</p><p class="tag">${p.tags.slice(0, 3).join(" · ")}</p><a href="${p.url}">${T("Leer artículo", "Read article")} →</a></article>`).join("")}</div>`;
+      },
+      habilidades() {
+        return `<div class="cards">${D.skillsGroups.map((g) => `<section class="v"><h2>${g.title}</h2><div class="chips">${g.items.map((s) => `<span>${s}</span>`).join("")}</div></section>`).join("")}</div>`;
+      },
+      contacto() {
+        const fl = D.formLabels;
+        return `<section class="v hero"><h1>${D.contactTitle}</h1><p>${D.contactText}</p><p style="font-size:18px;user-select:all">${D.email}</p><p><button type="button" class="btn" data-copy>${T("Copiar correo", "Copy email")}</button></p>
+        <form id="pbi-contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="${D.web3formsKey}" />
+          <label>${fl.name}<input type="text" name="name" required /></label>
+          <label>${fl.email}<input type="email" name="email" required /></label>
+          <label>${fl.message}<textarea name="message" rows="4" required></textarea></label>
+          <button type="submit" class="btn solid">${fl.send}</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form></section>`;
+      },
       tabla() {
-        return `<section class="v"><h2>${T("Tabla", "Table")}: Experiencia</h2>${table([T("Organización", "Organisation"), T("Cargo", "Role"), T("Desde", "From"), T("Hasta", "To")], JOBS.map((j) => [j.id, tx(j.r), fecha(j.a), fecha(j.b)]))}</section>
-        <section class="v"><h2>${T("Tabla", "Table")}: ${T("Proyectos", "Projects")}</h2>${table([T("Nombre", "Name"), "Stack", T("Código", "Code")], PROJ.map((p) => [p.id, p.s, code(p.id)]))}</section>`;
+        return `<section class="v"><h2>${T("Tabla", "Table")}: Experiencia</h2>${table([T("Organización", "Organisation"), T("Cargo", "Role"), T("Desde", "From"), T("Hasta", "To")], JOBS.map((j) => [j.id, j.r, fecha(j.a), fecha(j.b)]))}</section>
+        <section class="v"><h2>${T("Tabla", "Table")}: ${T("Proyectos", "Projects")}</h2>${table([T("Nombre", "Name"), "Stack", T("Código", "Code")], PROJ.map((p) => [p.id, p.s, codeLink(p.url)]))}</section>`;
       },
       modelo() {
         const ent = (n, c) => `<div class="ent"><h3>${n}</h3><ul>${c.map((x) => `<li>${x}</li>`).join("")}</ul></div>`;
@@ -337,128 +270,173 @@ Portafolio_Jonatthan_Medalla
         <pre><code>${c.code}</code></pre><button type="button" class="btn solid" data-run>▶ ${T("Ejecutar", "Run")}</button></section>
         <section class="v" aria-live="polite"><h2>${T("Resultados", "Results")}</h2>${ran ? c.run() : `<p class="mut">${T("Pulsa Ejecutar para ver el resultado.", "Press Run to see the result.")}</p>`}<p class="tag" style="margin-top:8px">${T("Consultas de ejemplo. El resultado se calcula en la página con los datos del portafolio.", "Sample queries. Results are computed in the page from the portfolio data.")}</p></section>`;
       },
-    });
+    };
+
+    const RAIL_LABELS = {
+      resumen: T("Vista de informe", "Report view"),
+      tabla: T("Vista de tabla", "Table view"),
+      modelo: T("Vista de modelo", "Model view"),
+      dax: T("Consultas DAX", "DAX queries"),
+    };
 
     const isDark = () => {
       const t = document.documentElement.dataset.theme;
       return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     };
-    function chrome() {
-      document.documentElement.lang = L;
-      $("#theme").textContent = isDark() ? "☀ " + T("Claro", "Light") : "☾ " + T("Oscuro", "Dark");
-      $("#lang").textContent = L === "es" ? "🌐 EN" : "🌐 ES";
-      $("#lang").setAttribute("aria-label", T("Cambiar a inglés", "Switch to Spanish"));
-      const r = app.querySelectorAll(".ribbon > *");
-      [T("Exportar CV", "Export CV"), T("Copiar correo", "Copy email"), T("Ver código", "View code"), T("Contactar", "Contact"), "Blog"].forEach((t, i) => {
-        if (r[i]) r[i].textContent = t;
-      });
-      const blogLink = $("#blog-link");
-      if (blogLink) blogLink.setAttribute("href", "#blog");
-      app.querySelector("aside h2").textContent = T("Filtros", "Filters");
-      [["#fy", T("Año", "Year")], ["#fo", T("Organización", "Organisation")], ["#ft", T("Tecnología", "Technology")]].forEach(([id, t]) => {
-        $(id).parentNode.firstChild.textContent = t;
-        $(id).options[0].textContent = T("Todo", "All");
-      });
-      $("#reset").textContent = T("Borrar filtros", "Clear filters");
+
+    function syncThemeBtn() {
+      $("#theme").textContent = isDark() ? `☀ ${T("Claro", "Light")}` : `☾ ${T("Oscuro", "Dark")}`;
     }
-    function render() {
-      const h = location.hash.slice(1);
+
+    function syncResponsiveFilters() {
+      const det = document.getElementById("filters-details");
+      if (det) {
+        if (window.innerWidth <= 860) det.removeAttribute("open");
+        else det.setAttribute("open", "");
+      }
+    }
+
+    function render(targetHash) {
+      const h = (typeof targetHash === "string" ? targetHash : location.hash).replace(/^#/, "");
       const v = VIEWS[h] ? h : "resumen";
-      const i = PAGES.findIndex((p) => p[0] === v);
-      const report = i >= 0;
+      const pageIdx = PAGES.findIndex((p) => p[0] === v);
+      const isReportPage = pageIdx >= 0;
+      const showFilters = FILTER_VIEWS.has(v);
+
       $("#main").innerHTML = VIEWS[v]();
-      $("#rail").innerHTML = RAIL.map((x) => {
-        const n = T(x[1], x[2]);
-        const on = report ? x[0] === "resumen" : x[0] === v;
-        return `<a href="#${x[0]}" title="${n}" aria-label="${n}" ${on ? 'aria-current="page"' : ""}>${ico(x[3])}</a>`;
-      }).join("");
-      $("aside").hidden = !report;
-      $("#tabs").hidden = !report;
-      $("#shell").classList.toggle("full", !report);
-      $("#tabs").innerHTML = PAGES.map((p) => `<a href="#${p[0]}" ${p[0] === v ? 'aria-current="page"' : ""}>${T(p[1], p[2])}</a>`).join("");
-      $("#status").textContent = report ? `${T("Página", "Page")} ${i + 1} ${T("de", "of")} ${PAGES.length}` : T(...RAIL.find((x) => x[0] === v).slice(1, 3));
-      $("#areas").innerHTML = AREAS.map((a) => `<button type="button" data-area="${a}" aria-pressed="${F.area === a}">${areaName(a)}</button>`).join("");
-      chrome();
+      $("#filters-panel").hidden = !showFilters;
+      $("#shell").classList.toggle("full", !showFilters);
+      $("#tabs").hidden = !isReportPage;
+
+      app.querySelectorAll("#rail a").forEach((a) => {
+        const href = a.getAttribute("href")?.slice(1);
+        const active = isReportPage ? href === "resumen" : href === v;
+        if (active) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+
+      app.querySelectorAll("#tabs a").forEach((a) => {
+        const href = a.getAttribute("href")?.slice(1);
+        if (href === v) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+
+      $("#status").textContent = isReportPage
+        ? `${T("Página", "Page")} ${pageIdx + 1} ${T("de", "of")} ${PAGES.length}`
+        : RAIL_LABELS[v] || "";
+
+      const langLink = $("#lang-link");
+      if (langLink) langLink.setAttribute("href", `/${D.otherLang}/${h ? `#${h}` : ""}`);
+
+      app.querySelectorAll("#areas button").forEach((b) => {
+        b.setAttribute("aria-pressed", String(F.area === b.dataset.area));
+      });
+
+      syncThemeBtn();
     }
-    function fill(id, l) {
-      $(id).innerHTML = `<option value="">Todo</option>` + l.map((x) => `<option>${x}</option>`).join("");
-    }
-    fill("#fy", Array.from({ length: 20 }, (_, i) => 2026 - i));
-    fill("#fo", JOBS.map((j) => j.id));
-    fill("#ft", TEC);
+
     for (const [id, k] of [["#fy", "y"], ["#fo", "o"], ["#ft", "t"]]) {
-      $(id).onchange = (e) => {
+      const el = $(id);
+      if (el) el.onchange = (e) => {
         F[k] = e.target.value;
         if (k === "o" && F.o) sel = F.o;
         render();
       };
     }
-    $("#reset").onclick = () => {
+
+    $("#reset")?.addEventListener("click", () => {
       for (const k in F) F[k] = "";
       $("#fy").value = $("#fo").value = $("#ft").value = "";
       render();
-    };
+    });
+
     try {
       const t = localStorage.getItem("theme");
       if (t) document.documentElement.dataset.theme = t;
     } catch {}
-    $("#theme").onclick = () => {
+
+    $("#theme")?.addEventListener("click", () => {
       const t = isDark() ? "light" : "dark";
       document.documentElement.dataset.theme = t;
       try { localStorage.setItem("theme", t); } catch {}
-      chrome();
-    };
-    $("#lang").onclick = () => {
-      L = L === "es" ? "en" : "es";
-      try { localStorage.setItem("lang", L); } catch {}
-      render();
-    };
-    function copy(b) {
-      const m = "jonatthan.medalla@gmail.com";
-      const t = b.textContent;
-      const done = (s) => {
-        b.textContent = s;
-        setTimeout(() => (b.textContent = t), 2000);
+      syncThemeBtn();
+    });
+
+    function copyEmail(btn) {
+      const orig = btn.textContent;
+      const done = (msg) => {
+        btn.textContent = msg;
+        setTimeout(() => { btn.textContent = orig; }, 2000);
       };
-      (navigator.clipboard ? navigator.clipboard.writeText(m) : Promise.reject()).then(
+      (navigator.clipboard ? navigator.clipboard.writeText(D.email) : Promise.reject()).then(
         () => done(T("Correo copiado", "Email copied")),
-        () => done(m)
+        () => done(D.email)
       );
     }
+
     app.addEventListener("click", (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (link) {
+        const hash = link.getAttribute("href");
+        if (hash && VIEWS[hash.slice(1)]) {
+          e.preventDefault();
+          if (location.hash !== hash) history.pushState(null, "", hash);
+          render(hash);
+          window.scrollTo(0, 0);
+          return;
+        }
+      }
       const b = e.target.closest("button");
       if (!b) return;
-      if (b.id === "copy" || b.hasAttribute("data-copy")) return copy(b);
-      if (b.dataset.q) {
-        q = +b.dataset.q;
-        ran = false;
-        render();
-      }
-      if (b.hasAttribute("data-run")) {
-        ran = true;
-        render();
-      }
-      if (b.dataset.job) {
-        sel = b.dataset.job;
-        render();
-      }
-      if (b.dataset.btag !== undefined) {
-        blogTag = b.dataset.btag;
-        render();
-      }
-      if (b.dataset.area) {
+      if (b.id === "copy" || b.hasAttribute("data-copy")) return copyEmail(b);
+      if (b.dataset.q !== undefined) { q = +b.dataset.q; ran = false; render(); return; }
+      if (b.hasAttribute("data-run")) { ran = true; render(); return; }
+      if (b.dataset.job) { sel = b.dataset.job; render(); return; }
+      if (b.dataset.btag !== undefined) { blogTag = b.dataset.btag; render(); return; }
+      if (b.dataset.area !== undefined) {
         F.area = F.area === b.dataset.area ? "" : b.dataset.area;
         render();
       }
     });
-    window.addEventListener("hashchange", () => {
-      if (document.getElementById("pbi-app")) {
-        render();
-        window.scrollTo(0, 0);
+
+    app.addEventListener("submit", async (e) => {
+      const form = e.target.closest("#pbi-contact-form");
+      if (!form) return;
+      e.preventDefault();
+      const status = form.querySelector('[role="status"]');
+      const btn = form.querySelector('button[type="submit"]');
+      if (!D.web3formsKey) {
+        status.textContent = D.formLabels.missingKey;
+        return;
+      }
+      const label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = D.formLabels.sending;
+      status.textContent = "";
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(form),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        status.textContent = D.formLabels.ok;
+        form.reset();
+      } catch {
+        status.textContent = D.formLabels.err;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = label;
       }
     });
+
+    window.addEventListener("hashchange", () => {
+      render();
+      window.scrollTo(0, 0);
+    });
+    window.addEventListener("popstate", () => render());
+
+    syncResponsiveFilters();
     render();
-  }
-  initPbiApp();
-  document.addEventListener("astro:page-load", initPbiApp);
+  })();
 </script>  </div>   <script type="module">const n=()=>{const o=document.getElementById("progress-bar"),t=document.getElementById("scroll-to-top"),e=()=>{const s=document.documentElement.scrollTop||document.body.scrollTop,l=document.documentElement.scrollHeight-document.documentElement.clientHeight,c=s/l*100;o&&(o.style.width=c+"%"),t&&(s>300?(t.classList.remove("opacity-0","translate-y-10"),t.classList.remove("pointer-events-none")):(t.classList.add("opacity-0","translate-y-10"),t.classList.add("pointer-events-none")))};window.removeEventListener("scroll",e),window.addEventListener("scroll",e),e(),t&&!t.hasAttribute("data-scroll-init")&&(t.setAttribute("data-scroll-init","true"),t.addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"})}))};n();document.addEventListener("astro:after-swap",n);</script> </body> </html>

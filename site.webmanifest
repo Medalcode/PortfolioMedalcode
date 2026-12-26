@@ -1,6 +1,6 @@
 {
-  "name": "Fernando López | EFEELE Portfolio",
-  "short_name": "EFEELE",
+  "name": "Jonatthan Medalla | Portfolio",
+  "short_name": "Medalcode",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -13,9 +13,9 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#0E0E11",
-  "background_color": "#0E0E11",
+  "theme_color": "#1f1f1f",
+  "background_color": "#f3f2f1",
   "display": "standalone",
   "start_url": "/",
-  "description": "Portfolio and tech blog of Fernando López (EFEELE), Web Developer and Software Architect."
+  "description": "Portafolio y blog de Jonatthan Medalla (Medalcode), Ingeniero en Informática en Santiago. IA aplicada, automatización y datos."
 }
