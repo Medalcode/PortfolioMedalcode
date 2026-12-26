@@ -2,7 +2,7 @@
   "profileImage": "/images/jonatthan-profile.webp",
   "profileAlt": "Photo of Jonatthan Medalla",
   "profileLink": "about-me",
-  "profileTitle": "Programmer Analyst & Full Stack Developer",
+  "profileTitle": "Computer Engineer",
   "profileName": "Jonatthan Medalla",
   "github": "https://github.com/Medalcode",
   "githubText": "Check out my projects",
@@ -24,19 +24,23 @@
   "githubIconName": "github",
   "linkedinIconName": "linkedin",
   "emailIconName": "envelope",
-  "hobbies": ["Coding", "Data Analysis", "Technology"],
+  "hobbies": [
+    "Coding",
+    "Data Analysis",
+    "Technology"
+  ],
   "pageTitle": "Jonatthan Medalla Portfolio",
-  "pageDescription": "Portfolio of Jonatthan Medalla, a Full Stack Developer & Data Analyst.",
+  "pageDescription": "Applied AI, automation and data / BI.",
   "availableForWork": "Available for work",
-  "heroDescription1": "with",
-  "heroDescription2": "over 22 years of experience",
-  "heroDescription3": ", passionate about development, technology, and coffee that sparks ideas. I love bringing digital projects to life. 🚀☕",
+  "heroDescription1": "specialised in",
+  "heroDescription2": "applied AI, automation and data",
+  "heroDescription3": ".",
   "beyondCode": "Beyond the Code",
   "designQuestion": "Do you like this site's design?",
   "projectsDescriptionAlt": "View of two website interfaces with modern and dark design.",
   "OGImage": {
     "url": "/images/imagedefault.webp",
-    "alt": "Jonatthan Medalla Portfolio - Full Stack Developer"
+    "alt": "Jonatthan Medalla portfolio"
   },
   "experienceTitle": "Work",
   "experienceGradient": "Experience",
@@ -55,5 +59,5 @@
   "aboutGradient": "Me",
   "stackTitle": "Tech",
   "stackGradient": "Stack",
-  "aboutDescription": "with <b class=\"bg-linear-to-r from-riptide-400 to-mint-500 dark:to-mint-200 dark:from-riptide-300 text-transparent bg-clip-text\">over 22 years of experience</b>, combining full stack development with data analysis. Passionate about creating efficient solutions. 🚀"
+  "aboutDescription": "Computer engineer specialised in applied AI, automation and data."
 }

@@ -1,6 +1,6 @@
 ---
 title: "About Me"
-description: "Get to know Jonatthan Medalla, a Full Stack Developer & Data Analyst."
+description: "Get to know Jonatthan Medalla, computer engineer: AI, automation and data."
 image:
   url: "/images/jonatthan-profile.webp"
   alt: "Jonatthan Medalla Profile"
@@ -8,15 +8,11 @@ image:
 
 # Hello, I'm Jonatthan Medalla!
 
-Programmer Analyst with an educational background in Computer Engineering and over **22 years of experience in IT**. I combine a solid foundation in full stack development with skills in SQL, Python, and Power BI to build robust, data-centric solutions.
-
-During my internship at Soprole, I led the migration of 22 Excel reports to Power BI, reducing the technical debt of the Data Consistency area. I am proficient in Django, React, Node.js, and AWS, and currently in my final year of Computer Engineering at INACAP.
-
-I am seeking opportunities as a developer where I can apply my analytical vision and multidisciplinary experience to create high-impact software.
+Computer engineer specialised in applied AI, process automation and data / BI. I built AI-assisted evaluation workflows at Grünenthal and modernised Power BI reporting at Soprole, on top of more than 13 years analysing telecom systems and data with SQL.
 
 ## 🎓 Education
 
-- **Computer Engineering** - INACAP Professional Institute (2023 – Present)
+- **Computer Engineering** - INACAP Professional Institute (2023 – 2026)
 - **Programmer Analyst** - INACAP Professional Institute (Mar 2023 – Dec 2024)
 - **Telecommunications Technician** - Hardware Industrial High School (Mar 1999 – Dec 2002)
 
@@ -38,4 +34,4 @@ I am seeking opportunities as a developer where I can apply my analytical vision
 - **Languages:** Python, JavaScript, SQL, PL/SQL, NoSQL, R, HTML5, CSS3.
 - **Frameworks & Techs:** Django, React, Node.js, Bootstrap, Tailwind, jQuery.
 - **Tools & Platforms:** Power BI, Git, AWS, Linux, VS Code, Jira, MongoDB, MySQL.
-- **Languages:** Spanish (Native), English (B2).
+- **Languages:** Spanish (Native), English (intermediate).

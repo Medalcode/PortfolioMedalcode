@@ -17,7 +17,7 @@ export async function GET() {
       timezone: PROFILE_DATA.timezone,
       status: "Working from home 🏠",
       availableForWork: true,
-      yearsExperience: 22,
+      yearsExperience: 13,
     },
     lastUpdated: new Date().toISOString(),
   };

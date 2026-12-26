@@ -1,6 +1,6 @@
 ---
 title: "Sobre Mí"
-description: "Conoce a Jonatthan Medalla, Desarrollador Full Stack y Analista de Datos."
+description: "Conoce a Jonatthan Medalla, Ingeniero en Informática: IA, automatización y datos."
 image:
   url: "/images/jonatthan-profile.webp"
   alt: "Perfil de Jonatthan Medalla"
@@ -8,15 +8,11 @@ image:
 
 # ¡Hola, soy Jonatthan Medalla!
 
-Analista Programador con formación en Ingeniería Informática y más de **22 años de trayectoria en TI**. Combino una sólida base en desarrollo full stack con habilidades en SQL, Python y Power BI para construir soluciones robustas y centradas en datos.
-
-Durante mi práctica en Soprole lideré la migración de 22 reportes de Excel a Power BI, reduciendo la deuda técnica del área de Consistencia de Datos. Manejo Django, React, Node.js y AWS, y curso el último año de Ingeniería en Informática en INACAP.
-
-Busco oportunidades como desarrollador donde pueda aplicar mi visión analítica y experiencia multidisciplinaria para crear software de alto impacto.
+Ingeniero en Informática titulado, especializado en inteligencia artificial aplicada, automatización de procesos y datos / BI. He desarrollado flujos con evaluación asistida por IA en Grünenthal y modernizado reportes en Power BI en Soprole, sobre una base de más de 13 años analizando sistemas y datos con SQL en telecomunicaciones.
 
 ## 🎓 Educación
 
-- **Ingeniería en Informática** - Instituto Profesional INACAP (2023 – Actualidad)
+- **Ingeniería en Informática** - Instituto Profesional INACAP (2023 – 2026, titulado)
 - **Analista Programador** - Instituto Profesional INACAP (Mar 2023 – Dic 2024)
 - **Técnico en Telecomunicaciones** - Liceo Industrial Hardware (Mar 1999 – Dic 2002)
 
@@ -38,4 +34,4 @@ Busco oportunidades como desarrollador donde pueda aplicar mi visión analítica
 - **Lenguajes:** Python, JavaScript, SQL, PL/SQL, NoSQL, R, HTML5, CSS3.
 - **Frameworks y Tecnologías:** Django, React, Node.js, Bootstrap, Tailwind, jQuery.
 - **Herramientas y Plataformas:** Power BI, Git, AWS, Linux, VS Code, Jira, MongoDB, MySQL.
-- **Idiomas:** Español (Nativo), Inglés (B2).
+- **Idiomas:** Español (Nativo), Inglés (intermedio).

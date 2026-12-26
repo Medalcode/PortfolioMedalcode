@@ -42,7 +42,7 @@ describe("API Endpoints v1/v2/v3 Contract Tests", () => {
     expect(json.status).toBe("success");
     expect(json.data.github.publicRepos).toBe(28);
     expect(json.data.github.starsCount).toBe(67);
-    expect(json.data.systemMetrics.yearsExperience).toBe(22);
+    expect(json.data.systemMetrics.yearsExperience).toBe(13);
   });
 
   it("POST /api/v1/ai-chat.json returns 200 OK and smart RAG answer for Python prompt", async () => {

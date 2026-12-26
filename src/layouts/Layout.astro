@@ -9,6 +9,7 @@ import { PROFILE_DATA } from "@shared/utils/profile";
 interface Props {
   pageTitle?: string;
   description?: string;
+  bare?: boolean;
   ogimage?: {
     url: string;
     alt: string;
@@ -16,6 +17,7 @@ interface Props {
 }
 
 const {
+  bare = false,
   pageTitle = `Portfolio | ${PROFILE_DATA.name} (${PROFILE_DATA.alias}) 🚀`,
   description = PROFILE_DATA.bio.es,
   ogimage = {
@@ -116,8 +118,7 @@ const twitterimage = `${siteUrl}${ogimage.url}`;
         "url": SEO.url,
         "image": twitterimage,
         "description": description,
-        "jobTitle": "Full Stack Developer & Data Analyst",
-        "gender": "male",
+        "jobTitle": "Computer Engineer - Applied AI, Automation and Data",
         "sameAs": [
           "https://x.com/TryH4rdGame",
           "https://github.com/Medalcode",
@@ -129,6 +130,8 @@ const twitterimage = `${siteUrl}${ogimage.url}`;
     <ClientRouter />
   </head>
   <body class="overflow-x-hidden">
+    {!bare && (
+      <Fragment>
     <div class="blur-circle"></div>
     <canvas id="bg-canvas" class="fixed top-0 left-0 w-full h-full pointer-events-none -z-2 opacity-60"></canvas>
     <div
@@ -136,6 +139,9 @@ const twitterimage = `${siteUrl}${ogimage.url}`;
       class="fixed top-0 left-0 w-full h-full pointer-events-none -z-1"
     >
     </div>
+    
+      </Fragment>
+    )}
     
     <script is:inline>
       // Interactive Canvas Background
@@ -236,7 +242,7 @@ const twitterimage = `${siteUrl}${ogimage.url}`;
       initCanvas();
       document.addEventListener('astro:after-swap', initCanvas);
     </script>
-    <Header />
+    {!bare && <Header />}
     
     <!-- Reading Progress Bar -->
     <div id="progress-container" class="fixed top-0 left-0 w-full h-1 z-[100] bg-transparent">
@@ -308,8 +314,8 @@ const twitterimage = `${siteUrl}${ogimage.url}`;
       <slot />
     </div>
 
-    <TerminalEasterEgg />
-    <Footer />
+    {!bare && <TerminalEasterEgg />}
+    {!bare && <Footer />}
     <script>
       import "../scripts/menu.js";
       console.log("%cPsst! Try pressing Ctrl + \\ (or Cmd + \\)", "color: #3b82f6; font-size: 14px; font-weight: bold;");
