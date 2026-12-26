@@ -1,348 +1,644 @@
 ---
-import { getCollection } from "astro:content";
-import { Image } from "astro:assets";
-import { PROFILE_DATA } from "@shared/utils/profile";
-import { home } from "./content";
-import NavActions from "@shared/components/ui/NavActions.astro";
-import "@fontsource/oswald/500.css";
-import "@fontsource/oswald/600.css";
-import "@fontsource-variable/public-sans";
-
 const lang = Astro.params.lang === "en" ? "en" : "es";
-const t = home[lang];
-const { email, social } = PROFILE_DATA;
-const jobs = (await getCollection("experience", ({ id }) => id.startsWith(`${lang}/`))).sort((a, b) => a.data.order - b.data.order);
-const others = (await getCollection("projects", ({ id }) => id.startsWith(`${lang}/`)));
-const cv = "/cv/Jonatthan-Medalla-CV.pdf";
-
-const skills = [["sql", "SQL"], ["python", "Python"], ["powerbi", "Power BI"], ["aibuilder", "AI Builder"], ["ml", "Machine Learning"], ["automate", "Power Automate"]];
-const targets = [["securecode", "SecureCode"], ["fraudsense", "FraudSense"], ["codeagent", "CodeAgent"], ["agenthire", "AgentHire"], ["grunenthal", "Grünenthal"], ["soprole", "Soprole"]];
-// cable: [capacidad, destino, color]
-const cables = [
-  ["sql", "soprole", "#e63946"], ["python", "securecode", "#ffbe0b"], ["python", "fraudsense", "#f4a261"],
-  ["python", "codeagent", "#ff7b00"], ["python", "agenthire", "#ff85a1"], ["ml", "fraudsense", "#4cc9f0"],
-  ["aibuilder", "grunenthal", "#f4f1de"], ["automate", "grunenthal", "#80ed99"], ["automate", "soprole", "#2ec4b6"],
-  ["powerbi", "grunenthal", "#90a8ff"], ["powerbi", "soprole", "#b388eb"],
-];
-const links: Record<string, string> = Object.fromEntries(t.projects.map((p) => [p.name.toLowerCase(), p.url]));
 ---
 
-<div class="hm" id="home">
-  <a class="skip" href="#main">{t.nav.skip}</a>
-  <header class="hero">
-    <nav class="wrap bar" aria-label="Main">
-      <a class="who" href={`/${lang}/`}>
-        <Image src="/images/jonatthan-profile.webp" alt="" width={88} height={88} />
-        <span>Jonatthan Medalla</span>
-      </a>
-      <div class="links">
-        <a href="#experience">{t.nav.experience}</a>
-        <a href="#projects">{t.nav.projects}</a>
-        <a href="#skills">{t.nav.skills}</a>
-        <a href="#contact">{t.nav.contact}</a>
-        <a href={`/${lang}/blog/`}>Blog</a>
-        <NavActions />
-      </div>
-    </nav>
-
-    <div class="wrap">
-      <h1>{t.headline[0]}<br />{t.headline[1]}</h1>
-      <div class="intro">
-        <div><p class="role">{t.role}</p><p class="lead">{t.lead}</p></div>
-        <div class="actions">
-          <a class="btn solid" href="#projects">{t.ctaProjects}</a>
-          <a class="btn" href={cv} download>{t.ctaCv}</a>
-        </div>
-      </div>
-
-      <section class="board" aria-labelledby="board-title" data-cables={JSON.stringify(cables)} data-start="grunenthal">
-        <div class="board-head"><h2 id="board-title">{t.board.title}</h2><p>{t.board.hint}</p></div>
-        <div class="panel">
-          <svg aria-hidden="true"></svg>
-          {[[skills, t.board.from, "from"], [targets, t.board.to, "to"]].map(([list, label, side]) => (
-            <ul class={`row ${side}`} aria-label={label as string}>
-              {(list as string[][]).map(([id, name]) => (
-                <li>
-                  <button type="button" data-id={id} data-name={name} aria-pressed="false" data-detail={t.details[id as keyof typeof t.details]} data-url={links[id] ?? ""}>
-                    <span class="tag">{name}</span><span class="jack"></span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-        <div class="call" aria-live="polite">
-          <p class="on">{t.board.call}</p>
-          <h3></h3><p class="detail"></p><p class="uses" data-label={t.board.uses}></p>
-          <a target="_blank" rel="noopener" hidden>{t.code}</a>
-        </div>
-      </section>
+<div id="pbi-app" data-initial-lang={lang}>
+  <header class="pad">
+    <b>
+      <img src="/images/jonatthan-profile.webp" alt="" width="28" height="28" />
+      Portafolio_Jonatthan_Medalla
+    </b>
+    <div class="top">
+      <span>jonatthan.medalla@gmail.com</span>
+      <button id="theme" type="button"></button>
+      <button id="lang" type="button"></button>
     </div>
   </header>
 
-  <main id="main">
-    <section id="experience" class="wrap block">
-      <h2>{t.expTitle}</h2>
-      {jobs.map(({ data }) => (
-        <article class="job">
-          <div class="meta"><h3>{data.company}</h3><p>{data.date}</p></div>
-          <div>
-            <h4>{data.title}</h4>
-            <ul>{data.description.split("\n").map((l) => <li>{l.replace(/^•\s*/, "")}</li>)}</ul>
-          </div>
-        </article>
-      ))}
-    </section>
+  <div class="ribbon pad">
+    <a href="/cv/Jonatthan-Medalla-CV.pdf" target="_blank" rel="noopener">Exportar CV</a>
+    <button id="copy" type="button">Copiar correo</button>
+    <a href="https://github.com/Medalcode" target="_blank" rel="noopener">Ver código</a>
+    <a href="#contacto">Contactar</a>
+    <a id="blog-link" href={`/${lang}/blog/`}>Blog</a>
+  </div>
 
-    <section id="projects" class="band">
-      <div class="wrap block">
-        <h2>{t.projTitle}</h2>
-        <p class="note">{t.projNote}</p>
-        <div class="projects">
-          {t.projects.map((p) => (
-            <article>
-              <p class="tag">{p.tag}</p>
-              <h3>{p.name}</h3>
-              <p>{p.text}</p>
-              <p class="stack">{p.stack}</p>
-              <a href={p.url} target="_blank" rel="noopener">{t.code}<span class="sr">: {p.name}</span></a>
-            </article>
-          ))}
-        </div>
-        <details>
-          <summary>{t.more} ({others.length})</summary>
-          <ul class="others">
-            {others.map((p) => (
-              <li><a href={`/${lang}/portfolio/projects/${p.slug.split("/").pop()}`}>{p.data.title}</a><span>{p.data.description}</span></li>
-            ))}
-          </ul>
-        </details>
-      </div>
-    </section>
-
-    <section id="skills" class="wrap block">
-      <h2>{t.skillsTitle}</h2>
-      <dl class="skills">
-        {t.skills.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-      </dl>
-      <div class="two">
-        <ul class="edu">{t.education.map(([k, v]) => <li><strong>{k}</strong><span>{v}</span></li>)}</ul>
-        <div><h3>{t.certsTitle}</h3><ul class="certs">{t.certs.map((c) => <li>{c}</li>)}</ul></div>
-      </div>
-    </section>
-  </main>
-
-  <footer id="contact" class="contact">
-    <div class="wrap grid">
-      <div>
-        <h2>{t.contactTitle}</h2>
-        <p>{t.contactText}</p>
-        <p class="direct">
-          <a href={`mailto:${email}`}>{email}</a>
-          <a href={social.linkedin.url} target="_blank" rel="noopener">LinkedIn</a>
-          <a href={social.github.url} target="_blank" rel="noopener">GitHub</a>
-        </p>
-      </div>
-      <form data-ok={t.form.ok} data-error={t.form.error + email} data-sending={t.form.sending} action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value={import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || "YOUR_ACCESS_KEY_HERE"} />
-        <input type="checkbox" name="botcheck" hidden />
-        <label>{t.form.name}<input name="name" autocomplete="name" required /></label>
-        <label>{t.form.email}<input type="email" name="email" autocomplete="email" required /></label>
-        <label>{t.form.message}<textarea name="message" rows="4" required></textarea></label>
-        <button class="btn solid" type="submit">{t.form.send}</button>
-        <p role="status"></p>
-      </form>
+  <div class="work">
+    <div class="rail" id="rail"></div>
+    <div class="shell pad" id="shell">
+      <main id="main" class="page"></main>
+      <aside class="v" aria-label="Filtros">
+        <h2>Filtros</h2>
+        <div class="chips" id="areas" role="group" aria-label="Área"></div>
+        <label>Año<select id="fy"></select></label>
+        <label>Organización<select id="fo"></select></label>
+        <label>Tecnología<select id="ft"></select></label>
+        <button class="btn" id="reset" type="button">Borrar filtros</button>
+      </aside>
     </div>
-  </footer>
+  </div>
+
+  <nav class="pad" id="tabs"></nav>
+  <div class="status pad" id="status"></div>
 </div>
 
-<script>
-  document.addEventListener("astro:page-load", () => {
-    const board = document.querySelector<HTMLElement>(".board");
-    if (board) {
-      const panel = board.querySelector<HTMLElement>(".panel")!;
-      const svg = panel.querySelector("svg")!;
-      const buttons = [...panel.querySelectorAll<HTMLButtonElement>("button")];
-      const byId = (id: string) => buttons.find((b) => b.dataset.id === id)!;
-      const cables: [string, string, string][] = JSON.parse(board.dataset.cables!);
-      let selected = board.dataset.start!;
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@500&display=swap"
+/>
 
-      const draw = (animate = false) => {
-        const box = panel.getBoundingClientRect();
-        const vertical = window.matchMedia("(max-width: 860px)").matches;
-        const at = (id: string) => {
-          const r = byId(id).querySelector(".jack")!.getBoundingClientRect();
-          return [r.x + r.width / 2 - box.x - panel.clientLeft, r.y + r.height / 2 - box.y - panel.clientTop];
-        };
-        svg.replaceChildren();
-        // los cables activos se dibujan al final para quedar encima
-        const ordered = [...cables].sort((a, b) => Number(a.includes(selected)) - Number(b.includes(selected)));
-        for (const [from, to, color] of ordered) {
-          const [x1, y1] = at(from);
-          const [x2, y2] = at(to);
-          const mx = (x1 + x2) / 2;
-          const sag = (y2 - y1) * 0.55;
-          const d = vertical ? `M${x1} ${y1}C${mx} ${y1},${mx} ${y2},${x2} ${y2}` : `M${x1} ${y1}C${x1} ${y1 + sag},${x2} ${y2 - sag},${x2} ${y2}`;
-          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-          const live = from === selected || to === selected;
-          path.setAttribute("d", d);
-          path.setAttribute("stroke", color);
-          path.setAttribute("pathLength", "1");
-          path.setAttribute("class", live ? (animate ? "live plug" : "live") : "idle");
-          svg.append(path);
-        }
-      };
-
-      const select = (id: string, animate = true) => {
-        selected = id;
-        const linked = cables.filter((c) => c[0] === id || c[1] === id).map((c) => (c[0] === id ? c[1] : c[0]));
-        buttons.forEach((b) => {
-          b.setAttribute("aria-pressed", String(b.dataset.id === id));
-          b.classList.toggle("linked", b.dataset.id === id || linked.includes(b.dataset.id!));
-        });
-        const data = byId(id).dataset;
-        board.querySelector(".call h3")!.textContent = data.name!;
-        board.querySelector(".detail")!.textContent = data.detail!;
-        const uses = board.querySelector<HTMLElement>(".uses")!;
-        uses.textContent = `${uses.dataset.label}: ${linked.map((l) => byId(l).dataset.name).join(", ")}`;
-        const link = board.querySelector<HTMLAnchorElement>(".call a")!;
-        link.hidden = !data.url;
-        link.href = data.url || "#";
-        draw(animate);
-      };
-
-      buttons.forEach((b) => b.addEventListener("click", () => select(b.dataset.id!)));
-      select(selected, false);
-      new ResizeObserver(() => draw()).observe(panel);
-      document.fonts.ready.then(() => draw());
+<style is:global>
+  /* Layout: barra superior, cinta, riel de vistas a la izquierda, lienzo, filtros y pestañas. */
+  #pbi-app {
+    --ink: #1f1f1f;
+    --mut: #616161;
+    --canvas: #f3f2f1;
+    --card: #fff;
+    --line: #e1dfdd;
+    --accent: #f2c811;
+    --blue: #118dff;
+    --navy: #12239e;
+    --tint: #d9ecff;
+    --link: #0b64c0;
+    --bar: #1f1f1f;
+    --tabs: #eaeaea;
+    --purple: #6b007b;
+    --sans: "IBM Plex Sans", system-ui, sans-serif;
+    --disp: "Oswald", "Arial Narrow", sans-serif;
+    color-scheme: light;
+    background: var(--canvas);
+    color: var(--ink);
+    font: 14px/1.45 var(--sans);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) #pbi-app {
+      --ink: #f3f2f1;
+      --mut: #b9b6b3;
+      --canvas: #1b1a19;
+      --card: #262524;
+      --line: #44423f;
+      --tint: #163a5f;
+      --link: #6cb6ff;
+      --bar: #141312;
+      --tabs: #201f1e;
+      --navy: #6f82ee;
+      --purple: #b65ccd;
+      color-scheme: dark;
     }
+  }
+  :root[data-theme="dark"] #pbi-app {
+    --ink: #f3f2f1;
+    --mut: #b9b6b3;
+    --canvas: #1b1a19;
+    --card: #262524;
+    --line: #44423f;
+    --tint: #163a5f;
+    --link: #6cb6ff;
+    --bar: #141312;
+    --tabs: #201f1e;
+    --navy: #6f82ee;
+    --purple: #b65ccd;
+    color-scheme: dark;
+  }
+  #pbi-app * { box-sizing: border-box; }
+  #pbi-app button, #pbi-app select { font: inherit; color: inherit; }
+  #pbi-app button { cursor: pointer; }
+  #pbi-app a { color: var(--link); }
+  #pbi-app :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  #pbi-app .pad {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  #pbi-app header {
+    background: var(--bar);
+    color: #fff;
+    padding-block: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  #pbi-app header b { display: flex; gap: 10px; align-items: center; }
+  #pbi-app header img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+  }
+  #pbi-app .ribbon {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    padding-block: 6px;
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  #pbi-app .ribbon a, #pbi-app .ribbon button {
+    background: none;
+    border: 0;
+    padding: 6px 12px;
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: 2px;
+  }
+  #pbi-app .ribbon a:hover, #pbi-app .ribbon button:hover { background: var(--canvas); }
+  #pbi-app nav {
+    position: sticky;
+    bottom: 0;
+    background: var(--tabs);
+    border-top: 1px solid var(--line);
+    display: flex;
+    overflow-x: auto;
+    z-index: 5;
+  }
+  #pbi-app nav a {
+    padding: 10px 20px;
+    text-decoration: none;
+    color: var(--ink);
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+  }
+  #pbi-app nav a[aria-current="page"] {
+    background: var(--card);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+  }
+  #pbi-app .shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 190px;
+    gap: 12px;
+    padding-block: 12px;
+    align-items: start;
+  }
+  #pbi-app .v {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 14px 16px;
+    min-width: 0;
+    box-shadow: 0 1px 3px #0000000d;
+  }
+  #pbi-app h1 {
+    font: 500 clamp(26px, 3.6vw, 40px)/1.15 var(--disp);
+    margin: 0 0 4px;
+    text-wrap: balance;
+  }
+  #pbi-app h2 { font-size: 14px; margin: 0 0 10px; font-weight: 600; }
+  #pbi-app h3 { margin: 0; font-size: 17px; }
+  #pbi-app p { margin: 0 0 8px; }
+  #pbi-app .mut { color: var(--mut); }
+  #pbi-app .page { display: grid; gap: 12px; }
+  #pbi-app .hero { border-left: 6px solid var(--accent); }
+  #pbi-app .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  #pbi-app .kpi { text-align: center; }
+  #pbi-app .kpi strong { display: block; font-size: 44px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  #pbi-app .kpi span { color: var(--mut); font-size: 12.5px; }
+  #pbi-app .two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; }
+  #pbi-app .row {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+    background: none;
+    border: 0;
+    padding: 3px 0;
+    text-align: left;
+    font-size: 12.5px;
+  }
+  #pbi-app .track {
+    position: relative;
+    height: 26px;
+    background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 10%);
+  }
+  #pbi-app .bar {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    min-width: 8px;
+    border-radius: 2px;
+    transition: opacity 0.2s;
+    animation: pbi-grow 0.6s ease-out;
+    transform-origin: left;
+  }
+  @keyframes pbi-grow { from { transform: scaleX(0.2); } }
+  #pbi-app .row:hover .bar { filter: brightness(1.12); }
+  #pbi-app .dim { opacity: 0.22; }
+  #pbi-app .axis { display: flex; justify-content: space-between; margin-left: 128px; color: var(--mut); font-size: 11.5px; }
+  #pbi-app .scroll { overflow-x: auto; }
+  #pbi-app table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  #pbi-app th, #pbi-app td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: center; }
+  #pbi-app th:first-child, #pbi-app td:first-child { text-align: left; }
+  #pbi-app thead th { border-bottom: 2px solid var(--blue); }
+  #pbi-app td.on { background: var(--tint); }
+  #pbi-app td button { background: none; border: 0; padding: 0; text-align: left; }
+  #pbi-app tr.sel td:first-child { font-weight: 700; box-shadow: inset 3px 0 var(--accent); }
+  #pbi-app .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  #pbi-app .tag { font-size: 12px; color: var(--mut); }
+  #pbi-app .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  #pbi-app .chips button, #pbi-app .chips span {
+    border: 1px solid var(--line);
+    background: var(--card);
+    padding: 4px 10px;
+    border-radius: 2px;
+    font-size: 12.5px;
+  }
+  #pbi-app .chips button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--card);
+    border-color: var(--ink);
+  }
+  #pbi-app aside { display: grid; gap: 10px; }
+  #pbi-app aside label { display: grid; gap: 4px; font-size: 12.5px; }
+  #pbi-app aside select { color: var(--ink); width: 100%; padding: 5px; border: 1px solid var(--line); background: var(--card); }
+  #pbi-app .btn {
+    border: 1px solid var(--ink);
+    background: var(--card);
+    padding: 7px 14px;
+    border-radius: 2px;
+    text-decoration: none;
+    color: var(--ink);
+    display: inline-block;
+  }
+  #pbi-app [hidden] { display: none !important; }
+  #pbi-app .btn.solid { color: #1f1f1f; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  #pbi-app .job { border-left: 4px solid var(--c); }
+  #pbi-app ul { margin: 6px 0 0; padding-left: 18px; }
+  #pbi-app .top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  #pbi-app .top button {
+    background: none;
+    border: 1px solid #ffffff40;
+    border-radius: 3px;
+    color: #fff;
+    padding: 4px 10px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  #pbi-app .top button:hover { background: #ffffff1a; }
+  #pbi-app .work { display: grid; grid-template-columns: 52px minmax(0, 1fr); flex: 1; }
+  #pbi-app .rail {
+    background: var(--card);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    padding-top: 8px;
+    gap: 4px;
+  }
+  #pbi-app .rail a {
+    display: grid;
+    place-items: center;
+    height: 46px;
+    color: var(--mut);
+    border-left: 3px solid transparent;
+  }
+  #pbi-app .rail a:hover { background: var(--canvas); }
+  #pbi-app .rail a[aria-current="page"] { color: var(--ink); border-left-color: var(--accent); background: var(--canvas); }
+  #pbi-app .shell.full { grid-template-columns: minmax(0, 1fr); }
+  #pbi-app .model { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr) 44px minmax(0, 1fr); align-items: center; }
+  #pbi-app .ent { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--blue); }
+  #pbi-app .ent h3 { font-size: 14px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  #pbi-app .ent ul { list-style: none; padding: 6px 10px 10px; margin: 0; font-size: 12.5px; }
+  #pbi-app .rel { display: flex; justify-content: space-between; border-bottom: 2px solid var(--mut); font-size: 12px; padding: 0 3px; }
+  #pbi-app pre { margin: 0 0 10px; padding: 12px; background: var(--canvas); border: 1px solid var(--line); overflow-x: auto; font: 13px/1.6 ui-monospace, Consolas, monospace; }
+  #pbi-app .grid td, #pbi-app .grid th { text-align: left; border: 1px solid var(--line); }
+  #pbi-app .status { font-size: 12px; color: var(--mut); padding-block: 4px; border-top: 1px solid var(--line); background: var(--card); }
+  @media (max-width: 860px) {
+    #pbi-app .shell { grid-template-columns: minmax(0, 1fr); }
+    #pbi-app aside { order: -1; }
+    #pbi-app .two { grid-template-columns: minmax(0, 1fr); }
+    #pbi-app .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #pbi-app .row { grid-template-columns: 90px minmax(0, 1fr); }
+    #pbi-app .axis { margin-left: 98px; }
+    #pbi-app .work { grid-template-columns: minmax(0, 1fr); }
+    #pbi-app .rail { flex-direction: row; padding: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+    #pbi-app .rail a { flex: 1; }
+    #pbi-app .model { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    #pbi-app .rel { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #pbi-app .bar { animation: none; }
+  }
+</style>
 
-    const form = document.querySelector<HTMLFormElement>(".contact form");
-    form?.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const button = form.querySelector("button")!;
-      const status = form.querySelector('[role="status"]')!;
-      const label = button.textContent;
-      button.disabled = true;
-      button.textContent = form.dataset.sending!;
-      try {
-        const res = await fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
-        if (!res.ok) throw new Error(String(res.status));
-        status.textContent = form.dataset.ok!;
-        form.reset();
-      } catch {
-        status.textContent = form.dataset.error!;
-      } finally {
-        button.disabled = false;
-        button.textContent = label;
+<script is:inline>
+  (() => {
+    const app = document.getElementById("pbi-app");
+    if (!app) return;
+
+    let L = app.dataset.initialLang === "en" ? "en" : "es";
+    try {
+      const saved = localStorage.getItem("lang");
+      if (saved === "en" || saved === "es") L = saved;
+    } catch {}
+
+    const T = (es, en) => (L === "en" ? en : es);
+    const AREAS_EN = ["Applied AI", "Automation", "Data & BI", "Development", "Support & systems"];
+    const EN = {
+      "Ejecutivo de Soporte de Sistemas": "Systems Support Executive",
+      "Gestioné requerimientos técnicos, diagnostiqué incidencias de software y documenté soluciones.": "Handled technical requests, diagnosed software incidents and documented solutions.",
+      "Ejecutivo Senior Backoffice: análisis de sistemas y procesos": "Senior Backoffice Executive: systems and process analysis",
+      "Elaboré consultas SQL y consolidé indicadores operacionales para la toma de decisiones.": "Wrote SQL queries and consolidated operational indicators for decision making.",
+      "Diagnostiqué inconsistencias de datos e incidencias complejas junto a equipos técnicos.": "Diagnosed data inconsistencies and complex incidents with technical teams.",
+      "Co-Fundador: desarrollo web y soluciones digitales": "Co-founder: web development and digital solutions",
+      "Diseñé, desarrollé y administré el sitio web y las herramientas digitales.": "Designed, built and ran the website and digital tools.",
+      "Integré procesos comerciales y analicé indicadores de clientes y pedidos.": "Integrated sales processes and analysed customer and order indicators.",
+      "Practicante Analista Programador: Datos y BI": "Programmer Analyst Intern: Data & BI",
+      "Participé en la migración de 22 reportes operacionales de Excel a Power BI.": "Took part in moving 22 operational reports from Excel to Power BI.",
+      "Diseñé modelos de datos, transformaciones con Power Query y medidas DAX.": "Designed data models, Power Query transformations and DAX measures.",
+      "Automaticé la actualización y distribución de reportes con Power Automate.": "Automated report refresh and distribution with Power Automate.",
+      "Ejecutivo Help Desk: análisis de incidencias": "Help Desk Executive: incident analysis",
+      "Diagnostiqué incidencias y documenté causas raíz y resoluciones.": "Diagnosed incidents and documented root causes and fixes.",
+      "Clasifiqué, derivé y seguí casos según niveles de servicio (SLA).": "Triaged, escalated and tracked cases against service levels (SLA).",
+      "Práctica de Ingeniería Informática: IA y Automatización": "Computer Engineering Internship: AI and Automation",
+      "Diseñé e implementé una evaluación de calidad asistida por IA para rutinas de liderazgo en seguridad (EHS), con AI Builder y criterios ponderados.": "Designed and built an AI-assisted quality evaluation for safety leadership routines (EHS), with AI Builder and weighted criteria.",
+      "Integré Microsoft Forms, SharePoint, Power Automate y Outlook con trazabilidad.": "Integrated Microsoft Forms, SharePoint, Power Automate and Outlook with traceability.",
+      "Desarrollé dashboards en Power BI y la documentación técnica y funcional.": "Built Power BI dashboards and wrote the technical and functional documentation.",
+      "Seguridad en repositorios": "Repository security",
+      "Riesgo de fraude": "Fraud risk",
+      "Agentes de código": "Code agents",
+      "Postulaciones": "Job applications",
+      "Evalúa controles de seguridad en repositorios de GitHub y guarda la evidencia de cada resultado con hash SHA-256.": "Checks security controls on GitHub repositories and stores the evidence behind each result with a SHA-256 hash.",
+      "Puntúa el riesgo de una transacción y explica qué señales lo justifican. Proyecto de título, entrenado con datos sintéticos.": "Scores transaction risk and explains which signals drive it. Capstone project, trained on synthetic data.",
+      "Agentes que planifican, exploran, editan y verifican cambios sobre repositorios, con modelos locales o en la nube.": "Agents that plan, explore, edit and verify repository changes, using local or cloud models.",
+      "Busca ofertas laborales, evalúa su compatibilidad y prepara postulaciones personalizadas.": "Finds job offers, scores the fit and prepares tailored applications.",
+    };
+    const tx = (s) => (L === "en" ? EN[s] || s : s);
+    const AREAS = ["IA aplicada", "Automatización", "Datos y BI", "Desarrollo", "Soporte y sistemas"];
+    const [IA, AU, DA, DE, SO] = AREAS;
+    const areaName = (a) => (L === "en" ? AREAS_EN[AREAS.indexOf(a)] : a);
+
+    const JOBS = [
+      { id: "Konecta", c: "#8a8886", a: [2007, 1], b: [2009, 7], r: "Ejecutivo de Soporte de Sistemas", areas: [SO], tec: [], h: ["Gestioné requerimientos técnicos, diagnostiqué incidencias de software y documenté soluciones."] },
+      { id: "VTR", c: "#118dff", a: [2009, 8], b: [2023, 1], r: "Ejecutivo Senior Backoffice: análisis de sistemas y procesos", areas: [DA, SO], tec: ["SQL"], h: ["Elaboré consultas SQL y consolidé indicadores operacionales para la toma de decisiones.", "Diagnostiqué inconsistencias de datos e incidencias complejas junto a equipos técnicos."] },
+      { id: "Toalla a la Carta", c: "var(--navy)", a: [2023, 9], b: [2025, 2], r: "Co-Fundador: desarrollo web y soluciones digitales", areas: [DE], tec: [], h: ["Diseñé, desarrollé y administré el sitio web y las herramientas digitales.", "Integré procesos comerciales y analicé indicadores de clientes y pedidos."] },
+      { id: "Soprole", c: "#e66c37", a: [2025, 3], b: [2025, 6], r: "Practicante Analista Programador: Datos y BI", areas: [DA, AU], tec: ["SQL", "Power BI", "Power Automate"], h: ["Participé en la migración de 22 reportes operacionales de Excel a Power BI.", "Diseñé modelos de datos, transformaciones con Power Query y medidas DAX.", "Automaticé la actualización y distribución de reportes con Power Automate."] },
+      { id: "EntelConnect", c: "var(--purple)", a: [2026, 3], b: [2026, 6], r: "Ejecutivo Help Desk: análisis de incidencias", areas: [SO], tec: [], h: ["Diagnostiqué incidencias y documenté causas raíz y resoluciones.", "Clasifiqué, derivé y seguí casos según niveles de servicio (SLA)."] },
+      { id: "Grünenthal", c: "#d9a800", a: [2026, 9], b: [2026, 12], r: "Práctica de Ingeniería Informática: IA y Automatización", areas: [IA, AU, DA], tec: ["IA / ML", "Power BI", "Power Automate"], h: ["Diseñé e implementé una evaluación de calidad asistida por IA para rutinas de liderazgo en seguridad (EHS), con AI Builder y criterios ponderados.", "Integré Microsoft Forms, SharePoint, Power Automate y Outlook con trazabilidad.", "Desarrollé dashboards en Power BI y la documentación técnica y funcional."] },
+    ];
+    const gh = "https://github.com/Medalcode/";
+    const PROJ = [
+      { id: "SecureCode", t: "Seguridad en repositorios", d: "Evalúa controles de seguridad en repositorios de GitHub y guarda la evidencia de cada resultado con hash SHA-256.", s: "Python, FastAPI, PostgreSQL, Docker", areas: [DE, AU], tec: ["Python"] },
+      { id: "FraudSense", t: "Riesgo de fraude", d: "Puntúa el riesgo de una transacción y explica qué señales lo justifican. Proyecto de título, entrenado con datos sintéticos.", s: "XGBoost, SHAP, FastAPI, Streamlit", areas: [IA, DA, DE], tec: ["Python", "IA / ML"] },
+      { id: "CodeAgent", t: "Agentes de código", d: "Agentes que planifican, exploran, editan y verifican cambios sobre repositorios, con modelos locales o en la nube.", s: "Python, Ollama", areas: [IA, DE], tec: ["Python", "IA / ML"] },
+      { id: "AgentHire", t: "Postulaciones", d: "Busca ofertas laborales, evalúa su compatibilidad y prepara postulaciones personalizadas.", s: "FastAPI, n8n, Next.js, PostgreSQL", areas: [IA, AU, DE], tec: ["Python", "IA / ML"] },
+    ];
+    const OTHER = ["FrictionLog", "Skema", "DocuMind", "EquiScan", "NetOpsToolkit", "Privia", "portafolio_bi", "portafolio_data"];
+    const TEC = ["SQL", "Python", "Power BI", "Power Automate", "IA / ML"];
+    const PAGES = [
+      ["resumen", "Resumen", "Overview"],
+      ["experiencia", "Experiencia", "Experience"],
+      ["proyectos", "Proyectos", "Projects"],
+      ["habilidades", "Habilidades", "Skills"],
+      ["contacto", "Contacto", "Contact"],
+    ];
+    const F = { area: "", y: "", o: "", t: "" };
+    let sel = "Grünenthal";
+    const $ = (s) => app.querySelector(s);
+    const okBase = (x) => (!F.area || x.areas.includes(F.area)) && (!F.t || x.tec.includes(F.t));
+    const okJob = (j) => okBase(j) && (!F.o || j.id === F.o) && (!F.y || (+F.y >= j.a[0] && +F.y <= j.b[0]));
+    const okProj = okBase;
+    const fecha = (d) => String(d[1]).padStart(2, "0") + "/" + d[0];
+    const pos = (d) => ((d[0] + (d[1] - 1) / 12 - 2007) / 20) * 100;
+    const code = (p) => `<a href="${gh + p}" target="_blank" rel="noopener">${T("Ver código", "View code")}</a>`;
+
+    function gantt() {
+      return `<section class="v"><h2>${T("Trayectoria por año (selecciona una barra para ver el detalle)", "Career by year (select a bar to see details)")}</h2>
+      ${JOBS.map((j) => `<button type="button" class="row" data-job="${j.id}" aria-pressed="${sel === j.id}" title="${j.id}: ${fecha(j.a)} a ${fecha(j.b)}"><span style="font-weight:${sel === j.id ? 700 : 400}">${j.id}</span><span class="track"><span class="bar ${okJob(j) ? "" : "dim"}" style="left:${pos(j.a)}%;width:${pos([j.b[0], j.b[1] + 1]) - pos(j.a)}%;background:${j.c}"></span></span></button>`).join("")}
+      <div class="axis"><span>2007</span><span>2012</span><span>2017</span><span>2022</span><span>2027</span></div></section>`;
+    }
+    function cards() {
+      const l = PROJ.filter(okProj);
+      return l.length
+        ? `<div class="cards">${l.map((p) => `<article class="v"><h3>${p.id}</h3><p class="tag">${tx(p.t)}</p><p>${tx(p.d)}</p><p class="tag">${p.s}</p>${code(p.id)}</article>`).join("")}</div>`
+        : `<p class="v mut">${T("Ningún proyecto propio coincide. Borra un filtro para verlos todos.", "No personal project matches. Clear a filter to see them all.")}</p>`;
+    }
+    function matrix() {
+      const all = [...PROJ, ...JOBS.filter((j) => j.tec.length)];
+      return `<section class="v"><h2>${T("Matriz: capacidad por destino", "Matrix: skill by destination")}</h2><div class="scroll"><table><thead><tr><th>${T("Destino", "Destination")}</th>${TEC.map((t) => `<th>${t}</th>`).join("")}</tr></thead><tbody>
+      ${all.map((x) => `<tr class="${x.id === sel ? "sel" : ""} ${(x.r ? okJob(x) : okProj(x)) ? "" : "dim"}"><td><button type="button" data-job="${x.id}">${x.id}</button></td>${TEC.map((t) => (x.tec.includes(t) ? `<td class="on" aria-label="${T("sí", "yes")}">●</td>` : "<td></td>")).join("")}</tr>`).join("")}</tbody></table></div></section>`;
+    }
+    function detail() {
+      const j = JOBS.find((x) => x.id === sel);
+      const p = PROJ.find((x) => x.id === sel);
+      return `<section class="v" aria-live="polite"><h2>${T("Detalle", "Details")}: ${sel}</h2>${j ? `<p><b>${tx(j.r)}</b><br><span class="mut">${fecha(j.a)} a ${fecha(j.b)}</span></p><ul>${j.h.map((h) => `<li>${tx(h)}</li>`).join("")}</ul>` : `<p>${tx(p.d)}</p><p class="mut">${p.s}</p>${code(p.id)}`}</section>`;
+    }
+    const VIEWS = {
+      resumen() {
+        const n = JOBS.filter(okJob).length;
+        return `<section class="v hero"><h1>${T("Antes conectaba sistemas. Ahora les enseño a decidir.", "I used to connect systems. Now I teach them to decide.")}</h1><p class="mut">${T("Jonatthan Medalla, Ingeniero en Informática en Santiago. IA aplicada, automatización y datos.", "Jonatthan Medalla, computer engineer in Santiago. Applied AI, automation and data.")}</p></section>
+        <div class="kpis">${[
+          ["13+", T("años analizando datos con SQL", "years analysing data with SQL")],
+          ["22", T("reportes en la migración de Excel a Power BI en la que participé", "reports in the Excel to Power BI migration I took part in")],
+          [PROJ.filter(okProj).length, T("proyectos propios en la selección", "personal projects in selection")],
+          [n, T("organizaciones en la selección", "organisations in selection")],
+        ].map((k) => `<div class="v kpi"><strong>${k[0]}</strong><span>${k[1]}</span></div>`).join("")}</div>
+        ${gantt()}<div class="two">${matrix()}${detail()}</div>`;
+      },
+      experiencia() {
+        const l = JOBS.filter(okJob).reverse();
+        return gantt() + (l.map((j) => `<article class="v job" style="--c:${j.c}"><h3>${j.id}</h3><p><b>${tx(j.r)}</b> <span class="mut">${fecha(j.a)} a ${fecha(j.b)}</span></p><ul>${j.h.map((h) => `<li>${tx(h)}</li>`).join("")}</ul></article>`).join("") || `<p class="v mut">${T("Ninguna experiencia coincide con los filtros.", "No experience matches the filters.")}</p>`);
+      },
+      proyectos() {
+        return cards() + `<section class="v"><h2>${T("Otros trabajos", "Other work")}</h2><div class="chips">${OTHER.map((o) => `<span><a href="${gh + o}" target="_blank" rel="noopener">${o}</a></span>`).join("")}</div></section>`;
+      },
+      habilidades() {
+        const g =
+          L === "en"
+            ? [
+                ["AI and automation", "Generative AI, Agents, Machine Learning, AI Builder, Prompts and evaluation, Power Automate, SharePoint, Microsoft Forms"],
+                ["Data & BI", "SQL, Power BI, Power Query, DAX, ETL, Data modelling, MySQL, MongoDB"],
+                ["Development", "Python, FastAPI, Django, REST APIs, JavaScript, React, Node.js, Git"],
+                ["Cloud and infrastructure", "AWS, Google Cloud, Docker, Linux, Jira"],
+                ["Languages", "Spanish (native), English (intermediate)"],
+                ["Education", "Computer Engineering degree (INACAP), Programmer Analyst (INACAP), Telecommunications Technician"],
+                ["Certifications", "Power BI: Microsoft 2026, Data visualisation: PUC 2026, Google Cloud Essentials 2026, Cisco Learn-A-Thon 2026, AWS Generative AI Practitioner 2025, AWS Cloud Practitioner 2025"],
+              ]
+            : [
+                ["IA y automatización", "IA generativa, Agentes, Machine Learning, AI Builder, Prompts y evaluación, Power Automate, SharePoint, Microsoft Forms"],
+                ["Datos y BI", "SQL, Power BI, Power Query, DAX, ETL, Modelado de datos, MySQL, MongoDB"],
+                ["Desarrollo", "Python, FastAPI, Django, APIs REST, JavaScript, React, Node.js, Git"],
+                ["Cloud e infraestructura", "AWS, Google Cloud, Docker, Linux, Jira"],
+                ["Idiomas", "Español (nativo), Inglés (intermedio)"],
+                ["Formación", "Ingeniero en Informática, INACAP (titulado), Analista Programador, INACAP, Técnico en Telecomunicaciones"],
+                ["Certificaciones", "Power BI: Microsoft 2026, Visualización de datos: PUC 2026, Google Cloud Essentials 2026, Cisco Learn-A-Thon 2026, AWS Generative AI Practitioner 2025, AWS Cloud Practitioner 2025"],
+              ];
+        return `<div class="cards">${g.map((x) => `<section class="v"><h2>${x[0]}</h2><div class="chips">${x[1].split(/, (?!INACAP|Microsoft)/).map((s) => `<span>${s}</span>`).join("")}</div></section>`).join("")}</div>`;
+      },
+      contacto() {
+        return `<section class="v hero"><h1>${T("¿Tienes un proceso que todavía se hace a mano?", "Still running a process by hand?")}</h1><p>${T("Disponible para roles de IA aplicada, automatización y datos / BI, en Santiago o en remoto.", "Open to applied AI, automation and data / BI roles, in Santiago or remote.")}</p><p style="font-size:20px;user-select:all">jonatthan.medalla@gmail.com</p><p><button type="button" class="btn solid" data-copy>${T("Copiar correo", "Copy email")}</button> <a class="btn" href="/${L}/blog/">Blog</a></p></section>`;
+      },
+    };
+
+    const ico = (d) => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${d}</svg>`;
+    const RAIL = [
+      ["resumen", "Vista de informe", "Report view", '<path d="M3 21h18M6 21v-8h3v8M11 21V4h3v17M16 21v-11h3v11"/>'],
+      ["tabla", "Vista de tabla", "Table view", '<path d="M3 4h18v16H3zM3 9h18M3 14.5h18M9 9v11M15 9v11"/>'],
+      ["modelo", "Vista de modelo", "Model view", '<path d="M3 3h7v6H3zM14 9h7v6h-7zM3 15h7v6H3zM10 6h2v12h-2M12 12h2"/>'],
+      ["dax", "Consultas DAX", "DAX queries", '<path d="M5 3h9l5 5v13H5zM14 3v5h5M10 12l-2 3 2 3M14 12l2 3-2 3"/>'],
+    ];
+    const meses = (j) => (j.b[0] - j.a[0]) * 12 + j.b[1] - j.a[1] + 1;
+    const table = (head, rows) => `<div class="scroll"><table class="grid"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    const QUERIES = [
+      {
+        es: "Meses por organización",
+        en: "Months by organisation",
+        code: `EVALUATE\nSELECTCOLUMNS(\n    Experiencia,\n    "Organizacion", Experiencia[Organizacion],\n    "Meses", DATEDIFF(Experiencia[Desde], Experiencia[Hasta], MONTH) + 1\n)\nORDER BY [Meses] DESC`,
+        run: () => table([T("Organización", "Organisation"), T("Meses", "Months")], JOBS.map((j) => [j.id, meses(j)]).sort((a, b) => b[1] - a[1])),
+      },
+      {
+        es: "Proyectos por tecnología",
+        en: "Projects by technology",
+        code: `EVALUATE\nSUMMARIZECOLUMNS(\n    Capacidades[Tecnologia],\n    "Proyectos", COUNTROWS(Proyectos)\n)`,
+        run: () => table([T("Tecnología", "Technology"), T("Proyectos", "Projects")], TEC.map((t) => [t, PROJ.filter((p) => p.tec.includes(t)).length]).filter((r) => r[1])),
+      },
+      {
+        es: "Dónde usé Power BI",
+        en: "Where I used Power BI",
+        code: `EVALUATE\nCALCULATETABLE(\n    VALUES(Experiencia[Organizacion]),\n    Capacidades[Tecnologia] = "Power BI"\n)`,
+        run: () => table([T("Organización", "Organisation")], JOBS.filter((j) => j.tec.includes("Power BI")).map((j) => [j.id])),
+      },
+    ];
+    let q = 0;
+    let ran = true;
+    Object.assign(VIEWS, {
+      tabla() {
+        return `<section class="v"><h2>${T("Tabla", "Table")}: Experiencia</h2>${table([T("Organización", "Organisation"), T("Cargo", "Role"), T("Desde", "From"), T("Hasta", "To")], JOBS.map((j) => [j.id, tx(j.r), fecha(j.a), fecha(j.b)]))}</section>
+        <section class="v"><h2>${T("Tabla", "Table")}: ${T("Proyectos", "Projects")}</h2>${table([T("Nombre", "Name"), "Stack", T("Código", "Code")], PROJ.map((p) => [p.id, p.s, code(p.id)]))}</section>`;
+      },
+      modelo() {
+        const ent = (n, c) => `<div class="ent"><h3>${n}</h3><ul>${c.map((x) => `<li>${x}</li>`).join("")}</ul></div>`;
+        const rel = (a, b) => `<div class="rel" aria-hidden="true"><span>${a}</span><span>${b}</span></div>`;
+        return `<section class="v"><h2>${T("Modelo de datos del portafolio", "Portfolio data model")}</h2><div class="model">
+        ${ent("Experiencia", [T("Organización", "Organisation"), T("Cargo", "Role"), T("Desde", "From"), T("Hasta", "To")])}${rel("*", "*")}
+        ${ent(T("Capacidades", "Skills"), TEC)}${rel("*", "*")}
+        ${ent(T("Proyectos", "Projects"), [T("Nombre", "Name"), "Stack", T("Código", "Code")])}</div>
+        <p class="mut" style="margin-top:12px">${T("Relaciones de muchos a muchos: cada capacidad se usa en varios trabajos y proyectos.", "Many-to-many relationships: each skill is used across several jobs and projects.")}</p></section>`;
+      },
+      dax() {
+        const c = QUERIES[q];
+        return `<section class="v"><h2>${T("Consultas DAX", "DAX queries")}</h2><div class="chips" style="margin-bottom:10px">${QUERIES.map((x, i) => `<button type="button" data-q="${i}" aria-pressed="${i === q}">${x[L]}</button>`).join("")}</div>
+        <pre><code>${c.code}</code></pre><button type="button" class="btn solid" data-run>▶ ${T("Ejecutar", "Run")}</button></section>
+        <section class="v" aria-live="polite"><h2>${T("Resultados", "Results")}</h2>${ran ? c.run() : `<p class="mut">${T("Pulsa Ejecutar para ver el resultado.", "Press Run to see the result.")}</p>`}<p class="tag" style="margin-top:8px">${T("Consultas de ejemplo. El resultado se calcula en la página con los datos del portafolio.", "Sample queries. Results are computed in the page from the portfolio data.")}</p></section>`;
+      },
+    });
+
+    const isDark = () => {
+      const t = document.documentElement.dataset.theme;
+      return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    };
+    function chrome() {
+      document.documentElement.lang = L;
+      $("#theme").textContent = isDark() ? "☀ " + T("Claro", "Light") : "☾ " + T("Oscuro", "Dark");
+      $("#lang").textContent = L === "es" ? "🌐 EN" : "🌐 ES";
+      $("#lang").setAttribute("aria-label", T("Cambiar a inglés", "Switch to Spanish"));
+      const r = app.querySelectorAll(".ribbon > *");
+      [T("Exportar CV", "Export CV"), T("Copiar correo", "Copy email"), T("Ver código", "View code"), T("Contactar", "Contact"), "Blog"].forEach((t, i) => {
+        if (r[i]) r[i].textContent = t;
+      });
+      const blogLink = $("#blog-link");
+      if (blogLink) blogLink.setAttribute("href", `/${L}/blog/`);
+      app.querySelector("aside h2").textContent = T("Filtros", "Filters");
+      [["#fy", T("Año", "Year")], ["#fo", T("Organización", "Organisation")], ["#ft", T("Tecnología", "Technology")]].forEach(([id, t]) => {
+        $(id).parentNode.firstChild.textContent = t;
+        $(id).options[0].textContent = T("Todo", "All");
+      });
+      $("#reset").textContent = T("Borrar filtros", "Clear filters");
+    }
+    function render() {
+      const h = location.hash.slice(1);
+      const v = VIEWS[h] ? h : "resumen";
+      const i = PAGES.findIndex((p) => p[0] === v);
+      const report = i >= 0;
+      $("#main").innerHTML = VIEWS[v]();
+      $("#rail").innerHTML = RAIL.map((x) => {
+        const n = T(x[1], x[2]);
+        const on = report ? x[0] === "resumen" : x[0] === v;
+        return `<a href="#${x[0]}" title="${n}" aria-label="${n}" ${on ? 'aria-current="page"' : ""}>${ico(x[3])}</a>`;
+      }).join("");
+      $("aside").hidden = !report;
+      $("#tabs").hidden = !report;
+      $("#shell").classList.toggle("full", !report);
+      $("#tabs").innerHTML = PAGES.map((p) => `<a href="#${p[0]}" ${p[0] === v ? 'aria-current="page"' : ""}>${T(p[1], p[2])}</a>`).join("");
+      $("#status").textContent = report ? `${T("Página", "Page")} ${i + 1} ${T("de", "of")} ${PAGES.length}` : T(...RAIL.find((x) => x[0] === v).slice(1, 3));
+      $("#areas").innerHTML = AREAS.map((a) => `<button type="button" data-area="${a}" aria-pressed="${F.area === a}">${areaName(a)}</button>`).join("");
+      chrome();
+    }
+    function fill(id, l) {
+      $(id).innerHTML = `<option value="">Todo</option>` + l.map((x) => `<option>${x}</option>`).join("");
+    }
+    fill("#fy", Array.from({ length: 20 }, (_, i) => 2026 - i));
+    fill("#fo", JOBS.map((j) => j.id));
+    fill("#ft", TEC);
+    for (const [id, k] of [["#fy", "y"], ["#fo", "o"], ["#ft", "t"]]) {
+      $(id).onchange = (e) => {
+        F[k] = e.target.value;
+        if (k === "o" && F.o) sel = F.o;
+        render();
+      };
+    }
+    $("#reset").onclick = () => {
+      for (const k in F) F[k] = "";
+      $("#fy").value = $("#fo").value = $("#ft").value = "";
+      render();
+    };
+    try {
+      const t = localStorage.getItem("theme");
+      if (t) document.documentElement.dataset.theme = t;
+    } catch {}
+    $("#theme").onclick = () => {
+      const t = isDark() ? "light" : "dark";
+      document.documentElement.dataset.theme = t;
+      try { localStorage.setItem("theme", t); } catch {}
+      chrome();
+    };
+    $("#lang").onclick = () => {
+      L = L === "es" ? "en" : "es";
+      try { localStorage.setItem("lang", L); } catch {}
+      render();
+    };
+    function copy(b) {
+      const m = "jonatthan.medalla@gmail.com";
+      const t = b.textContent;
+      const done = (s) => {
+        b.textContent = s;
+        setTimeout(() => (b.textContent = t), 2000);
+      };
+      (navigator.clipboard ? navigator.clipboard.writeText(m) : Promise.reject()).then(
+        () => done(T("Correo copiado", "Email copied")),
+        () => done(m)
+      );
+    }
+    app.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.id === "copy" || b.hasAttribute("data-copy")) return copy(b);
+      if (b.dataset.q) {
+        q = +b.dataset.q;
+        ran = false;
+        render();
+      }
+      if (b.hasAttribute("data-run")) {
+        ran = true;
+        render();
+      }
+      if (b.dataset.job) {
+        sel = b.dataset.job;
+        render();
+      }
+      if (b.dataset.area) {
+        F.area = F.area === b.dataset.area ? "" : b.dataset.area;
+        render();
       }
     });
-  });
+    window.addEventListener("hashchange", () => {
+      render();
+      window.scrollTo(0, 0);
+    });
+    render();
+  })();
 </script>
-
-<style>
-  .hm {
-    --cobalt: #24574e; --deep: #1b2b28; --ink: #1b2b28; --paper: #f4eedc; --mist: #d9cfb4; --signal: #ffbe0b; --muted: #4d5955; --red: #c1272d; --ivory: #efe6cf;
-    background: var(--paper); color: var(--ink); font: 1.0625rem/1.65 "Public Sans Variable", sans-serif;
-  }
-  h1, h2, h3, h4, .who { font-family: "Oswald", sans-serif; line-height: 1.1; text-wrap: balance; }
-  h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.02em; }
-  .wrap { max-width: 74rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
-  .block { padding-block: clamp(4rem, 8vw, 7rem); }
-  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
-  .skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; z-index: 9; background: #fff; color: var(--ink); padding: .5rem 1rem; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-
-  .hero { background: var(--mist); padding-bottom: clamp(3rem, 6vw, 5rem); }
-  .bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-block: 1.25rem; }
-  .who { display: flex; align-items: center; gap: .75rem; font-weight: 600; font-size: 1.25rem; }
-  .who img { width: 2.75rem; height: 2.75rem; border-radius: 50%; object-fit: cover; }
-  .links { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .95rem; }
-  .links a:hover { text-decoration: underline; text-underline-offset: 6px; }
-  .lang { color: var(--red); font-weight: 700; }
-  h1 { font-size: clamp(2.3rem, 6.4vw, 5.4rem); font-weight: 600; line-height: 1.12; padding-top: clamp(1.5rem, 4vw, 3rem); }
-  .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; margin-top: 1.5rem; }
-  .role { font-weight: 700; } .lead { max-width: 36rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-
-  .board { margin-top: 2.5rem; }
-  .board-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; margin-bottom: .75rem; }
-  .board-head h2 { font-size: 1.5rem; }
-  .panel { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 34rem; padding: 1.5rem 1rem; background: #2e4a45; border: 10px solid var(--deep); border-radius: 16px; box-shadow: inset 0 0 60px #0006, 0 24px 40px -16px #0006; }
-  .panel svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-  .panel :global(path) { fill: none; stroke-linecap: round; filter: drop-shadow(5px 8px 2px #0006); }
-  .panel :global(path.idle) { stroke-width: 6; opacity: .28; }
-  .panel :global(path.live) { stroke-width: 11; }
-  .panel :global(path.plug) { stroke-dasharray: 1; animation: plug .6s ease-out; }
-  @keyframes plug { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-  .row { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; list-style: none; padding: 0; }
-  .row button { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .6rem; cursor: pointer; }
-  .row.to button { flex-direction: column-reverse; }
-  .row .tag { width: 100%; background: var(--ivory); color: var(--ink); font: 500 1rem/1.2 "Oswald", sans-serif; padding: .45rem .25rem; border-radius: 3px; border-bottom: 4px solid transparent; }
-  .jack { flex: none; width: 3.25rem; height: 3.25rem; border-radius: 50%; border: .7rem solid #c9a227; background: #14100a; transition: box-shadow .2s; }
-  .row button:hover .jack { box-shadow: 0 0 0 4px #ffffff55; }
-  .row button.linked .jack { box-shadow: 0 0 0 4px #7dff6a, 0 0 18px #7dff6a; }
-  .row button.linked .tag { border-bottom-color: #2f9e44; }
-  .row button[aria-pressed="true"] .tag { background: var(--signal); }
-  .call { background: var(--paper); border-radius: 10px; padding: 1.25rem 1.5rem; margin-top: 1rem; min-height: 12.5rem; }
-  .call .on { color: #1f7a3a; font-weight: 700; font-size: .9rem; }
-  .call h3 { font-size: 2rem; } .call .detail { max-width: 48rem; } .call .uses { color: var(--muted); font-size: .95rem; margin-block: .5rem; }
-  .call a { font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
-  .call a[hidden] { display: none; }
-
-  .btn { display: inline-block; border: 2px solid currentColor; border-radius: 6px; padding: .7rem 1.4rem; font-weight: 700; cursor: pointer; }
-  .btn.solid { background: var(--red); border-color: var(--red); color: #fff; }
-  .btn:hover { filter: brightness(1.12); } .btn:disabled { opacity: .6; cursor: wait; }
-
-  .job { display: grid; grid-template-columns: 17rem 1fr; gap: .75rem 3rem; padding-block: 2rem; border-top: 1px solid #b9ac8c; }
-  .job:first-of-type { margin-top: 2.5rem; border-top: 3px solid var(--ink); }
-  .job h3 { font-size: 1.6rem; font-weight: 600; } .job .meta p { color: var(--muted); font-size: .95rem; margin-top: .25rem; }
-  .job h4 { font-size: 1.15rem; font-weight: 700; color: var(--cobalt); margin-bottom: .5rem; }
-  .job ul { list-style: disc; padding-left: 1.1rem; max-width: 46rem; }
-
-  .band { background: var(--mist); }
-  main { background: var(--paper); }
-  .note { color: var(--muted); margin-top: .5rem; }
-  .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-block: 2.5rem; }
-  .projects article { display: flex; flex-direction: column; gap: .75rem; background: var(--paper); padding: 2rem; border-radius: 10px; }
-  .projects article:first-child { grid-column: 1 / -1; background: var(--deep); color: #fff; }
-  .projects article:first-child > p { max-width: 40rem; }
-  .projects h3 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 600; letter-spacing: -0.02em; }
-  .tag { font-weight: 700; color: var(--cobalt); font-size: .95rem; }
-  .projects article:first-child .tag { color: var(--signal); }
-  .projects article { border-top: 10px solid #e63946; } .projects article:nth-child(2) { border-color: #4cc9f0; } .projects article:nth-child(3) { border-color: #ff7b00; } .projects article:nth-child(4) { border-color: #ff85a1; }
-  .stack { font-size: .9rem; opacity: .75; margin-top: auto; }
-  .projects a { font-weight: 700; text-decoration: underline; text-underline-offset: 5px; align-self: flex-start; }
-  summary { cursor: pointer; font-weight: 700; }
-  .others { list-style: none; padding: 0; margin-top: 1rem; }
-  .others li { display: grid; grid-template-columns: 17rem 1fr; gap: 1rem; padding-block: .9rem; border-top: 1px solid #b9ac8c; font-size: .95rem; }
-  .others a { font-weight: 700; color: var(--cobalt); }
-
-  .skills { margin-top: 2.5rem; border-top: 3px solid var(--ink); }
-  .skills div { display: grid; grid-template-columns: 17rem 1fr; gap: .25rem 3rem; padding-block: 1.1rem; border-bottom: 1px solid #b9ac8c; }
-  dt { font-weight: 700; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; }
-  .edu, .certs { list-style: none; padding: 0; } .edu li { display: flex; flex-direction: column; margin-bottom: 1rem; } .edu span { color: var(--muted); }
-  .two h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: .75rem; } .certs li { margin-bottom: .4rem; }
-
-  .contact { background: var(--deep); color: #fff; padding-block: clamp(4rem, 8vw, 6rem); }
-  .contact .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
-  .contact p { margin-top: 1rem; color: #dcd5c0; }
-  .direct { display: flex; flex-direction: column; gap: .4rem; align-items: flex-start; }
-  .direct a { text-decoration: underline; text-underline-offset: 5px; overflow-wrap: anywhere; }
-  form { display: grid; gap: 1rem; } label { display: grid; gap: .35rem; font-weight: 700; font-size: .95rem; }
-  label input, textarea { width: 100%; background: #fff; color: var(--ink); border-radius: 6px; padding: .7rem .9rem; font: inherit; font-weight: 400; }
-  form .btn { justify-self: start; }
-
-  @media (max-width: 860px) {
-    .contact .grid, .two, .projects, .job, .others li, .skills div { grid-template-columns: 1fr; }
-    .panel { flex-direction: row; min-height: 0; padding: 1rem .5rem; }
-    .row { grid-template-columns: 1fr; gap: 1.1rem; width: 42%; }
-    .row button, .row.to button { flex-direction: row; }
-    .row.to button { flex-direction: row-reverse; }
-    .row .tag { flex: 1; min-width: 0; font-size: .85rem; }
-    .jack { width: 1.9rem; height: 1.9rem; border-width: .4rem; }
-    .panel :global(path.live) { stroke-width: 6; } .panel :global(path.idle) { stroke-width: 3; }
-  }
-  @media (prefers-reduced-motion: reduce) { .panel :global(path.plug) { animation: none; } }
-</style>
