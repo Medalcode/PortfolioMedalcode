@@ -29,7 +29,8 @@ const blogData = {
 };
 ---
 
-<div id="pbi-app" data-initial-lang={lang} data-blog={JSON.stringify(blogData)}>
+<div id="pbi-app" data-initial-lang={lang}>
+  <script type="application/json" id="pbi-blog-data" set:html={JSON.stringify(blogData)}></script>
   <header class="pad">
     <b>
       <img src="/images/jonatthan-profile.webp" alt="" width="28" height="28" />
@@ -353,9 +354,10 @@ const blogData = {
 </style>
 
 <script is:inline>
-  (() => {
+  function initPbiApp() {
     const app = document.getElementById("pbi-app");
-    if (!app) return;
+    if (!app || app.dataset.pbiReady === "1") return;
+    app.dataset.pbiReady = "1";
 
     let L = app.dataset.initialLang === "en" ? "en" : "es";
     try {
@@ -424,7 +426,11 @@ const blogData = {
       ["habilidades", "Habilidades", "Skills"],
       ["contacto", "Contacto", "Contact"],
     ];
-    const BLOG = JSON.parse(app.dataset.blog || '{"es":[],"en":[]}');
+    let BLOG = { es: [], en: [] };
+    try {
+      const blogEl = document.getElementById("pbi-blog-data");
+      if (blogEl && blogEl.textContent) BLOG = JSON.parse(blogEl.textContent);
+    } catch {}
     let blogTag = "";
     const F = { area: "", y: "", o: "", t: "" };
     let sel = "Grünenthal";
@@ -678,9 +684,13 @@ const blogData = {
       }
     });
     window.addEventListener("hashchange", () => {
-      render();
-      window.scrollTo(0, 0);
+      if (document.getElementById("pbi-app")) {
+        render();
+        window.scrollTo(0, 0);
+      }
     });
     render();
-  })();
+  }
+  initPbiApp();
+  document.addEventListener("astro:page-load", initPbiApp);
 </script>
