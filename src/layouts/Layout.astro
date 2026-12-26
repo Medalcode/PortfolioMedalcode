@@ -36,7 +36,10 @@ const SEO = {
 };
 
 const { lang = "en" } = Astro.params;
-const twitterimage = `${siteUrl}${ogimage.url}`;
+const canonicalBase = Astro.site ?? new URL(siteUrl);
+const canonicalUrl = new URL(Astro.url.pathname, canonicalBase).href;
+const ogImageAbsolute = new URL(ogimage.url, canonicalBase).href;
+const twitterimage = ogImageAbsolute;
 ---
 
 <html lang={lang} class="dark:bg-[#09090b] bg-mint-50/5 font-inter scroll-smooth">
@@ -62,18 +65,14 @@ const twitterimage = `${siteUrl}${ogimage.url}`;
     <link rel="icon" href="/android-chrome-192x192.png" sizes="192x192" />
     <link rel="icon" href="/android-chrome-512x512.png" sizes="512x512" />
 
-    <!-- Service Worker Registration -->
+    <!-- Unregister legacy Service Worker -->
     <script is:inline>
       if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js')
-            .then(registration => {
-              console.log('SW registered: ', registration);
-            })
-            .catch(registrationError => {
-              console.log('SW registration failed: ', registrationError);
-            });
-        });
+        navigator.serviceWorker.getRegistrations().then((registrations) => {
+          for (const registration of registrations) {
+            registration.unregister();
+          }
+        }).catch(() => {});
       }
     </script>
 
@@ -83,13 +82,13 @@ const twitterimage = `${siteUrl}${ogimage.url}`;
     <meta name="description" content={description} />
     <meta name="author" content={SEO.author} />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href={`${Astro.site}${Astro.url.pathname}`} />
+    <link rel="canonical" href={canonicalUrl} />
     <!-- Open Graph / Facebook -->
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogimage.url} />
+    <meta property="og:image" content={ogImageAbsolute} />
     <meta property="og:image:alt" content={ogimage.alt} />
-    <meta property="og:url" content={SEO.url} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SEO.sitename} />
     <meta property="og:locale" content={SEO.locale} />
@@ -127,7 +126,7 @@ const twitterimage = `${siteUrl}${ogimage.url}`;
         "knowsAbout": ["Full Stack Development", "Python", "SQL", "Power BI", "Data Analytics", "Astro", "TailwindCSS", "JavaScript", "TypeScript", "Django", "React", "AWS"]
       })}
     />
-    <ClientRouter />
+    {!bare && <ClientRouter />}
   </head>
   <body class="overflow-x-hidden">
     {!bare && (

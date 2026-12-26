@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "sql-calidad-datos-consultas-practicas",
+    "pillar": "Data & BI",
+    "titleEs": "Consultas SQL prácticas para validar calidad de datos antes de un tablero",
+    "titleEn": "Practical SQL queries to validate data quality before building a dashboard",
+    "tags": ["sql", "data-quality", "power-bi", "analytics"],
+    "focus": "Detección de duplicados, nulos, integridad referencial y outliers con SQL estándar antes de alimentar Power BI.",
+    "status": "pending"
+  },
+  {
+    "slug": "power-automate-sharepoint-trazabilidad",
+    "pillar": "Applied AI & Automation",
+    "titleEs": "Cómo diseñar flujos en Power Automate con trazabilidad y manejo de errores",
+    "titleEn": "How to design Power Automate flows with traceability and error handling",
+    "tags": ["power-automate", "automation", "sharepoint", "architecture"],
+    "focus": "Uso de Scopes (Try/Catch), registro de ejecuciones en SharePoint y notificaciones controladas sin inventar métricas.",
+    "status": "pending"
+  },
+  {
+    "slug": "arquitectura-fastapi-testing-basico",
+    "pillar": "Software Engineering",
+    "titleEs": "Estructurando un backend en FastAPI listo para pruebas y mantenimiento",
+    "titleEn": "Structuring a FastAPI backend ready for testing and maintenance",
+    "tags": ["python", "fastapi", "testing", "backend"],
+    "focus": "Separación de rutas, servicios y esquemas Pydantic con pytest para proyectos como APIs de análisis.",
+    "status": "pending"
+  },
+  {
+    "slug": "vlsm-subnetting-netopstoolkit",
+    "pillar": "Networking & Security",
+    "titleEs": "Diseño de subredes VLSM y separación core/platform/ui en herramientas web",
+    "titleEn": "VLSM subnet design and core/platform/ui separation in web tools",
+    "tags": ["networking", "architecture", "typescript", "testing"],
+    "focus": "Cómo separar lógica pura de red, I/O e interfaz en una herramienta técnica inspirada en NetOpsToolkit.",
+    "status": "pending"
+  },
+  {
+    "slug": "dax-medidas-seguras-power-bi",
+    "pillar": "Data & BI",
+    "titleEs": "Buenas prácticas para escribir medidas DAX legibles y mantenibles",
+    "titleEn": "Best practices for writing readable and maintainable DAX measures",
+    "tags": ["power-bi", "dax", "data-modeling", "bi"],
+    "focus": "Uso de variables VAR/RETURN, DIVIDE seguro, tabla de calendario y organización en carpetas.",
+    "status": "pending"
+  },
+  {
+    "slug": "rag-local-documentos-pdf",
+    "pillar": "Applied AI & Automation",
+    "titleEs": "Arquitectura de un sistema RAG local para consultar documentos PDF",
+    "titleEn": "Architecture of a local RAG system for querying PDF documents",
+    "tags": ["ai", "rag", "python", "privacy"],
+    "focus": "Chunking, embeddings locales, búsqueda semántica y evaluación de respuestas para mantener privacidad de datos.",
+    "status": "pending"
+  },
+  {
+    "slug": "evidencia-auditoria-hash-sha256",
+    "pillar": "Software Engineering",
+    "titleEs": "Integridad de evidencias técnicas con hash SHA-256 en Python",
+    "titleEn": "Technical evidence integrity with SHA-256 hashing in Python",
+    "tags": ["python", "security", "automation", "audit"],
+    "focus": "Por qué y cómo almacenar el hash SHA-256 de resultados de verificación en herramientas de seguridad de repositorios.",
+    "status": "pending"
+  },
+  {
+    "slug": "de-telecomunicaciones-a-ia-aplicada",
+    "pillar": "Networking & Security",
+    "titleEs": "Lo que el soporte técnico y las redes enseñan sobre automatización e IA",
+    "titleEn": "What tech support and networking teach about automation and AI",
+    "tags": ["career", "networking", "automation", "ai"],
+    "focus": "Reflexión práctica sobre diagnóstico de causa raíz, SLA, trazabilidad y cómo aplicarlos a soluciones con IA.",
+    "status": "pending"
+  }
+]

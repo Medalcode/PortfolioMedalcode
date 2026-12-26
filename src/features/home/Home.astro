@@ -1,73 +1,283 @@
 ---
 import { getCollection } from "astro:content";
-const lang = Astro.params.lang === "en" ? "en" : "es";
+import { PROFILE_DATA } from "@shared/utils/profile";
+import { home } from "./content";
 
-const allBlog = await getCollection("blog");
-const blogData = {
-  es: allBlog
-    .filter((p) => p.id.startsWith("es/"))
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-    .map((p) => ({
-      title: p.data.title,
-      desc: p.data.description,
-      date: p.data.pubDate.toISOString().slice(0, 10),
-      tags: p.data.tags,
-      url: `/es/blog/posts/${p.slug.split("/").pop()}/`,
-      img: p.data.image.url,
-    })),
-  en: allBlog
-    .filter((p) => p.id.startsWith("en/"))
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-    .map((p) => ({
-      title: p.data.title,
-      desc: p.data.description,
-      date: p.data.pubDate.toISOString().slice(0, 10),
-      tags: p.data.tags,
-      url: `/en/blog/posts/${p.slug.split("/").pop()}/`,
-      img: p.data.image.url,
-    })),
+const lang = Astro.params.lang === "en" ? "en" : "es";
+const otherLang = lang === "es" ? "en" : "es";
+const isEn = lang === "en";
+const t = home[lang];
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
+
+const T = (es: string, en: string) => (isEn ? en : es);
+
+// Single source of truth from src/content
+const expEntries = (
+  await getCollection("experience", ({ id }) => id.startsWith(`${lang}/`))
+).sort((a, b) => b.data.order - a.data.order); // chronological: Konecta -> Grünenthal
+
+const monthMap: Record<string, number> = {
+  ene: 1, jan: 1, feb: 2, mar: 3, abr: 4, apr: 4, may: 5, jun: 6,
+  jul: 7, ago: 8, aug: 8, sep: 9, oct: 10, nov: 11, dic: 12, dec: 12,
 };
+
+function parseDatePart(part: string): [number, number] {
+  const m = part.trim().match(/([a-zA-ZñÑ]+)\s+(\d{4})/);
+  if (m) return [Number(m[2]), monthMap[m[1].toLowerCase().slice(0, 3)] ?? 1];
+  const y = part.match(/(\d{4})/);
+  return [y ? Number(y[1]) : 2026, 1];
+}
+
+const jobMeta: Record<string, { id: string; c: string; areas: string[]; tec: string[] }> = {
+  "konecta": { id: "Konecta", c: "#8a8886", areas: [T("Soporte y sistemas", "Support & systems")], tec: [] },
+  "vtr": { id: "VTR", c: "#118dff", areas: [T("Datos y BI", "Data & BI"), T("Soporte y sistemas", "Support & systems")], tec: ["SQL"] },
+  "toalla": { id: "Toalla a la Carta", c: "var(--navy)", areas: [T("Desarrollo", "Development")], tec: [] },
+  "soprole": { id: "Soprole", c: "#e66c37", areas: [T("Datos y BI", "Data & BI"), T("Automatización", "Automation")], tec: ["SQL", "Power BI", "Power Automate"] },
+  "entel": { id: "EntelConnect", c: "var(--purple)", areas: [T("Soporte y sistemas", "Support & systems")], tec: [] },
+  "grunenthal": { id: "Grünenthal", c: "#d9a800", areas: [T("IA aplicada", "Applied AI"), T("Automatización", "Automation"), T("Datos y BI", "Data & BI")], tec: ["IA / ML", "Power BI", "Power Automate"] },
+};
+
+const jobs = expEntries.map(({ id, data }) => {
+  const key = id.split("/").pop()?.replace(/\.json$/, "") ?? id;
+  const meta = jobMeta[key] ?? { id: data.company, c: "#118dff", areas: [], tec: [] };
+  const [fromStr, toStr] = data.date.split(/–|-/);
+  const a = parseDatePart(fromStr ?? data.date);
+  const b = parseDatePart(toStr ?? fromStr ?? data.date);
+  const bullets = data.description
+    .split("\n")
+    .map((line) => line.replace(/^•\s*/, "").trim())
+    .filter(Boolean);
+  return {
+    id: meta.id,
+    company: data.company,
+    c: meta.c,
+    a,
+    b,
+    r: data.title,
+    areas: meta.areas,
+    tec: meta.tec,
+    h: bullets,
+  };
+});
+
+const projMeta: Record<string, { t: string; areas: string[]; tec: string[] }> = {
+  SecureCode: { t: T("Seguridad en repositorios", "Repository security"), areas: [T("Desarrollo", "Development"), T("Automatización", "Automation")], tec: ["Python"] },
+  FraudSense: { t: T("Riesgo de fraude", "Fraud risk"), areas: [T("IA aplicada", "Applied AI"), T("Datos y BI", "Data & BI"), T("Desarrollo", "Development")], tec: ["Python", "IA / ML"] },
+  CodeAgent: { t: T("Agentes de código", "Code agents"), areas: [T("IA aplicada", "Applied AI"), T("Desarrollo", "Development")], tec: ["Python", "IA / ML"] },
+  AgentHire: { t: T("Postulaciones", "Job applications"), areas: [T("IA aplicada", "Applied AI"), T("Automatización", "Automation"), T("Desarrollo", "Development")], tec: ["Python", "IA / ML"] },
+};
+
+const featuredProjects = t.projects.map((p) => ({
+  id: p.name,
+  t: projMeta[p.name]?.t ?? p.tag,
+  d: p.text,
+  s: p.stack,
+  url: p.url,
+  areas: projMeta[p.name]?.areas ?? [T("Desarrollo", "Development")],
+  tec: projMeta[p.name]?.tec ?? ["Python"],
+}));
+
+const otherProjectEntries = await getCollection("projects", ({ id }) => id.startsWith(`${lang}/`));
+const otherProjects = otherProjectEntries.map((p) => ({
+  id: p.data.title,
+  url: p.data.github ?? `/${lang}/portfolio/projects/${p.slug.split("/").pop()}/`,
+}));
+
+const allBlog = (
+  await getCollection("blog", ({ id }) => id.startsWith(`${lang}/`))
+)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .map((p) => ({
+    title: p.data.title,
+    desc: p.data.description,
+    date: p.data.pubDate.toISOString().slice(0, 10),
+    tags: p.data.tags,
+    url: `/${lang}/blog/posts/${p.slug.split("/").pop()}/`,
+  }));
+
+const AREAS = [
+  T("IA aplicada", "Applied AI"),
+  T("Automatización", "Automation"),
+  T("Datos y BI", "Data & BI"),
+  T("Desarrollo", "Development"),
+  T("Soporte y sistemas", "Support & systems"),
+];
+const TEC = ["SQL", "Python", "Power BI", "Power Automate", "IA / ML"];
+const PAGES = [
+  ["resumen", T("Resumen", "Overview")],
+  ["experiencia", T("Experiencia", "Experience")],
+  ["proyectos", T("Proyectos", "Projects")],
+  ["blog", "Blog"],
+  ["habilidades", T("Habilidades", "Skills")],
+  ["contacto", T("Contacto", "Contact")],
+];
+
+const skillsGroups = [
+  ...t.skills.map(([k, v]) => ({
+    title: k,
+    items: v.split(/,\s*/).filter(Boolean),
+  })),
+  { title: T("Formación", "Education"), items: t.education.map(([k, v]) => `${k} — ${v}`) },
+  { title: t.certsTitle, items: t.certs },
+];
+
+const payload = {
+  lang,
+  otherLang,
+  email: PROFILE_DATA.email,
+  github: PROFILE_DATA.social.github.url,
+  headline: t.headline.join(" "),
+  lead: `${t.role} ${t.lead}`,
+  contactTitle: t.contactTitle,
+  contactText: t.contactText,
+  web3formsKey,
+  jobs,
+  projects: featuredProjects,
+  others: otherProjects,
+  blog: allBlog,
+  areas: AREAS,
+  tec: TEC,
+  pages: PAGES,
+  skillsGroups,
+  formLabels: {
+    name: T("Nombre", "Name"),
+    email: T("Correo", "Email"),
+    message: T("Mensaje", "Message"),
+    send: T("Enviar mensaje", "Send message"),
+    sending: T("Enviando…", "Sending…"),
+    ok: T("Mensaje enviado. Te responderé pronto.", "Message sent. I will reply soon."),
+    err: T("No se pudo enviar. Escríbeme directo a jonatthan.medalla@gmail.com.", "Could not send. Email me directly at jonatthan.medalla@gmail.com."),
+    missingKey: T("Formulario en configuración. Por ahora escríbeme a jonatthan.medalla@gmail.com.", "Form key not configured yet. Please email jonatthan.medalla@gmail.com directly."),
+  },
+};
+
+// Initial SSR helpers for Resumen
+const fecha = (d: [number, number]) => `${String(d[1]).padStart(2, "0")}/${d[0]}`;
+const pos = (d: [number, number]) => ((d[0] + (d[1] - 1) / 12 - 2007) / 20) * 100;
+const defaultSel = jobs.find((j) => j.id === "Grünenthal") ?? jobs[jobs.length - 1];
 ---
 
-<div id="pbi-app" data-initial-lang={lang}>
-  <script type="application/json" id="pbi-blog-data" set:html={JSON.stringify(blogData)}></script>
+<div id="pbi-app" data-lang={lang}>
+  <script type="application/json" id="pbi-data" is:inline set:html={JSON.stringify(payload)}></script>
+
   <header class="pad">
     <b>
-      <img src="/images/jonatthan-profile.webp" alt="" width="28" height="28" />
-      Portafolio_Jonatthan_Medalla
+      <img src="/images/jonatthan-profile.webp" alt="Jonatthan Medalla" width="28" height="28" />
+      <span>Portafolio_Jonatthan_Medalla</span>
     </b>
     <div class="top">
-      <span>jonatthan.medalla@gmail.com</span>
-      <button id="theme" type="button"></button>
-      <button id="lang" type="button"></button>
+      <span class="top-email">{PROFILE_DATA.email}</span>
+      <button id="theme" type="button">{T("☾ Oscuro", "☾ Dark")}</button>
+      <a id="lang-link" class="top-lang" href={`/${otherLang}/`} hreflang={otherLang}>
+        {isEn ? "🌐 ES" : "🌐 EN"}
+      </a>
     </div>
   </header>
 
   <div class="ribbon pad">
-    <a href="/cv/Jonatthan-Medalla-CV.pdf" target="_blank" rel="noopener">Exportar CV</a>
-    <button id="copy" type="button">Copiar correo</button>
-    <a href="https://github.com/Medalcode" target="_blank" rel="noopener">Ver código</a>
-    <a href="#contacto">Contactar</a>
-    <a id="blog-link" href="#blog">Blog</a>
+    <a href="/cv/Jonatthan-Medalla-CV.pdf" target="_blank" rel="noopener">{T("Exportar CV", "Export CV")}</a>
+    <button id="copy" type="button">{T("Copiar correo", "Copy email")}</button>
+    <a href={PROFILE_DATA.social.github.url} target="_blank" rel="noopener">{T("Ver código", "View code")}</a>
+    <a href="#contacto">{T("Contactar", "Contact")}</a>
+    <a href="#blog">Blog</a>
   </div>
 
   <div class="work">
-    <div class="rail" id="rail"></div>
+    <div class="rail" id="rail">
+      <a href="#resumen" title={T("Vista de informe", "Report view")} aria-label={T("Vista de informe", "Report view")} aria-current="page">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 21h18M6 21v-8h3v8M11 21V4h3v17M16 21v-11h3v11"/></svg>
+      </a>
+      <a href="#tabla" title={T("Vista de tabla", "Table view")} aria-label={T("Vista de tabla", "Table view")}>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M3 14.5h18M9 9v11M15 9v11"/></svg>
+      </a>
+      <a href="#modelo" title={T("Vista de modelo", "Model view")} aria-label={T("Vista de modelo", "Model view")}>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3h7v6H3zM14 9h7v6h-7zM3 15h7v6H3zM10 6h2v12h-2M12 12h2"/></svg>
+      </a>
+      <a href="#dax" title={T("Consultas DAX", "DAX queries")} aria-label={T("Consultas DAX", "DAX queries")}>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M10 12l-2 3 2 3M14 12l2 3-2 3"/></svg>
+      </a>
+    </div>
+
     <div class="shell pad" id="shell">
-      <main id="main" class="page"></main>
-      <aside class="v" aria-label="Filtros">
-        <h2>Filtros</h2>
-        <div class="chips" id="areas" role="group" aria-label="Área"></div>
-        <label>Año<select id="fy"></select></label>
-        <label>Organización<select id="fo"></select></label>
-        <label>Tecnología<select id="ft"></select></label>
-        <button class="btn" id="reset" type="button">Borrar filtros</button>
+      <main id="main" class="page">
+        <section class="v hero">
+          <h1>{t.headline.join(" ")}</h1>
+          <p class="mut">{t.role} {t.lead}</p>
+        </section>
+
+        <div class="kpis">
+          <div class="v kpi"><strong>13+</strong><span>{T("años analizando datos con SQL", "years analysing data with SQL")}</span></div>
+          <div class="v kpi"><strong>22</strong><span>{T("reportes en la migración de Excel a Power BI en la que participé", "reports in the Excel to Power BI migration I took part in")}</span></div>
+          <div class="v kpi"><strong>{featuredProjects.length}</strong><span>{T("proyectos propios en la selección", "personal projects in selection")}</span></div>
+          <div class="v kpi"><strong>{jobs.length}</strong><span>{T("organizaciones en la selección", "organisations in selection")}</span></div>
+        </div>
+
+        <section class="v">
+          <h2>{T("Trayectoria por año (selecciona una barra para ver el detalle)", "Career by year (select a bar to see details)")}</h2>
+          {jobs.map((j) => (
+            <button type="button" class="row" data-job={j.id} aria-pressed={defaultSel?.id === j.id} title={`${j.id}: ${fecha(j.a)} a ${fecha(j.b)}`}>
+              <span style={`font-weight:${defaultSel?.id === j.id ? 700 : 400}`}>{j.id}</span>
+              <span class="track">
+                <span class="bar" style={`left:${pos(j.a)}%;width:${pos([j.b[0], j.b[1] + 1]) - pos(j.a)}%;background:${j.c}`}></span>
+              </span>
+            </button>
+          ))}
+          <div class="axis"><span>2007</span><span>2012</span><span>2017</span><span>2022</span><span>2027</span></div>
+        </section>
+
+        <div class="two">
+          <section class="v">
+            <h2>{T("Matriz: capacidad por destino", "Matrix: skill by destination")}</h2>
+            <div class="scroll">
+              <table>
+                <thead><tr><th>{T("Destino", "Destination")}</th>{TEC.map((tc) => <th>{tc}</th>)}</tr></thead>
+                <tbody>
+                  {[...featuredProjects, ...jobs.filter((j) => j.tec.length)].map((x) => (
+                    <tr class={x.id === defaultSel?.id ? "sel" : ""}>
+                      <td><button type="button" data-job={x.id}>{x.id}</button></td>
+                      {TEC.map((tc) => x.tec.includes(tc) ? <td class="on" aria-label={T("sí", "yes")}>●</td> : <td></td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="v" aria-live="polite">
+            <h2>{T("Detalle", "Details")}: {defaultSel?.id}</h2>
+            {defaultSel && (
+              <>
+                <p><b>{defaultSel.r}</b><br /><span class="mut">{fecha(defaultSel.a)} a {fecha(defaultSel.b)}</span></p>
+                <ul>{defaultSel.h.map((h) => <li>{h}</li>)}</ul>
+              </>
+            )}
+          </section>
+        </div>
+      </main>
+
+      <aside id="filters-panel" class="v" aria-label={T("Filtros", "Filters")}>
+        <details id="filters-details" open>
+          <summary>{T("Filtros", "Filters")}</summary>
+          <div class="filters-body">
+            <div class="chips" id="areas" role="group" aria-label={T("Área", "Area")}>
+              {AREAS.map((a) => <button type="button" data-area={a} aria-pressed="false">{a}</button>)}
+            </div>
+            <label>{T("Año", "Year")}<select id="fy"><option value="">{T("Todo", "All")}</option>{Array.from({ length: 20 }, (_, i) => 2026 - i).map((y) => <option>{y}</option>)}</select></label>
+            <label>{T("Organización", "Organisation")}<select id="fo"><option value="">{T("Todo", "All")}</option>{jobs.map((j) => <option>{j.id}</option>)}</select></label>
+            <label>{T("Tecnología", "Technology")}<select id="ft"><option value="">{T("Todo", "All")}</option>{TEC.map((tc) => <option>{tc}</option>)}</select></label>
+            <button class="btn" id="reset" type="button">{T("Borrar filtros", "Clear filters")}</button>
+          </div>
+        </details>
       </aside>
     </div>
   </div>
 
-  <nav class="pad" id="tabs"></nav>
-  <div class="status pad" id="status"></div>
+  <nav class="pad" id="tabs" aria-label={T("Hojas del reporte", "Report sheets")}>
+    {PAGES.map(([id, label], i) => (
+      <a href={`#${id}`} aria-current={i === 0 ? "page" : undefined}>{label}</a>
+    ))}
+  </nav>
+  <div class="status pad" id="status">{T("Página", "Page")} 1 {T("de", "of")} {PAGES.length}</div>
 </div>
 
 <link
@@ -76,7 +286,6 @@ const blogData = {
 />
 
 <style is:global>
-  /* Layout: barra superior, cinta, riel de vistas a la izquierda, lienzo, filtros y pestañas. */
   #pbi-app {
     --ink: #1f1f1f;
     --mut: #616161;
@@ -132,7 +341,7 @@ const blogData = {
     color-scheme: dark;
   }
   #pbi-app * { box-sizing: border-box; }
-  #pbi-app button, #pbi-app select { font: inherit; color: inherit; }
+  #pbi-app button, #pbi-app select, #pbi-app input, #pbi-app textarea { font: inherit; color: inherit; }
   #pbi-app button { cursor: pointer; }
   #pbi-app a { color: var(--link); }
   #pbi-app :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
@@ -146,7 +355,7 @@ const blogData = {
     padding-block: 10px;
     display: flex;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
     align-items: center;
   }
@@ -185,7 +394,7 @@ const blogData = {
     z-index: 5;
   }
   #pbi-app nav a {
-    padding: 10px 20px;
+    padding: 10px 18px;
     text-decoration: none;
     color: var(--ink);
     white-space: nowrap;
@@ -198,11 +407,12 @@ const blogData = {
   }
   #pbi-app .shell {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 190px;
+    grid-template-columns: minmax(0, 1fr) 200px;
     gap: 12px;
     padding-block: 12px;
     align-items: start;
   }
+  #pbi-app .shell.full { grid-template-columns: minmax(0, 1fr); }
   #pbi-app .v {
     background: var(--card);
     border: 1px solid var(--line);
@@ -211,7 +421,7 @@ const blogData = {
     box-shadow: 0 1px 3px #0000000d;
   }
   #pbi-app h1 {
-    font: 500 clamp(26px, 3.6vw, 40px)/1.15 var(--disp);
+    font: 500 clamp(24px, 3.6vw, 40px)/1.15 var(--disp);
     margin: 0 0 4px;
     text-wrap: balance;
   }
@@ -223,7 +433,7 @@ const blogData = {
   #pbi-app .hero { border-left: 6px solid var(--accent); }
   #pbi-app .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
   #pbi-app .kpi { text-align: center; }
-  #pbi-app .kpi strong { display: block; font-size: 44px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  #pbi-app .kpi strong { display: block; font-size: 42px; line-height: 1.1; font-variant-numeric: tabular-nums; }
   #pbi-app .kpi span { color: var(--mut); font-size: 12.5px; }
   #pbi-app .two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; }
   #pbi-app .row {
@@ -250,10 +460,7 @@ const blogData = {
     min-width: 8px;
     border-radius: 2px;
     transition: opacity 0.2s;
-    animation: pbi-grow 0.6s ease-out;
-    transform-origin: left;
   }
-  @keyframes pbi-grow { from { transform: scaleX(0.2); } }
   #pbi-app .row:hover .bar { filter: brightness(1.12); }
   #pbi-app .dim { opacity: 0.22; }
   #pbi-app .axis { display: flex; justify-content: space-between; margin-left: 128px; color: var(--mut); font-size: 11.5px; }
@@ -280,7 +487,9 @@ const blogData = {
     color: var(--card);
     border-color: var(--ink);
   }
-  #pbi-app aside { display: grid; gap: 10px; }
+  #pbi-app #filters-details summary { font-weight: 600; font-size: 14px; cursor: pointer; list-style: none; }
+  #pbi-app #filters-details summary::-webkit-details-marker { display: none; }
+  #pbi-app .filters-body { display: grid; gap: 10px; margin-top: 10px; }
   #pbi-app aside label { display: grid; gap: 4px; font-size: 12.5px; }
   #pbi-app aside select { color: var(--ink); width: 100%; padding: 5px; border: 1px solid var(--line); background: var(--card); }
   #pbi-app .btn {
@@ -292,22 +501,25 @@ const blogData = {
     color: var(--ink);
     display: inline-block;
   }
-  #pbi-app [hidden] { display: none !important; }
   #pbi-app .btn.solid { color: #1f1f1f; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  #pbi-app .btn:disabled { opacity: 0.6; cursor: wait; }
+  #pbi-app [hidden] { display: none !important; }
   #pbi-app .job { border-left: 4px solid var(--c); }
   #pbi-app ul { margin: 6px 0 0; padding-left: 18px; }
   #pbi-app .top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  #pbi-app .top button {
+  #pbi-app .top button, #pbi-app .top-lang {
     background: none;
     border: 1px solid #ffffff40;
     border-radius: 3px;
     color: #fff;
     padding: 4px 10px;
-    display: flex;
+    display: inline-flex;
     gap: 6px;
     align-items: center;
+    text-decoration: none;
+    font-size: 13px;
   }
-  #pbi-app .top button:hover { background: #ffffff1a; }
+  #pbi-app .top button:hover, #pbi-app .top-lang:hover { background: #ffffff1a; }
   #pbi-app .work { display: grid; grid-template-columns: 52px minmax(0, 1fr); flex: 1; }
   #pbi-app .rail {
     background: var(--card);
@@ -326,7 +538,6 @@ const blogData = {
   }
   #pbi-app .rail a:hover { background: var(--canvas); }
   #pbi-app .rail a[aria-current="page"] { color: var(--ink); border-left-color: var(--accent); background: var(--canvas); }
-  #pbi-app .shell.full { grid-template-columns: minmax(0, 1fr); }
   #pbi-app .model { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr) 44px minmax(0, 1fr); align-items: center; }
   #pbi-app .ent { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--blue); }
   #pbi-app .ent h3 { font-size: 14px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
@@ -335,198 +546,111 @@ const blogData = {
   #pbi-app pre { margin: 0 0 10px; padding: 12px; background: var(--canvas); border: 1px solid var(--line); overflow-x: auto; font: 13px/1.6 ui-monospace, Consolas, monospace; }
   #pbi-app .grid td, #pbi-app .grid th { text-align: left; border: 1px solid var(--line); }
   #pbi-app .status { font-size: 12px; color: var(--mut); padding-block: 4px; border-top: 1px solid var(--line); background: var(--card); }
+  #pbi-app .contact-form { display: grid; gap: 12px; max-width: 520px; margin-top: 12px; }
+  #pbi-app .contact-form label { display: grid; gap: 4px; font-weight: 600; font-size: 13px; }
+  #pbi-app .contact-form input, #pbi-app .contact-form textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--canvas);
+    color: var(--ink);
+  }
+  #pbi-app .form-status { font-size: 13px; min-height: 18px; }
   @media (max-width: 860px) {
+    #pbi-app header { padding-block: 7px; }
+    #pbi-app .top-email { display: none; }
     #pbi-app .shell { grid-template-columns: minmax(0, 1fr); }
     #pbi-app aside { order: -1; }
+    #pbi-app #filters-details summary::after { content: " ▾"; }
     #pbi-app .two { grid-template-columns: minmax(0, 1fr); }
     #pbi-app .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     #pbi-app .row { grid-template-columns: 90px minmax(0, 1fr); }
     #pbi-app .axis { margin-left: 98px; }
     #pbi-app .work { grid-template-columns: minmax(0, 1fr); }
     #pbi-app .rail { flex-direction: row; padding: 0; border-right: 0; border-bottom: 1px solid var(--line); }
-    #pbi-app .rail a { flex: 1; }
+    #pbi-app .rail a { flex: 1; height: 40px; }
     #pbi-app .model { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     #pbi-app .rel { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    #pbi-app .bar { animation: none; }
+    #pbi-app nav { flex-wrap: wrap; overflow-x: visible; }
+    #pbi-app nav a { flex: 1 1 33%; text-align: center; padding: 8px 6px; font-size: 12.5px; }
   }
 </style>
 
 <script is:inline>
-  function initPbiApp() {
+  (() => {
     const app = document.getElementById("pbi-app");
-    if (!app || app.dataset.pbiReady === "1") return;
+    const dataEl = document.getElementById("pbi-data");
+    if (!app || !dataEl || app.dataset.pbiReady === "1") return;
     app.dataset.pbiReady = "1";
 
-    let L = app.dataset.initialLang === "en" ? "en" : "es";
-    try {
-      const saved = localStorage.getItem("lang");
-      if (saved === "en" || saved === "es") L = saved;
-    } catch {}
-
+    const D = JSON.parse(dataEl.textContent || "{}");
+    const L = D.lang === "en" ? "en" : "es";
     const T = (es, en) => (L === "en" ? en : es);
-    const AREAS_EN = ["Applied AI", "Automation", "Data & BI", "Development", "Support & systems"];
-    const EN = {
-      "Ejecutivo de Soporte de Sistemas": "Systems Support Executive",
-      "Gestioné requerimientos técnicos, diagnostiqué incidencias de software y documenté soluciones.": "Handled technical requests, diagnosed software incidents and documented solutions.",
-      "Ejecutivo Senior Backoffice: análisis de sistemas y procesos": "Senior Backoffice Executive: systems and process analysis",
-      "Elaboré consultas SQL y consolidé indicadores operacionales para la toma de decisiones.": "Wrote SQL queries and consolidated operational indicators for decision making.",
-      "Diagnostiqué inconsistencias de datos e incidencias complejas junto a equipos técnicos.": "Diagnosed data inconsistencies and complex incidents with technical teams.",
-      "Co-Fundador: desarrollo web y soluciones digitales": "Co-founder: web development and digital solutions",
-      "Diseñé, desarrollé y administré el sitio web y las herramientas digitales.": "Designed, built and ran the website and digital tools.",
-      "Integré procesos comerciales y analicé indicadores de clientes y pedidos.": "Integrated sales processes and analysed customer and order indicators.",
-      "Practicante Analista Programador: Datos y BI": "Programmer Analyst Intern: Data & BI",
-      "Participé en la migración de 22 reportes operacionales de Excel a Power BI.": "Took part in moving 22 operational reports from Excel to Power BI.",
-      "Diseñé modelos de datos, transformaciones con Power Query y medidas DAX.": "Designed data models, Power Query transformations and DAX measures.",
-      "Automaticé la actualización y distribución de reportes con Power Automate.": "Automated report refresh and distribution with Power Automate.",
-      "Ejecutivo Help Desk: análisis de incidencias": "Help Desk Executive: incident analysis",
-      "Diagnostiqué incidencias y documenté causas raíz y resoluciones.": "Diagnosed incidents and documented root causes and fixes.",
-      "Clasifiqué, derivé y seguí casos según niveles de servicio (SLA).": "Triaged, escalated and tracked cases against service levels (SLA).",
-      "Práctica de Ingeniería Informática: IA y Automatización": "Computer Engineering Internship: AI and Automation",
-      "Diseñé e implementé una evaluación de calidad asistida por IA para rutinas de liderazgo en seguridad (EHS), con AI Builder y criterios ponderados.": "Designed and built an AI-assisted quality evaluation for safety leadership routines (EHS), with AI Builder and weighted criteria.",
-      "Integré Microsoft Forms, SharePoint, Power Automate y Outlook con trazabilidad.": "Integrated Microsoft Forms, SharePoint, Power Automate and Outlook with traceability.",
-      "Desarrollé dashboards en Power BI y la documentación técnica y funcional.": "Built Power BI dashboards and wrote the technical and functional documentation.",
-      "Seguridad en repositorios": "Repository security",
-      "Riesgo de fraude": "Fraud risk",
-      "Agentes de código": "Code agents",
-      "Postulaciones": "Job applications",
-      "Evalúa controles de seguridad en repositorios de GitHub y guarda la evidencia de cada resultado con hash SHA-256.": "Checks security controls on GitHub repositories and stores the evidence behind each result with a SHA-256 hash.",
-      "Puntúa el riesgo de una transacción y explica qué señales lo justifican. Proyecto de título, entrenado con datos sintéticos.": "Scores transaction risk and explains which signals drive it. Capstone project, trained on synthetic data.",
-      "Agentes que planifican, exploran, editan y verifican cambios sobre repositorios, con modelos locales o en la nube.": "Agents that plan, explore, edit and verify repository changes, using local or cloud models.",
-      "Busca ofertas laborales, evalúa su compatibilidad y prepara postulaciones personalizadas.": "Finds job offers, scores the fit and prepares tailored applications.",
-    };
-    const tx = (s) => (L === "en" ? EN[s] || s : s);
-    const AREAS = ["IA aplicada", "Automatización", "Datos y BI", "Desarrollo", "Soporte y sistemas"];
-    const [IA, AU, DA, DE, SO] = AREAS;
-    const areaName = (a) => (L === "en" ? AREAS_EN[AREAS.indexOf(a)] : a);
+    const JOBS = D.jobs || [];
+    const PROJ = D.projects || [];
+    const OTHER = D.others || [];
+    const BLOG = D.blog || [];
+    const AREAS = D.areas || [];
+    const TEC = D.tec || [];
+    const PAGES = D.pages || [];
 
-    const JOBS = [
-      { id: "Konecta", c: "#8a8886", a: [2007, 1], b: [2009, 7], r: "Ejecutivo de Soporte de Sistemas", areas: [SO], tec: [], h: ["Gestioné requerimientos técnicos, diagnostiqué incidencias de software y documenté soluciones."] },
-      { id: "VTR", c: "#118dff", a: [2009, 8], b: [2023, 1], r: "Ejecutivo Senior Backoffice: análisis de sistemas y procesos", areas: [DA, SO], tec: ["SQL"], h: ["Elaboré consultas SQL y consolidé indicadores operacionales para la toma de decisiones.", "Diagnostiqué inconsistencias de datos e incidencias complejas junto a equipos técnicos."] },
-      { id: "Toalla a la Carta", c: "var(--navy)", a: [2023, 9], b: [2025, 2], r: "Co-Fundador: desarrollo web y soluciones digitales", areas: [DE], tec: [], h: ["Diseñé, desarrollé y administré el sitio web y las herramientas digitales.", "Integré procesos comerciales y analicé indicadores de clientes y pedidos."] },
-      { id: "Soprole", c: "#e66c37", a: [2025, 3], b: [2025, 6], r: "Practicante Analista Programador: Datos y BI", areas: [DA, AU], tec: ["SQL", "Power BI", "Power Automate"], h: ["Participé en la migración de 22 reportes operacionales de Excel a Power BI.", "Diseñé modelos de datos, transformaciones con Power Query y medidas DAX.", "Automaticé la actualización y distribución de reportes con Power Automate."] },
-      { id: "EntelConnect", c: "var(--purple)", a: [2026, 3], b: [2026, 6], r: "Ejecutivo Help Desk: análisis de incidencias", areas: [SO], tec: [], h: ["Diagnostiqué incidencias y documenté causas raíz y resoluciones.", "Clasifiqué, derivé y seguí casos según niveles de servicio (SLA)."] },
-      { id: "Grünenthal", c: "#d9a800", a: [2026, 9], b: [2026, 12], r: "Práctica de Ingeniería Informática: IA y Automatización", areas: [IA, AU, DA], tec: ["IA / ML", "Power BI", "Power Automate"], h: ["Diseñé e implementé una evaluación de calidad asistida por IA para rutinas de liderazgo en seguridad (EHS), con AI Builder y criterios ponderados.", "Integré Microsoft Forms, SharePoint, Power Automate y Outlook con trazabilidad.", "Desarrollé dashboards en Power BI y la documentación técnica y funcional."] },
-    ];
-    const gh = "https://github.com/Medalcode/";
-    const PROJ = [
-      { id: "SecureCode", t: "Seguridad en repositorios", d: "Evalúa controles de seguridad en repositorios de GitHub y guarda la evidencia de cada resultado con hash SHA-256.", s: "Python, FastAPI, PostgreSQL, Docker", areas: [DE, AU], tec: ["Python"] },
-      { id: "FraudSense", t: "Riesgo de fraude", d: "Puntúa el riesgo de una transacción y explica qué señales lo justifican. Proyecto de título, entrenado con datos sintéticos.", s: "XGBoost, SHAP, FastAPI, Streamlit", areas: [IA, DA, DE], tec: ["Python", "IA / ML"] },
-      { id: "CodeAgent", t: "Agentes de código", d: "Agentes que planifican, exploran, editan y verifican cambios sobre repositorios, con modelos locales o en la nube.", s: "Python, Ollama", areas: [IA, DE], tec: ["Python", "IA / ML"] },
-      { id: "AgentHire", t: "Postulaciones", d: "Busca ofertas laborales, evalúa su compatibilidad y prepara postulaciones personalizadas.", s: "FastAPI, n8n, Next.js, PostgreSQL", areas: [IA, AU, DE], tec: ["Python", "IA / ML"] },
-    ];
-    const OTHER = ["FrictionLog", "Skema", "DocuMind", "EquiScan", "NetOpsToolkit", "Privia", "portafolio_bi", "portafolio_data"];
-    const TEC = ["SQL", "Python", "Power BI", "Power Automate", "IA / ML"];
-    const PAGES = [
-      ["resumen", "Resumen", "Overview"],
-      ["experiencia", "Experiencia", "Experience"],
-      ["proyectos", "Proyectos", "Projects"],
-      ["blog", "Blog", "Blog"],
-      ["habilidades", "Habilidades", "Skills"],
-      ["contacto", "Contacto", "Contact"],
-    ];
-    let BLOG = { es: [], en: [] };
-    try {
-      const blogEl = document.getElementById("pbi-blog-data");
-      if (blogEl && blogEl.textContent) BLOG = JSON.parse(blogEl.textContent);
-    } catch {}
-    let blogTag = "";
     const F = { area: "", y: "", o: "", t: "" };
-    let sel = "Grünenthal";
+    let sel = (JOBS.find((j) => j.id === "Grünenthal") || JOBS[JOBS.length - 1] || {}).id || "";
+    let blogTag = "";
+    let q = 0;
+    let ran = true;
+    const FILTER_VIEWS = new Set(["resumen", "experiencia", "proyectos"]);
+
     const $ = (s) => app.querySelector(s);
     const okBase = (x) => (!F.area || x.areas.includes(F.area)) && (!F.t || x.tec.includes(F.t));
     const okJob = (j) => okBase(j) && (!F.o || j.id === F.o) && (!F.y || (+F.y >= j.a[0] && +F.y <= j.b[0]));
-    const okProj = okBase;
-    const fecha = (d) => String(d[1]).padStart(2, "0") + "/" + d[0];
+    const okProj = (p) => okBase(p);
+    const fecha = (d) => `${String(d[1]).padStart(2, "0")}/${d[0]}`;
     const pos = (d) => ((d[0] + (d[1] - 1) / 12 - 2007) / 20) * 100;
-    const code = (p) => `<a href="${gh + p}" target="_blank" rel="noopener">${T("Ver código", "View code")}</a>`;
+    const codeLink = (url) => `<a href="${url}" target="_blank" rel="noopener">${T("Ver código", "View code")}</a>`;
+    const meses = (j) => (j.b[0] - j.a[0]) * 12 + j.b[1] - j.a[1] + 1;
+    const table = (head, rows) => `<div class="scroll"><table class="grid"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+
+    function ensureVisibleSelection() {
+      const visibleJobs = JOBS.filter(okJob);
+      const visibleProj = PROJ.filter(okProj);
+      const curJob = visibleJobs.find((j) => j.id === sel);
+      const curProj = visibleProj.find((p) => p.id === sel);
+      if (!curJob && !curProj) {
+        sel = (visibleJobs[visibleJobs.length - 1] || visibleProj[0] || {}).id || "";
+      }
+    }
 
     function gantt() {
       return `<section class="v"><h2>${T("Trayectoria por año (selecciona una barra para ver el detalle)", "Career by year (select a bar to see details)")}</h2>
       ${JOBS.map((j) => `<button type="button" class="row" data-job="${j.id}" aria-pressed="${sel === j.id}" title="${j.id}: ${fecha(j.a)} a ${fecha(j.b)}"><span style="font-weight:${sel === j.id ? 700 : 400}">${j.id}</span><span class="track"><span class="bar ${okJob(j) ? "" : "dim"}" style="left:${pos(j.a)}%;width:${pos([j.b[0], j.b[1] + 1]) - pos(j.a)}%;background:${j.c}"></span></span></button>`).join("")}
       <div class="axis"><span>2007</span><span>2012</span><span>2017</span><span>2022</span><span>2027</span></div></section>`;
     }
+
     function cards() {
       const l = PROJ.filter(okProj);
       return l.length
-        ? `<div class="cards">${l.map((p) => `<article class="v"><h3>${p.id}</h3><p class="tag">${tx(p.t)}</p><p>${tx(p.d)}</p><p class="tag">${p.s}</p>${code(p.id)}</article>`).join("")}</div>`
+        ? `<div class="cards">${l.map((p) => `<article class="v"><h3>${p.id}</h3><p class="tag">${p.t}</p><p>${p.d}</p><p class="tag">${p.s}</p>${codeLink(p.url)}</article>`).join("")}</div>`
         : `<p class="v mut">${T("Ningún proyecto propio coincide. Borra un filtro para verlos todos.", "No personal project matches. Clear a filter to see them all.")}</p>`;
     }
+
     function matrix() {
       const all = [...PROJ, ...JOBS.filter((j) => j.tec.length)];
       return `<section class="v"><h2>${T("Matriz: capacidad por destino", "Matrix: skill by destination")}</h2><div class="scroll"><table><thead><tr><th>${T("Destino", "Destination")}</th>${TEC.map((t) => `<th>${t}</th>`).join("")}</tr></thead><tbody>
       ${all.map((x) => `<tr class="${x.id === sel ? "sel" : ""} ${(x.r ? okJob(x) : okProj(x)) ? "" : "dim"}"><td><button type="button" data-job="${x.id}">${x.id}</button></td>${TEC.map((t) => (x.tec.includes(t) ? `<td class="on" aria-label="${T("sí", "yes")}">●</td>` : "<td></td>")).join("")}</tr>`).join("")}</tbody></table></div></section>`;
     }
-    function detail() {
-      const j = JOBS.find((x) => x.id === sel);
-      const p = PROJ.find((x) => x.id === sel);
-      return `<section class="v" aria-live="polite"><h2>${T("Detalle", "Details")}: ${sel}</h2>${j ? `<p><b>${tx(j.r)}</b><br><span class="mut">${fecha(j.a)} a ${fecha(j.b)}</span></p><ul>${j.h.map((h) => `<li>${tx(h)}</li>`).join("")}</ul>` : `<p>${tx(p.d)}</p><p class="mut">${p.s}</p>${code(p.id)}`}</section>`;
-    }
-    const VIEWS = {
-      resumen() {
-        const n = JOBS.filter(okJob).length;
-        return `<section class="v hero"><h1>${T("Antes conectaba sistemas. Ahora les enseño a decidir.", "I used to connect systems. Now I teach them to decide.")}</h1><p class="mut">${T("Jonatthan Medalla, Ingeniero en Informática en Santiago. IA aplicada, automatización y datos.", "Jonatthan Medalla, computer engineer in Santiago. Applied AI, automation and data.")}</p></section>
-        <div class="kpis">${[
-          ["13+", T("años analizando datos con SQL", "years analysing data with SQL")],
-          ["22", T("reportes en la migración de Excel a Power BI en la que participé", "reports in the Excel to Power BI migration I took part in")],
-          [PROJ.filter(okProj).length, T("proyectos propios en la selección", "personal projects in selection")],
-          [n, T("organizaciones en la selección", "organisations in selection")],
-        ].map((k) => `<div class="v kpi"><strong>${k[0]}</strong><span>${k[1]}</span></div>`).join("")}</div>
-        ${gantt()}<div class="two">${matrix()}${detail()}</div>`;
-      },
-      experiencia() {
-        const l = JOBS.filter(okJob).reverse();
-        return gantt() + (l.map((j) => `<article class="v job" style="--c:${j.c}"><h3>${j.id}</h3><p><b>${tx(j.r)}</b> <span class="mut">${fecha(j.a)} a ${fecha(j.b)}</span></p><ul>${j.h.map((h) => `<li>${tx(h)}</li>`).join("")}</ul></article>`).join("") || `<p class="v mut">${T("Ninguna experiencia coincide con los filtros.", "No experience matches the filters.")}</p>`);
-      },
-      proyectos() {
-        return cards() + `<section class="v"><h2>${T("Otros trabajos", "Other work")}</h2><div class="chips">${OTHER.map((o) => `<span><a href="${gh + o}" target="_blank" rel="noopener">${o}</a></span>`).join("")}</div></section>`;
-      },
-      blog() {
-        const posts = BLOG[L] || [];
-        const allTags = [...new Set(posts.flatMap((p) => p.tags))];
-        const list = blogTag ? posts.filter((p) => p.tags.includes(blogTag)) : posts;
-        return `<section class="v hero"><h1>${T("Blog: notas de ingeniería, datos y automatización", "Blog: engineering, data and automation notes")}</h1><p class="mut">${T(`${posts.length} artículos publicados · filtra por etiqueta`, `${posts.length} published articles · filter by tag`)}</p></section>
-        <section class="v"><div class="chips"><button type="button" data-btag="" aria-pressed="${!blogTag}">${T("Todos", "All")}</button>${allTags.map((t) => `<button type="button" data-btag="${t}" aria-pressed="${blogTag === t}">${t}</button>`).join("")}</div></section>
-        <div class="cards">${list.map((p) => `<article class="v"><p class="tag">${p.date}</p><h3><a href="${p.url}">${p.title}</a></h3><p>${p.desc}</p><p class="tag">${p.tags.slice(0, 3).join(" · ")}</p><a href="${p.url}">${T("Leer artículo", "Read article")} →</a></article>`).join("")}</div>`;
-      },
-      habilidades() {
-        const g =
-          L === "en"
-            ? [
-                ["AI and automation", "Generative AI, Agents, Machine Learning, AI Builder, Prompts and evaluation, Power Automate, SharePoint, Microsoft Forms"],
-                ["Data & BI", "SQL, Power BI, Power Query, DAX, ETL, Data modelling, MySQL, MongoDB"],
-                ["Development", "Python, FastAPI, Django, REST APIs, JavaScript, React, Node.js, Git"],
-                ["Cloud and infrastructure", "AWS, Google Cloud, Docker, Linux, Jira"],
-                ["Languages", "Spanish (native), English (intermediate)"],
-                ["Education", "Computer Engineering degree (INACAP), Programmer Analyst (INACAP), Telecommunications Technician"],
-                ["Certifications", "Power BI: Microsoft 2026, Data visualisation: PUC 2026, Google Cloud Essentials 2026, Cisco Learn-A-Thon 2026, AWS Generative AI Practitioner 2025, AWS Cloud Practitioner 2025"],
-              ]
-            : [
-                ["IA y automatización", "IA generativa, Agentes, Machine Learning, AI Builder, Prompts y evaluación, Power Automate, SharePoint, Microsoft Forms"],
-                ["Datos y BI", "SQL, Power BI, Power Query, DAX, ETL, Modelado de datos, MySQL, MongoDB"],
-                ["Desarrollo", "Python, FastAPI, Django, APIs REST, JavaScript, React, Node.js, Git"],
-                ["Cloud e infraestructura", "AWS, Google Cloud, Docker, Linux, Jira"],
-                ["Idiomas", "Español (nativo), Inglés (intermedio)"],
-                ["Formación", "Ingeniero en Informática, INACAP (titulado), Analista Programador, INACAP, Técnico en Telecomunicaciones"],
-                ["Certificaciones", "Power BI: Microsoft 2026, Visualización de datos: PUC 2026, Google Cloud Essentials 2026, Cisco Learn-A-Thon 2026, AWS Generative AI Practitioner 2025, AWS Cloud Practitioner 2025"],
-              ];
-        return `<div class="cards">${g.map((x) => `<section class="v"><h2>${x[0]}</h2><div class="chips">${x[1].split(/, (?!INACAP|Microsoft)/).map((s) => `<span>${s}</span>`).join("")}</div></section>`).join("")}</div>`;
-      },
-      contacto() {
-        return `<section class="v hero"><h1>${T("¿Tienes un proceso que todavía se hace a mano?", "Still running a process by hand?")}</h1><p>${T("Disponible para roles de IA aplicada, automatización y datos / BI, en Santiago o en remoto.", "Open to applied AI, automation and data / BI roles, in Santiago or remote.")}</p><p style="font-size:20px;user-select:all">jonatthan.medalla@gmail.com</p><p><button type="button" class="btn solid" data-copy>${T("Copiar correo", "Copy email")}</button> <a class="btn" href="/${L}/blog/">Blog</a></p></section>`;
-      },
-    };
 
-    const ico = (d) => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${d}</svg>`;
-    const RAIL = [
-      ["resumen", "Vista de informe", "Report view", '<path d="M3 21h18M6 21v-8h3v8M11 21V4h3v17M16 21v-11h3v11"/>'],
-      ["tabla", "Vista de tabla", "Table view", '<path d="M3 4h18v16H3zM3 9h18M3 14.5h18M9 9v11M15 9v11"/>'],
-      ["modelo", "Vista de modelo", "Model view", '<path d="M3 3h7v6H3zM14 9h7v6h-7zM3 15h7v6H3zM10 6h2v12h-2M12 12h2"/>'],
-      ["dax", "Consultas DAX", "DAX queries", '<path d="M5 3h9l5 5v13H5zM14 3v5h5M10 12l-2 3 2 3M14 12l2 3-2 3"/>'],
-    ];
-    const meses = (j) => (j.b[0] - j.a[0]) * 12 + j.b[1] - j.a[1] + 1;
-    const table = (head, rows) => `<div class="scroll"><table class="grid"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    function detail() {
+      ensureVisibleSelection();
+      if (!sel) {
+        return `<section class="v" aria-live="polite"><h2>${T("Detalle", "Details")}</h2><p class="mut">${T("Ningún elemento coincide con los filtros actuales.", "No item matches the current filters.")}</p></section>`;
+      }
+      const j = JOBS.find((x) => x.id === sel && okJob(x));
+      const p = PROJ.find((x) => x.id === sel && okProj(x));
+      return `<section class="v" aria-live="polite"><h2>${T("Detalle", "Details")}: ${sel}</h2>${j ? `<p><b>${j.r}</b><br><span class="mut">${fecha(j.a)} a ${fecha(j.b)}</span></p><ul>${j.h.map((h) => `<li>${h}</li>`).join("")}</ul>` : p ? `<p>${p.d}</p><p class="mut">${p.s}</p>${codeLink(p.url)}` : ""}</section>`;
+    }
+
     const QUERIES = [
       {
         es: "Meses por organización",
@@ -547,12 +671,51 @@ const blogData = {
         run: () => table([T("Organización", "Organisation")], JOBS.filter((j) => j.tec.includes("Power BI")).map((j) => [j.id])),
       },
     ];
-    let q = 0;
-    let ran = true;
-    Object.assign(VIEWS, {
+
+    const VIEWS = {
+      resumen() {
+        const n = JOBS.filter(okJob).length;
+        return `<section class="v hero"><h1>${D.headline}</h1><p class="mut">${D.lead}</p></section>
+        <div class="kpis">${[
+          ["13+", T("años analizando datos con SQL", "years analysing data with SQL")],
+          ["22", T("reportes en la migración de Excel a Power BI en la que participé", "reports in the Excel to Power BI migration I took part in")],
+          [PROJ.filter(okProj).length, T("proyectos propios en la selección", "personal projects in selection")],
+          [n, T("organizaciones en la selección", "organisations in selection")],
+        ].map((k) => `<div class="v kpi"><strong>${k[0]}</strong><span>${k[1]}</span></div>`).join("")}</div>
+        ${gantt()}<div class="two">${matrix()}${detail()}</div>`;
+      },
+      experiencia() {
+        const l = JOBS.filter(okJob).slice().reverse();
+        return gantt() + (l.map((j) => `<article class="v job" style="--c:${j.c}"><h3>${j.id}</h3><p><b>${j.r}</b> <span class="mut">${fecha(j.a)} a ${fecha(j.b)}</span></p><ul>${j.h.map((h) => `<li>${h}</li>`).join("")}</ul></article>`).join("") || `<p class="v mut">${T("Ninguna experiencia coincide con los filtros.", "No experience matches the filters.")}</p>`);
+      },
+      proyectos() {
+        return cards() + `<section class="v"><h2>${T("Otros trabajos", "Other work")}</h2><div class="chips">${OTHER.map((o) => `<span><a href="${o.url}" target="_blank" rel="noopener">${o.id}</a></span>`).join("")}</div></section>`;
+      },
+      blog() {
+        const allTags = [...new Set(BLOG.flatMap((p) => p.tags))];
+        const list = blogTag ? BLOG.filter((p) => p.tags.includes(blogTag)) : BLOG;
+        return `<section class="v hero"><h1>${T("Blog: notas de ingeniería, datos y automatización", "Blog: engineering, data and automation notes")}</h1><p class="mut">${T(`${BLOG.length} artículos publicados · filtra por etiqueta`, `${BLOG.length} published articles · filter by tag`)}</p></section>
+        <section class="v"><div class="chips"><button type="button" data-btag="" aria-pressed="${!blogTag}">${T("Todos", "All")}</button>${allTags.map((t) => `<button type="button" data-btag="${t}" aria-pressed="${blogTag === t}">${t}</button>`).join("")}</div></section>
+        <div class="cards">${list.map((p) => `<article class="v"><p class="tag">${p.date}</p><h3><a href="${p.url}">${p.title}</a></h3><p>${p.desc}</p><p class="tag">${p.tags.slice(0, 3).join(" · ")}</p><a href="${p.url}">${T("Leer artículo", "Read article")} →</a></article>`).join("")}</div>`;
+      },
+      habilidades() {
+        return `<div class="cards">${D.skillsGroups.map((g) => `<section class="v"><h2>${g.title}</h2><div class="chips">${g.items.map((s) => `<span>${s}</span>`).join("")}</div></section>`).join("")}</div>`;
+      },
+      contacto() {
+        const fl = D.formLabels;
+        return `<section class="v hero"><h1>${D.contactTitle}</h1><p>${D.contactText}</p><p style="font-size:18px;user-select:all">${D.email}</p><p><button type="button" class="btn" data-copy>${T("Copiar correo", "Copy email")}</button></p>
+        <form id="pbi-contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="${D.web3formsKey}" />
+          <label>${fl.name}<input type="text" name="name" required /></label>
+          <label>${fl.email}<input type="email" name="email" required /></label>
+          <label>${fl.message}<textarea name="message" rows="4" required></textarea></label>
+          <button type="submit" class="btn solid">${fl.send}</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form></section>`;
+      },
       tabla() {
-        return `<section class="v"><h2>${T("Tabla", "Table")}: Experiencia</h2>${table([T("Organización", "Organisation"), T("Cargo", "Role"), T("Desde", "From"), T("Hasta", "To")], JOBS.map((j) => [j.id, tx(j.r), fecha(j.a), fecha(j.b)]))}</section>
-        <section class="v"><h2>${T("Tabla", "Table")}: ${T("Proyectos", "Projects")}</h2>${table([T("Nombre", "Name"), "Stack", T("Código", "Code")], PROJ.map((p) => [p.id, p.s, code(p.id)]))}</section>`;
+        return `<section class="v"><h2>${T("Tabla", "Table")}: Experiencia</h2>${table([T("Organización", "Organisation"), T("Cargo", "Role"), T("Desde", "From"), T("Hasta", "To")], JOBS.map((j) => [j.id, j.r, fecha(j.a), fecha(j.b)]))}</section>
+        <section class="v"><h2>${T("Tabla", "Table")}: ${T("Proyectos", "Projects")}</h2>${table([T("Nombre", "Name"), "Stack", T("Código", "Code")], PROJ.map((p) => [p.id, p.s, codeLink(p.url)]))}</section>`;
       },
       modelo() {
         const ent = (n, c) => `<div class="ent"><h3>${n}</h3><ul>${c.map((x) => `<li>${x}</li>`).join("")}</ul></div>`;
@@ -569,128 +732,173 @@ const blogData = {
         <pre><code>${c.code}</code></pre><button type="button" class="btn solid" data-run>▶ ${T("Ejecutar", "Run")}</button></section>
         <section class="v" aria-live="polite"><h2>${T("Resultados", "Results")}</h2>${ran ? c.run() : `<p class="mut">${T("Pulsa Ejecutar para ver el resultado.", "Press Run to see the result.")}</p>`}<p class="tag" style="margin-top:8px">${T("Consultas de ejemplo. El resultado se calcula en la página con los datos del portafolio.", "Sample queries. Results are computed in the page from the portfolio data.")}</p></section>`;
       },
-    });
+    };
+
+    const RAIL_LABELS = {
+      resumen: T("Vista de informe", "Report view"),
+      tabla: T("Vista de tabla", "Table view"),
+      modelo: T("Vista de modelo", "Model view"),
+      dax: T("Consultas DAX", "DAX queries"),
+    };
 
     const isDark = () => {
       const t = document.documentElement.dataset.theme;
       return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     };
-    function chrome() {
-      document.documentElement.lang = L;
-      $("#theme").textContent = isDark() ? "☀ " + T("Claro", "Light") : "☾ " + T("Oscuro", "Dark");
-      $("#lang").textContent = L === "es" ? "🌐 EN" : "🌐 ES";
-      $("#lang").setAttribute("aria-label", T("Cambiar a inglés", "Switch to Spanish"));
-      const r = app.querySelectorAll(".ribbon > *");
-      [T("Exportar CV", "Export CV"), T("Copiar correo", "Copy email"), T("Ver código", "View code"), T("Contactar", "Contact"), "Blog"].forEach((t, i) => {
-        if (r[i]) r[i].textContent = t;
-      });
-      const blogLink = $("#blog-link");
-      if (blogLink) blogLink.setAttribute("href", "#blog");
-      app.querySelector("aside h2").textContent = T("Filtros", "Filters");
-      [["#fy", T("Año", "Year")], ["#fo", T("Organización", "Organisation")], ["#ft", T("Tecnología", "Technology")]].forEach(([id, t]) => {
-        $(id).parentNode.firstChild.textContent = t;
-        $(id).options[0].textContent = T("Todo", "All");
-      });
-      $("#reset").textContent = T("Borrar filtros", "Clear filters");
+
+    function syncThemeBtn() {
+      $("#theme").textContent = isDark() ? `☀ ${T("Claro", "Light")}` : `☾ ${T("Oscuro", "Dark")}`;
     }
-    function render() {
-      const h = location.hash.slice(1);
+
+    function syncResponsiveFilters() {
+      const det = document.getElementById("filters-details");
+      if (det) {
+        if (window.innerWidth <= 860) det.removeAttribute("open");
+        else det.setAttribute("open", "");
+      }
+    }
+
+    function render(targetHash) {
+      const h = (typeof targetHash === "string" ? targetHash : location.hash).replace(/^#/, "");
       const v = VIEWS[h] ? h : "resumen";
-      const i = PAGES.findIndex((p) => p[0] === v);
-      const report = i >= 0;
+      const pageIdx = PAGES.findIndex((p) => p[0] === v);
+      const isReportPage = pageIdx >= 0;
+      const showFilters = FILTER_VIEWS.has(v);
+
       $("#main").innerHTML = VIEWS[v]();
-      $("#rail").innerHTML = RAIL.map((x) => {
-        const n = T(x[1], x[2]);
-        const on = report ? x[0] === "resumen" : x[0] === v;
-        return `<a href="#${x[0]}" title="${n}" aria-label="${n}" ${on ? 'aria-current="page"' : ""}>${ico(x[3])}</a>`;
-      }).join("");
-      $("aside").hidden = !report;
-      $("#tabs").hidden = !report;
-      $("#shell").classList.toggle("full", !report);
-      $("#tabs").innerHTML = PAGES.map((p) => `<a href="#${p[0]}" ${p[0] === v ? 'aria-current="page"' : ""}>${T(p[1], p[2])}</a>`).join("");
-      $("#status").textContent = report ? `${T("Página", "Page")} ${i + 1} ${T("de", "of")} ${PAGES.length}` : T(...RAIL.find((x) => x[0] === v).slice(1, 3));
-      $("#areas").innerHTML = AREAS.map((a) => `<button type="button" data-area="${a}" aria-pressed="${F.area === a}">${areaName(a)}</button>`).join("");
-      chrome();
+      $("#filters-panel").hidden = !showFilters;
+      $("#shell").classList.toggle("full", !showFilters);
+      $("#tabs").hidden = !isReportPage;
+
+      app.querySelectorAll("#rail a").forEach((a) => {
+        const href = a.getAttribute("href")?.slice(1);
+        const active = isReportPage ? href === "resumen" : href === v;
+        if (active) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+
+      app.querySelectorAll("#tabs a").forEach((a) => {
+        const href = a.getAttribute("href")?.slice(1);
+        if (href === v) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+
+      $("#status").textContent = isReportPage
+        ? `${T("Página", "Page")} ${pageIdx + 1} ${T("de", "of")} ${PAGES.length}`
+        : RAIL_LABELS[v] || "";
+
+      const langLink = $("#lang-link");
+      if (langLink) langLink.setAttribute("href", `/${D.otherLang}/${h ? `#${h}` : ""}`);
+
+      app.querySelectorAll("#areas button").forEach((b) => {
+        b.setAttribute("aria-pressed", String(F.area === b.dataset.area));
+      });
+
+      syncThemeBtn();
     }
-    function fill(id, l) {
-      $(id).innerHTML = `<option value="">Todo</option>` + l.map((x) => `<option>${x}</option>`).join("");
-    }
-    fill("#fy", Array.from({ length: 20 }, (_, i) => 2026 - i));
-    fill("#fo", JOBS.map((j) => j.id));
-    fill("#ft", TEC);
+
     for (const [id, k] of [["#fy", "y"], ["#fo", "o"], ["#ft", "t"]]) {
-      $(id).onchange = (e) => {
+      const el = $(id);
+      if (el) el.onchange = (e) => {
         F[k] = e.target.value;
         if (k === "o" && F.o) sel = F.o;
         render();
       };
     }
-    $("#reset").onclick = () => {
+
+    $("#reset")?.addEventListener("click", () => {
       for (const k in F) F[k] = "";
       $("#fy").value = $("#fo").value = $("#ft").value = "";
       render();
-    };
+    });
+
     try {
       const t = localStorage.getItem("theme");
       if (t) document.documentElement.dataset.theme = t;
     } catch {}
-    $("#theme").onclick = () => {
+
+    $("#theme")?.addEventListener("click", () => {
       const t = isDark() ? "light" : "dark";
       document.documentElement.dataset.theme = t;
       try { localStorage.setItem("theme", t); } catch {}
-      chrome();
-    };
-    $("#lang").onclick = () => {
-      L = L === "es" ? "en" : "es";
-      try { localStorage.setItem("lang", L); } catch {}
-      render();
-    };
-    function copy(b) {
-      const m = "jonatthan.medalla@gmail.com";
-      const t = b.textContent;
-      const done = (s) => {
-        b.textContent = s;
-        setTimeout(() => (b.textContent = t), 2000);
+      syncThemeBtn();
+    });
+
+    function copyEmail(btn) {
+      const orig = btn.textContent;
+      const done = (msg) => {
+        btn.textContent = msg;
+        setTimeout(() => { btn.textContent = orig; }, 2000);
       };
-      (navigator.clipboard ? navigator.clipboard.writeText(m) : Promise.reject()).then(
+      (navigator.clipboard ? navigator.clipboard.writeText(D.email) : Promise.reject()).then(
         () => done(T("Correo copiado", "Email copied")),
-        () => done(m)
+        () => done(D.email)
       );
     }
+
     app.addEventListener("click", (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (link) {
+        const hash = link.getAttribute("href");
+        if (hash && VIEWS[hash.slice(1)]) {
+          e.preventDefault();
+          if (location.hash !== hash) history.pushState(null, "", hash);
+          render(hash);
+          window.scrollTo(0, 0);
+          return;
+        }
+      }
       const b = e.target.closest("button");
       if (!b) return;
-      if (b.id === "copy" || b.hasAttribute("data-copy")) return copy(b);
-      if (b.dataset.q) {
-        q = +b.dataset.q;
-        ran = false;
-        render();
-      }
-      if (b.hasAttribute("data-run")) {
-        ran = true;
-        render();
-      }
-      if (b.dataset.job) {
-        sel = b.dataset.job;
-        render();
-      }
-      if (b.dataset.btag !== undefined) {
-        blogTag = b.dataset.btag;
-        render();
-      }
-      if (b.dataset.area) {
+      if (b.id === "copy" || b.hasAttribute("data-copy")) return copyEmail(b);
+      if (b.dataset.q !== undefined) { q = +b.dataset.q; ran = false; render(); return; }
+      if (b.hasAttribute("data-run")) { ran = true; render(); return; }
+      if (b.dataset.job) { sel = b.dataset.job; render(); return; }
+      if (b.dataset.btag !== undefined) { blogTag = b.dataset.btag; render(); return; }
+      if (b.dataset.area !== undefined) {
         F.area = F.area === b.dataset.area ? "" : b.dataset.area;
         render();
       }
     });
-    window.addEventListener("hashchange", () => {
-      if (document.getElementById("pbi-app")) {
-        render();
-        window.scrollTo(0, 0);
+
+    app.addEventListener("submit", async (e) => {
+      const form = e.target.closest("#pbi-contact-form");
+      if (!form) return;
+      e.preventDefault();
+      const status = form.querySelector('[role="status"]');
+      const btn = form.querySelector('button[type="submit"]');
+      if (!D.web3formsKey) {
+        status.textContent = D.formLabels.missingKey;
+        return;
+      }
+      const label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = D.formLabels.sending;
+      status.textContent = "";
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(form),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        status.textContent = D.formLabels.ok;
+        form.reset();
+      } catch {
+        status.textContent = D.formLabels.err;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = label;
       }
     });
+
+    window.addEventListener("hashchange", () => {
+      render();
+      window.scrollTo(0, 0);
+    });
+    window.addEventListener("popstate", () => render());
+
+    syncResponsiveFilters();
     render();
-  }
-  initPbiApp();
-  document.addEventListener("astro:page-load", initPbiApp);
+  })();
 </script>

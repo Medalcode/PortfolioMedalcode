@@ -18,7 +18,7 @@ export function remarkReadingTime() {
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://medalcode.github.io",
+  site: "https://medalcode.vercel.app",
   integrations: [preact(), icon({ iconDir: "src/shared/icons" }), sitemap()],
 
   vite: {
