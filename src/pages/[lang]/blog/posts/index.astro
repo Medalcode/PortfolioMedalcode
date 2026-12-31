@@ -1,17 +1,61 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import ListPosts from "@features/blog/components/ListPosts.astro";
+import JournalHeader from "@features/blog/components/JournalHeader.astro";
+import JournalFooter from "@features/blog/components/JournalFooter.astro";
+import BlogPost from "@features/blog/components/BlogPost.astro";
+import { getCollection } from "astro:content";
 
 export async function getStaticPaths() {
   return [{ params: { lang: "es" } }, { params: { lang: "en" } }];
 }
 
-const pageTitle = "Todos los Artículos | Jonatthan Medalla (Medalcode)";
-const description = "Explora mis artículos sobre desarrollo full stack, análisis de datos, Python, SQL y tecnología.";
+const currentLang = Astro.params.lang === "en" ? "en" : "es";
+const isEn = currentLang === "en";
+
+const posts = (
+  await getCollection("blog", ({ id }) => id.startsWith(`${currentLang}/`))
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const pageTitle = isEn
+  ? "All Articles | Medalcode Journal"
+  : "Todos los Artículos | Medalcode Journal";
+const description = isEn
+  ? "Complete archive of technical articles on software engineering, Python, SQL, and automation."
+  : "Archivo completo de artículos técnicos sobre ingeniería de software, Python, SQL y automatización.";
 ---
 
-<Layout pageTitle={pageTitle} description={description}>
-  <div class="pt-12 px-8">
-    <ListPosts all={true} />
+<Layout pageTitle={pageTitle} description={description} bare>
+  <div class="flex min-h-screen flex-col bg-journal-bg text-journal-ink font-inter transition-colors duration-200">
+    <JournalHeader lang={currentLang} activeSection="articles" />
+
+    <main class="flex-1 py-14 sm:py-20">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-journal-accent">
+          {isEn ? `COMPLETE ARCHIVE // ${posts.length} ESSAYS` : `ARCHIVO COMPLETO // ${posts.length} ARTÍCULOS`}
+        </p>
+        <h1 class="mt-2 font-journal-serif text-4xl font-semibold tracking-tight text-journal-ink sm:text-5xl">
+          {isEn ? "All Published Essays" : "Todas las publicaciones"}
+        </h1>
+
+        <div class="mt-10 space-y-5">
+          {posts.map((post) => {
+            const [_, ...slugParts] = post.slug.split("/");
+            const cleanSlug = slugParts.join("/");
+            return (
+              <BlogPost
+                url={`/${currentLang}/blog/posts/${cleanSlug}/`}
+                title={post.data.title}
+                date={post.data.pubDate}
+                tags={post.data.tags}
+                languages={post.data.languages}
+                image={post.data.image}
+              />
+            );
+          })}
+        </div>
+      </div>
+    </main>
+
+    <JournalFooter lang={currentLang} />
   </div>
 </Layout>

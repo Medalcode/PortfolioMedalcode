@@ -1,57 +1,74 @@
 ---
 const { title, url, date, image, tags = [], languages = [], readingTime } = Astro.props;
-const { lang = "es" } = Astro.params;
-const readingTimeLabel = lang === "en" ? "min read" : "min de lectura";
+const currentLang = Astro.params.lang === "en" ? "en" : "es";
+const isEn = currentLang === "en";
+const readingTimeLabel = isEn ? "min read" : "min de lectura";
 
-import Tag from "@shared/components/ui/Tag.astro";
-import ReadMore from "@shared/components/ui/ReadMore.astro";
-import DatePub from "./DatePub.astro";
-import Capsule from "@shared/components/ui/Capsule.astro";
-import { Icon } from "astro-icon/components";
-import { Image } from "astro:assets";
+const formattedDate = date
+  ? new Intl.DateTimeFormat(isEn ? "en-US" : "es-CL", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    }).format(new Date(date))
+  : "";
 ---
 
-<article
-  class="bg-white dark:bg-zinc-900/25 dark:border dark:border-zinc-800 dark:hover:border-mint-300 hover:backdrop-blur-none backdrop-blur-lg shadow-sm overflow-auto hover:shadow-[5px_5px_rgba(0,98,90,0.4),10px_10px_rgba(0,98,90,0.3),15px_15px_rgba(0,98,90,0.2),20px_20px_rgba(0,98,90,0.1),25px_25px_rgba(0,98,90,0.05)] p-8 max-md:p-6 w-full flex justify-between items-center bg-linear-to-r hover:from-teal-200 hover:to-emerald-200 dark:hover:from-riptide-500 dark:hover:to-mint-500 transition-all hover:scale-105 duration-200 ease-in-out gap-8 max-md:gap-4 rounded-3xl max-md:flex-col-reverse"
->
-  <div class="flex flex-col">
-    <a href={url} class="flex flex-col gap-4 w-full">
-      <div class="flex items-center gap-4">
-        <DatePub date={date} />
-        {readingTime && (
-          <span class="flex items-center gap-1 text-zinc-500 dark:text-zinc-400 text-sm font-medium">
-            <Icon name="clock" class="size-4" />
-            {readingTime} {readingTimeLabel}
-          </span>
-        )}
-      </div>
-      <h2 class="dark:text-mint-50 text-blacktext text-3xl font-bold text-pretty">{title}</h2>
-      <ReadMore />
-    </a>
-    <div class="gap-3 mt-3 flex flex-col">
-      <div class="flex gap-2 flex-wrap">
-        {languages.length > 0 && languages.map((language: string) => <Capsule lang={language} />)}
-      </div>
-      <div class="gap-2 flex flex-wrap justify-start items-center">
-        {tags.length > 0 && tags.map((tag: string) => <Tag tag={tag}>{tag}</Tag>)}
-      </div>
+<article class="journal-card group grid gap-6 overflow-hidden rounded-2xl p-6 sm:grid-cols-12 sm:items-center">
+  <div class={image?.url ? "sm:col-span-8" : "sm:col-span-12"}>
+    <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-journal-muted">
+      {formattedDate && <time datetime={new Date(date).toISOString()}>{formattedDate}</time>}
+      {readingTime && (
+        <>
+          <span>·</span>
+          <span>{readingTime} {readingTimeLabel}</span>
+        </>
+      )}
     </div>
-  </div>
-  {
-    image?.url && (
+
+    <h2 class="mt-2 font-journal-serif text-2xl font-semibold leading-snug text-journal-ink">
       <a
-        href={url}
-        class="shrink-0 rounded-2xl overflow-hidden aspect-video max-md:aspect-video w-2/6 max-md:w-full group/img"
-        aria-label={image.alt || title}
+        href={url.endsWith("/") ? url : `${url}/`}
+        class="transition-colors group-hover:text-journal-accent focus-visible:outline-2 focus-visible:outline-journal-accent"
       >
-        <Image
-          src={image.url}
-          alt={image.alt || title}
-          width={600}
-          height={338}
-          class="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-110"
-        />
+        {title}
       </a>
-    )
-  }
+    </h2>
+
+    {(tags.length > 0 || languages.length > 0) && (
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        {tags.map((tag: string) => (
+          <a
+            href={`/${currentLang}/blog/tags/${encodeURIComponent(tag)}/`}
+            class="rounded-full border border-journal-border bg-journal-subtle px-2.5 py-0.5 font-mono text-[11px] text-journal-muted transition-colors hover:border-journal-accent hover:text-journal-accent"
+          >
+            #{tag}
+          </a>
+        ))}
+        {languages.map((tech: string) => (
+          <a
+            href={`/${currentLang}/blog/techs/${encodeURIComponent(tech)}/`}
+            class="rounded-full border border-journal-accent/25 bg-journal-accent/10 px-2.5 py-0.5 font-mono text-[11px] text-journal-accent transition-colors hover:bg-journal-accent hover:text-white"
+          >
+            {tech}
+          </a>
+        ))}
+      </div>
+    )}
+  </div>
+
+  {image?.url && (
+    <a
+      href={url.endsWith("/") ? url : `${url}/`}
+      tabindex="-1"
+      aria-hidden="true"
+      class="block aspect-16/10 overflow-hidden rounded-xl border border-journal-border bg-journal-subtle sm:col-span-4"
+    >
+      <img
+        src={image.url}
+        alt={image.alt || title}
+        loading="lazy"
+        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+    </a>
+  )}
 </article>

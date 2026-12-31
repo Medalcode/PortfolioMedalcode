@@ -1,0 +1,185 @@
+---
+interface Props {
+  lang?: "es" | "en";
+  activeSection?: "articles" | "tags" | "post";
+}
+
+const { lang = "es", activeSection = "articles" } = Astro.props;
+const isEn = lang === "en";
+const otherLang = isEn ? "es" : "en";
+
+const pathname = Astro.url.pathname;
+const switchHref = pathname.endsWith("/blog/tags/") || pathname.endsWith("/blog/tags")
+  ? `/${otherLang}/blog/tags/`
+  : `/${otherLang}/blog/`;
+
+const navItems = [
+  {
+    href: `/${lang}/blog/`,
+    label: isEn ? "Articles" : "Artículos",
+    active: activeSection === "articles",
+  },
+  {
+    href: `/${lang}/blog/tags/`,
+    label: isEn ? "Topics" : "Temas",
+    active: activeSection === "tags",
+  },
+  {
+    href: `/${lang}/`,
+    label: isEn ? "Blue Team Portfolio" : "Portafolio Blue Team",
+    active: false,
+  },
+  {
+    href: `/${lang}/#projects`,
+    label: isEn ? "Projects" : "Proyectos",
+    active: false,
+  },
+  {
+    href: `/${lang}/#contact`,
+    label: isEn ? "Contact" : "Contacto",
+    active: false,
+  },
+];
+---
+
+<header
+  role="banner"
+  class="sticky top-0 z-40 border-b border-journal-border bg-journal-bg/90 backdrop-blur-xl transition-colors duration-200"
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+    <!-- Editorial Masthead Logo -->
+    <div class="flex items-center gap-3">
+      <a
+        href={`/${lang}/blog/`}
+        class="group flex items-baseline gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-journal-accent"
+      >
+        <span class="font-journal-serif text-2xl font-bold tracking-tight text-journal-ink">
+          Medalcode
+        </span>
+        <span class="rounded-full border border-journal-accent/30 bg-journal-accent/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-journal-accent">
+          Journal
+        </span>
+      </a>
+    </div>
+
+    <!-- Desktop Nav -->
+    <nav
+      aria-label={isEn ? "Journal navigation" : "Navegación del blog"}
+      class="hidden md:flex md:items-center md:gap-1"
+    >
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          aria-current={item.active ? "page" : undefined}
+          class={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-journal-accent ${
+            item.active
+              ? "bg-journal-ink text-journal-bg font-semibold"
+              : "text-journal-muted hover:bg-journal-subtle hover:text-journal-ink"
+          }`}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Actions: Theme Toggle + Language + RSS + Mobile Drawer -->
+    <div class="flex items-center gap-2">
+      <!-- Light / Dark Theme Toggle -->
+      <button
+        type="button"
+        data-journal-theme-toggle
+        aria-label={isEn ? "Toggle light and dark reading mode" : "Cambiar modo de lectura claro u oscuro"}
+        title={isEn ? "Toggle Light / Dark reading mode" : "Cambiar modo Claro / Oscuro"}
+        class="inline-flex h-8.5 w-8.5 cursor-pointer items-center justify-center rounded-full border border-journal-border bg-journal-surface text-journal-ink transition-colors hover:border-journal-accent hover:text-journal-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-journal-accent"
+      >
+        <!-- Sun (shown in dark mode) -->
+        <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <!-- Moon (shown in light mode) -->
+        <svg class="block h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+        </svg>
+      </button>
+
+      <!-- Language Switcher -->
+      <a
+        href={switchHref}
+        aria-label={isEn ? "Leer en español" : "Read in English"}
+        class="inline-flex h-8.5 items-center justify-center rounded-full border border-journal-border bg-journal-surface px-3 font-mono text-xs font-semibold text-journal-ink transition-colors hover:border-journal-accent hover:text-journal-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-journal-accent"
+      >
+        {otherLang.toUpperCase()}
+      </a>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        type="button"
+        id="journal-menu-toggle"
+        aria-expanded="false"
+        aria-controls="journal-mobile-nav"
+        aria-label={isEn ? "Open menu" : "Abrir menú"}
+        class="inline-flex h-8.5 w-8.5 cursor-pointer items-center justify-center rounded-full border border-journal-border bg-journal-surface text-journal-ink md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-journal-accent"
+      >
+        <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <nav
+    id="journal-mobile-nav"
+    aria-label={isEn ? "Mobile journal navigation" : "Navegación móvil del blog"}
+    class="hidden border-t border-journal-border bg-journal-surface px-4 py-3 md:hidden"
+  >
+    <ul class="space-y-1">
+      {navItems.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class={`block rounded-lg px-3 py-2 text-sm font-medium ${
+              item.active
+                ? "bg-journal-subtle font-semibold text-journal-accent"
+                : "text-journal-ink hover:bg-journal-subtle"
+            }`}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const initJournalHeader = () => {
+    document.querySelectorAll<HTMLButtonElement>("[data-journal-theme-toggle]").forEach((btn) => {
+      if (btn.hasAttribute("data-init")) return;
+      btn.setAttribute("data-init", "true");
+      btn.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+        try {
+          localStorage.setItem("theme", isDark ? "dark" : "light");
+        } catch {
+          // ignore storage errors
+        }
+      });
+    });
+
+    const toggle = document.getElementById("journal-menu-toggle");
+    const mobileNav = document.getElementById("journal-mobile-nav");
+    if (toggle && mobileNav && !toggle.hasAttribute("data-init")) {
+      toggle.setAttribute("data-init", "true");
+      toggle.addEventListener("click", () => {
+        const expanded = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!expanded));
+        mobileNav.classList.toggle("hidden");
+      });
+    }
+  };
+
+  initJournalHeader();
+  document.addEventListener("astro:page-load", initJournalHeader);
+</script>

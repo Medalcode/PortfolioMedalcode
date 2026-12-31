@@ -1,341 +1,308 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import DatePub from "@features/blog/components/DatePub.astro";
-import TableOfContents from "@shared/components/ui/TableOfContents.astro";
+import JournalHeader from "@features/blog/components/JournalHeader.astro";
+import JournalFooter from "@features/blog/components/JournalFooter.astro";
 import PostPagination from "@features/blog/components/PostPagination.astro";
-import Share from "@shared/components/ui/Share.astro";
-import { Icon } from "astro-icon/components";
-import { Image } from "astro:assets";
 import { getStaticData } from "@shared/utils/getStaticData";
 import type { BlogFrontmatter } from "@shared/utils/types";
 
 const { frontmatter } = Astro.props as { frontmatter: BlogFrontmatter };
-const { lang = "es" } = Astro.params;
-const isEn = lang === "en";
+const currentLang = Astro.params.lang === "en" ? "en" : "es";
+const isEn = currentLang === "en";
 
-const staticData = await getStaticData(lang);
-const { profileImage, profileAlt, OGImage } = staticData;
+const staticData = await getStaticData(currentLang);
+const { OGImage } = staticData;
 
-const currentUrl = `${Astro.site}${Astro.url.pathname}`;
+const canonicalBase = Astro.site ?? new URL(Astro.url).origin;
+const currentUrl = new URL(Astro.url.pathname, canonicalBase).href;
 const tweetText = encodeURIComponent(
-  `"${frontmatter.title}" - by ${frontmatter.author} | MEDALCODE`
+  `"${frontmatter.title}" — ${frontmatter.author} | Medalcode Journal`
 );
 const readingTimeLabel = isEn ? "min read" : "min de lectura";
 const ogImage = frontmatter.image ?? OGImage;
+
+const formattedDate = new Intl.DateTimeFormat(isEn ? "en-US" : "es-CL", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+}).format(new Date(frontmatter.pubDate));
 ---
 
-<script>
-  import { initCopyCode } from "@/scripts/copyCode.js";
-  document.addEventListener("astro:page-load", initCopyCode);
-</script>
-
-<link
-  rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@500&display=swap"
-/>
-
 <Layout
-  pageTitle={frontmatter.title}
+  pageTitle={`${frontmatter.title} | Medalcode Journal`}
   description={frontmatter.description}
   ogimage={ogImage}
   bare
 >
-  <div id="pbi-post">
-    <header class="pbi-bar pbi-pad">
-      <a class="pbi-brand" href={`/${lang}/`}>
-        <img src="/images/jonatthan-profile.webp" alt="" width="28" height="28" />
-        <span>Portafolio_Jonatthan_Medalla</span>
-      </a>
-      <div class="pbi-top">
-        <span class="pbi-email">jonatthan.medalla@gmail.com</span>
-        <button id="pbi-post-theme" type="button"></button>
-      </div>
-    </header>
+  <div class="min-h-screen bg-journal-bg text-journal-ink font-inter transition-colors duration-200 selection:bg-journal-accent selection:text-white">
+    <JournalHeader lang={currentLang} activeSection="post" />
 
-    <div class="pbi-ribbon pbi-pad">
-      <a href={`/${lang}/#blog`}>← {isEn ? "Back to Blog" : "Volver al Blog"}</a>
-      <a href={`/${lang}/#resumen`}>{isEn ? "Overview" : "Resumen"}</a>
-      <a href={`/${lang}/#proyectos`}>{isEn ? "Projects" : "Proyectos"}</a>
-      <a href="/cv/Jonatthan-Medalla-CV.pdf" target="_blank" rel="noopener">{isEn ? "Export CV" : "Exportar CV"}</a>
-      <a href="https://github.com/Medalcode" target="_blank" rel="noopener">{isEn ? "View code" : "Ver código"}</a>
-    </div>
+    <main class="py-10 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <!-- Back to Journal Index -->
+        <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-journal-border pb-4">
+          <a
+            href={`/${currentLang}/blog/`}
+            class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-journal-muted transition-colors hover:text-journal-accent"
+          >
+            <span aria-hidden="true">←</span>
+            <span>{isEn ? "Back to all essays" : "Volver a todos los artículos"}</span>
+          </a>
 
-    <div class="pbi-shell pbi-pad">
-      <article class="pbi-card pbi-article">
-        <div class="pbi-article-head" id="start">
-          <div class="pbi-chips">
-            {frontmatter.tags.map((tag: string) => (
-              <a class="pbi-chip" href={`/${lang}/blog/tags/${encodeURIComponent(tag)}/`}>{tag}</a>
-            ))}
-          </div>
-
-          <div class="pbi-meta">
-            <DatePub date={frontmatter.pubDate} />
-            {frontmatter.readingTime && (
-              <span class="pbi-read">
-                <Icon name="clock" class="size-4" />
-                {frontmatter.readingTime} {readingTimeLabel}
-              </span>
-            )}
-          </div>
-
-          <h1>{frontmatter.title}</h1>
-
-          <div class="pbi-author">
-            <Image
-              src={profileImage}
-              alt={profileAlt}
-              width={80}
-              height={80}
-              class="size-9 rounded-full object-cover"
-            />
-            <a href={`/${lang}/#blog`}>{frontmatter.author}</a>
-          </div>
+          <span class="font-mono text-xs text-journal-muted">
+            MEDALCODE JOURNAL
+          </span>
         </div>
 
+        <!-- Editorial Article Header -->
+        <header class="mx-auto max-w-4xl lg:mx-0">
+          {frontmatter.tags?.length > 0 && (
+            <div class="mb-5 flex flex-wrap gap-2">
+              {frontmatter.tags.map((tag: string) => (
+                <a
+                  href={`/${currentLang}/blog/tags/${encodeURIComponent(tag)}/`}
+                  class="rounded-full border border-journal-accent/30 bg-journal-accent/10 px-3 py-0.5 font-mono text-xs font-medium text-journal-accent transition-colors hover:bg-journal-accent hover:text-white"
+                >
+                  #{tag}
+                </a>
+              ))}
+            </div>
+          )}
+
+          <h1 class="font-journal-serif text-3xl font-semibold leading-[1.14] tracking-tight text-journal-ink sm:text-5xl">
+            {frontmatter.title}
+          </h1>
+
+          {frontmatter.description && (
+            <p class="mt-5 max-w-3xl text-base leading-relaxed text-journal-muted sm:text-xl">
+              {frontmatter.description}
+            </p>
+          )}
+
+          <!-- Author Byline & Copy Link -->
+          <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-journal-border py-4">
+            <div class="flex items-center gap-3.5">
+              <img
+                src="/images/jonatthan-profile.webp"
+                alt={frontmatter.author}
+                width="44"
+                height="44"
+                class="h-11 w-11 rounded-full border border-journal-border object-cover"
+              />
+              <div>
+                <a
+                  href={`/${currentLang}/`}
+                  class="text-sm font-semibold text-journal-ink transition-colors hover:text-journal-accent"
+                >
+                  {frontmatter.author}
+                </a>
+                <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-journal-muted">
+                  <time datetime={new Date(frontmatter.pubDate).toISOString()}>{formattedDate}</time>
+                  {frontmatter.readingTime && (
+                    <>
+                      <span>·</span>
+                      <span>{frontmatter.readingTime} {readingTimeLabel}</span>
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <!-- Copy Link Button -->
+            <button
+              type="button"
+              id="journal-copy-url"
+              data-url={currentUrl}
+              data-copy={isEn ? "Copy link" : "Copiar enlace"}
+              data-copied={isEn ? "Link copied!" : "¡Enlace copiado!"}
+              class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-journal-border bg-journal-surface px-3.5 py-1.5 font-mono text-xs font-medium text-journal-ink transition-colors hover:border-journal-accent hover:text-journal-accent"
+            >
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+              </svg>
+              <span>{isEn ? "Copy link" : "Copiar enlace"}</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Cover Image -->
         {frontmatter.image?.url && (
-          <figure class="pbi-cover">
-            <Image
+          <figure class="mt-10 overflow-hidden rounded-3xl border border-journal-border bg-journal-subtle">
+            <img
               src={frontmatter.image.url}
-              alt={frontmatter.image.alt || "Article image"}
-              width={1200}
-              height={675}
+              alt={frontmatter.image.alt || frontmatter.title}
+              loading="eager"
+              class="max-h-[480px] w-full object-cover"
             />
           </figure>
         )}
 
-        <div class="markdown pbi-prose" id="content">
-          <slot />
+        <!-- 12-Column Editorial Reader Grid -->
+        <div class="mt-12 grid gap-12 lg:grid-cols-12">
+          <!-- Article Body -->
+          <article class="min-w-0 lg:col-span-8">
+            <div id="content" class="journal-prose max-w-[68ch]">
+              <slot />
+            </div>
+
+            <!-- Share Strip -->
+            <div class="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-journal-border bg-journal-surface p-5">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-journal-muted">
+                {isEn ? "Share this essay" : "Compartir este artículo"}
+              </span>
+              <div class="flex flex-wrap items-center gap-2">
+                <a
+                  href={`https://twitter.com/intent/tweet?text=${tweetText}&url=${encodeURIComponent(currentUrl)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-full border border-journal-border bg-journal-bg px-3.5 py-1.5 font-mono text-xs font-medium text-journal-ink transition-colors hover:border-journal-accent hover:text-journal-accent"
+                >
+                  X / Twitter ↗
+                </a>
+                <a
+                  href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(currentUrl)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-full border border-journal-border bg-journal-bg px-3.5 py-1.5 font-mono text-xs font-medium text-journal-ink transition-colors hover:border-journal-accent hover:text-journal-accent"
+                >
+                  LinkedIn ↗
+                </a>
+              </div>
+            </div>
+
+            <PostPagination currentSlug={Astro.url.pathname} lang={currentLang} />
+          </article>
+
+          <!-- Sticky Editorial Sidebar (TOC + Author Note) -->
+          <aside class="hidden lg:col-span-4 lg:block" aria-label={isEn ? "Article sidebar" : "Barra lateral del artículo"}>
+            <div class="sticky top-24 space-y-6">
+              <!-- Dynamic Table of Contents -->
+              <div id="journal-toc-box" class="rounded-2xl border border-journal-border bg-journal-surface p-6">
+                <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-journal-accent">
+                  {isEn ? "On this page" : "En este artículo"}
+                </h2>
+                <ul id="journal-toc-list" class="mt-4 space-y-2 border-l border-journal-border text-sm"></ul>
+              </div>
+
+              <!-- Author Profile Card -->
+              <div class="rounded-2xl border border-journal-border bg-journal-surface p-6">
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-journal-muted">
+                  {isEn ? "About the author" : "Sobre el autor"}
+                </p>
+                <p class="mt-2 font-journal-serif text-lg font-semibold text-journal-ink">
+                  Jonatthan Medalla
+                </p>
+                <p class="mt-1.5 text-xs leading-relaxed text-journal-muted">
+                  {isEn
+                    ? "Computer Engineer focused on defensive cybersecurity (Blue Team / SOC), network analysis, and Python automation."
+                    : "Ingeniero en Informática enfocado en ciberseguridad defensiva (Blue Team / SOC), análisis de redes y automatización con Python."}
+                </p>
+                <a
+                  href={`/${currentLang}/`}
+                  class="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-journal-accent hover:underline"
+                >
+                  <span>{isEn ? "Explore Blue Team Portfolio" : "Ver Portafolio Blue Team"}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </aside>
         </div>
+      </div>
+    </main>
 
-        <div class="pbi-share">
-          <Share currentUrl={currentUrl} tweetText={tweetText} />
-        </div>
-
-        <PostPagination currentSlug={Astro.url.pathname} lang={lang} />
-      </article>
-
-      <aside class="pbi-card pbi-toc" aria-label={isEn ? "Table of contents" : "Tabla de contenidos"}>
-        <TableOfContents />
-      </aside>
-    </div>
-
-    <nav class="pbi-tabs pbi-pad" aria-label="Dashboard tabs">
-      <a href={`/${lang}/#resumen`}>{isEn ? "Overview" : "Resumen"}</a>
-      <a href={`/${lang}/#experiencia`}>{isEn ? "Experience" : "Experiencia"}</a>
-      <a href={`/${lang}/#proyectos`}>{isEn ? "Projects" : "Proyectos"}</a>
-      <a href={`/${lang}/#blog`} aria-current="page">Blog</a>
-      <a href={`/${lang}/#habilidades`}>{isEn ? "Skills" : "Habilidades"}</a>
-      <a href={`/${lang}/#contacto`}>{isEn ? "Contact" : "Contacto"}</a>
-    </nav>
+    <JournalFooter lang={currentLang} />
   </div>
 </Layout>
 
-<script is:inline>
-  function initPostTheme() {
-    const btn = document.getElementById("pbi-post-theme");
-    if (!btn || btn.dataset.ready === "1") return;
-    btn.dataset.ready = "1";
-    const isDark = () => {
-      const t = document.documentElement.dataset.theme;
-      return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    };
-    const sync = () => {
-      const lang = document.documentElement.lang === "en" ? "en" : "es";
-      btn.textContent = isDark()
-        ? (lang === "en" ? "☀ Light" : "☀ Claro")
-        : (lang === "en" ? "☾ Dark" : "☾ Oscuro");
-    };
-    btn.addEventListener("click", () => {
-      const next = isDark() ? "light" : "dark";
-      document.documentElement.dataset.theme = next;
-      document.documentElement.classList.toggle("dark", next === "dark");
-      try { localStorage.setItem("theme", next); } catch {}
-      sync();
+<script>
+  import { initCopyCode } from "@/scripts/copyCode.js";
+
+  const initJournalPost = () => {
+    initCopyCode();
+
+    // Copy Link button
+    const copyBtn = document.getElementById("journal-copy-url") as HTMLButtonElement | null;
+    if (copyBtn && !copyBtn.hasAttribute("data-init")) {
+      copyBtn.setAttribute("data-init", "true");
+      copyBtn.addEventListener("click", async () => {
+        const url = copyBtn.dataset.url || window.location.href;
+        const span = copyBtn.querySelector("span");
+        try {
+          await navigator.clipboard.writeText(url);
+          if (span) span.textContent = copyBtn.dataset.copied || "Copied!";
+          setTimeout(() => {
+            if (span) span.textContent = copyBtn.dataset.copy || "Copy link";
+          }, 2000);
+        } catch {
+          // ignore clipboard errors
+        }
+      });
+    }
+
+    // Build clean Editorial Table of Contents
+    const content = document.getElementById("content");
+    const tocList = document.getElementById("journal-toc-list");
+    const tocBox = document.getElementById("journal-toc-box");
+    if (!content || !tocList || tocList.hasAttribute("data-init")) return;
+    tocList.setAttribute("data-init", "true");
+
+    const headings = Array.from(content.querySelectorAll<HTMLElement>("h2, h3"));
+    if (headings.length === 0) {
+      if (tocBox) tocBox.classList.add("hidden");
+      return;
+    }
+
+    const linksById = new Map<string, HTMLAnchorElement>();
+
+    headings.forEach((heading, idx) => {
+      if (!heading.id) {
+        const slug = (heading.textContent || "section")
+          .trim()
+          .toLowerCase()
+          .replace(/[^\w\s-]/g, "")
+          .replace(/\s+/g, "-");
+        heading.id = `${slug}-${idx}`;
+      }
+
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = `#${heading.id}`;
+      a.textContent = heading.textContent?.trim() || "";
+      a.className =
+        heading.tagName === "H3"
+          ? "block border-l-2 border-transparent py-1 pl-6 text-xs text-journal-muted transition-colors hover:text-journal-accent"
+          : "block border-l-2 border-transparent py-1 pl-3.5 text-xs font-medium text-journal-muted transition-colors hover:text-journal-accent";
+
+      li.appendChild(a);
+      tocList.appendChild(li);
+      linksById.set(heading.id, a);
     });
-    sync();
-  }
-  initPostTheme();
-  document.addEventListener("astro:page-load", initPostTheme);
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              linksById.forEach((link, id) => {
+                if (id === entry.target.id) {
+                  link.classList.add("border-journal-accent", "text-journal-accent", "font-semibold");
+                  link.classList.remove("border-transparent", "text-journal-muted");
+                } else {
+                  link.classList.remove("border-journal-accent", "text-journal-accent", "font-semibold");
+                  link.classList.add("border-transparent", "text-journal-muted");
+                }
+              });
+            }
+          });
+        },
+        { rootMargin: "-15% 0px -70% 0px", threshold: 0 }
+      );
+      headings.forEach((h) => observer.observe(h));
+    }
+  };
+
+  initJournalPost();
+  document.addEventListener("astro:page-load", initJournalPost);
 </script>
-
-<style is:global>
-  #pbi-post {
-    --ink: #1f1f1f;
-    --mut: #616161;
-    --canvas: #f3f2f1;
-    --card: #fff;
-    --line: #e1dfdd;
-    --accent: #f2c811;
-    --blue: #118dff;
-    --link: #0b64c0;
-    --bar: #1f1f1f;
-    --tabs: #eaeaea;
-    --sans: "IBM Plex Sans", system-ui, sans-serif;
-    --disp: "Oswald", "Arial Narrow", sans-serif;
-    background: var(--canvas);
-    color: var(--ink);
-    font: 15px/1.6 var(--sans);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  :root[data-theme="dark"] #pbi-post,
-  :root.dark #pbi-post {
-    --ink: #f3f2f1;
-    --mut: #b9b6b3;
-    --canvas: #1b1a19;
-    --card: #262524;
-    --line: #44423f;
-    --link: #6cb6ff;
-    --bar: #141312;
-    --tabs: #201f1e;
-  }
-  #pbi-post .pbi-pad {
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-  }
-  #pbi-post .pbi-bar {
-    background: var(--bar);
-    color: #fff;
-    padding-block: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  #pbi-post .pbi-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 700;
-    color: #fff;
-    text-decoration: none;
-  }
-  #pbi-post .pbi-brand img {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid var(--accent);
-  }
-  #pbi-post .pbi-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  #pbi-post .pbi-email { font-size: 13px; color: #ddd; }
-  #pbi-post .pbi-top button {
-    background: none;
-    border: 1px solid #ffffff40;
-    border-radius: 3px;
-    color: #fff;
-    padding: 4px 10px;
-    cursor: pointer;
-    font-size: 13px;
-  }
-  #pbi-post .pbi-top button:hover { background: #ffffff1a; }
-
-  #pbi-post .pbi-ribbon {
-    background: var(--card);
-    border-bottom: 1px solid var(--line);
-    padding-block: 6px;
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  #pbi-post .pbi-ribbon a {
-    padding: 6px 12px;
-    color: var(--ink);
-    text-decoration: none;
-    border-radius: 2px;
-    font-size: 13.5px;
-  }
-  #pbi-post .pbi-ribbon a:hover { background: var(--canvas); }
-
-  #pbi-post .pbi-shell {
-    flex: 1;
-    max-width: 1180px;
-    width: 100%;
-    margin-inline: auto;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 260px;
-    gap: 16px;
-    padding-block: 16px;
-    align-items: start;
-  }
-  #pbi-post .pbi-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    box-shadow: 0 1px 3px #0000000d;
-  }
-  #pbi-post .pbi-article {
-    border-left: 6px solid var(--accent);
-    padding: clamp(18px, 3.5vw, 36px);
-    min-width: 0;
-  }
-  #pbi-post .pbi-article-head {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--line);
-  }
-  #pbi-post .pbi-article-head h1 {
-    font: 500 clamp(26px, 3.4vw, 38px)/1.15 var(--disp);
-    margin: 0;
-    color: var(--ink);
-  }
-  #pbi-post .pbi-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  #pbi-post .pbi-chip {
-    border: 1px solid var(--line);
-    background: var(--canvas);
-    color: var(--ink);
-    padding: 3px 10px;
-    border-radius: 2px;
-    font-size: 12.5px;
-    text-decoration: none;
-  }
-  #pbi-post .pbi-chip:hover { border-color: var(--blue); color: var(--link); }
-  #pbi-post .pbi-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--mut); }
-  #pbi-post .pbi-read { display: inline-flex; align-items: center; gap: 5px; }
-  #pbi-post .pbi-author { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
-  #pbi-post .pbi-author a { color: var(--link); text-decoration: none; }
-  #pbi-post .pbi-cover { margin: 20px 0; }
-  #pbi-post .pbi-cover img { width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--line); display: block; }
-  #pbi-post .pbi-prose { margin-top: 16px; color: var(--ink); }
-  #pbi-post .pbi-prose a { color: var(--link); }
-  #pbi-post .pbi-share { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); }
-
-  #pbi-post .pbi-toc {
-    padding: 14px 16px;
-    position: sticky;
-    top: 16px;
-    font-size: 13px;
-  }
-
-  #pbi-post .pbi-tabs {
-    position: sticky;
-    bottom: 0;
-    background: var(--tabs);
-    border-top: 1px solid var(--line);
-    display: flex;
-    overflow-x: auto;
-    z-index: 5;
-  }
-  #pbi-post .pbi-tabs a {
-    padding: 10px 20px;
-    text-decoration: none;
-    color: var(--ink);
-    white-space: nowrap;
-    border-bottom: 3px solid transparent;
-    font-size: 14px;
-  }
-  #pbi-post .pbi-tabs a[aria-current="page"] {
-    background: var(--card);
-    border-bottom-color: var(--accent);
-    font-weight: 600;
-  }
-
-  @media (max-width: 960px) {
-    #pbi-post .pbi-shell { grid-template-columns: minmax(0, 1fr); }
-    #pbi-post .pbi-toc { display: none; }
-  }
-</style>

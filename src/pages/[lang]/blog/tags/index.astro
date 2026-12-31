@@ -1,20 +1,65 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import Tags from "@features/blog/components/Tags.astro";
-import Heading from "@shared/components/ui/Heading.astro";
-
-const pageTitle = "Tags";
+import JournalHeader from "@features/blog/components/JournalHeader.astro";
+import JournalFooter from "@features/blog/components/JournalFooter.astro";
+import { getCollection } from "astro:content";
 
 export async function getStaticPaths() {
   return [{ params: { lang: "es" } }, { params: { lang: "en" } }];
 }
+
+const currentLang = Astro.params.lang === "en" ? "en" : "es";
+const isEn = currentLang === "en";
+
+const posts = await getCollection("blog", ({ id }) => id.startsWith(`${currentLang}/`));
+const tagCounts = new Map<string, number>();
+for (const p of posts) {
+  for (const t of p.data.tags) {
+    tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1);
+  }
+}
+const sortedTags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1]);
+
+const pageTitle = isEn ? "Topics | Medalcode Journal" : "Temas | Medalcode Journal";
+const description = isEn
+  ? "Browse articles by topic and technical domain."
+  : "Explora los artículos del blog clasificados por tema y área técnica.";
 ---
 
-<Layout pageTitle={pageTitle}>
-  <section class="py-8">
-    <div class="flex flex-col gap-8 max-w-3xl mx-auto">
-      <Heading text="Tags" />
-      <Tags variant="vertical" />
-    </div>
-  </section>
+<Layout pageTitle={pageTitle} description={description} bare>
+  <div class="flex min-h-screen flex-col bg-journal-bg text-journal-ink font-inter transition-colors duration-200">
+    <JournalHeader lang={currentLang} activeSection="tags" />
+
+    <main class="flex-1 py-14 sm:py-20">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-journal-accent">
+          {isEn ? "TAXONOMY // TOPICS" : "TAXONOMÍA // TEMAS"}
+        </p>
+        <h1 class="mt-2 font-journal-serif text-4xl font-semibold tracking-tight text-journal-ink sm:text-5xl">
+          {isEn ? "Topics & Index" : "Índice de temas"}
+        </h1>
+        <p class="mt-3 max-w-2xl text-base text-journal-muted">
+          {description}
+        </p>
+
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+          {sortedTags.map(([tag, count]) => (
+            <a
+              href={`/${currentLang}/blog/tags/${encodeURIComponent(tag)}/`}
+              class="journal-card group flex items-center justify-between rounded-2xl p-5"
+            >
+              <span class="font-journal-serif text-xl font-semibold text-journal-ink transition-colors group-hover:text-journal-accent">
+                #{tag}
+              </span>
+              <span class="rounded-full border border-journal-border bg-journal-subtle px-2.5 py-0.5 font-mono text-xs text-journal-muted">
+                {count}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </main>
+
+    <JournalFooter lang={currentLang} />
+  </div>
 </Layout>

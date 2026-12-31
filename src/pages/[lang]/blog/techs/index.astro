@@ -1,30 +1,59 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import Languages from "@features/blog/components/Languages.astro";
-import Heading from "@shared/components/ui/Heading.astro";
-
+import JournalHeader from "@features/blog/components/JournalHeader.astro";
+import JournalFooter from "@features/blog/components/JournalFooter.astro";
 import { getCollection } from "astro:content";
-
-const pageTitle = "Technologies";
 
 export async function getStaticPaths() {
   return [{ params: { lang: "es" } }, { params: { lang: "en" } }];
 }
 
-const { lang } = Astro.params;
-const allPosts = await getCollection("blog");
-// Filter posts by language if needed, but for techs we might want to show all available techs
-// or filter techs that appear in posts of the current language.
-const langPosts = allPosts.filter((post) => post.slug.startsWith(`${lang}/`));
-const languages = [...new Set(langPosts.map((post) => post.data.languages || []).flat())];
+const currentLang = Astro.params.lang === "en" ? "en" : "es";
+const isEn = currentLang === "en";
+
+const langPosts = await getCollection("blog", ({ id }) => id.startsWith(`${currentLang}/`));
+const techCounts = new Map<string, number>();
+for (const p of langPosts) {
+  for (const tech of p.data.languages || []) {
+    techCounts.set(tech, (techCounts.get(tech) ?? 0) + 1);
+  }
+}
+const techs = Array.from(techCounts.entries()).sort((a, b) => b[1] - a[1]);
+
+const pageTitle = isEn ? "Technologies | Medalcode Journal" : "Tecnologías | Medalcode Journal";
 ---
 
-<Layout pageTitle={pageTitle}>
-  <section class="py-8">
-    <div class="flex flex-col gap-8 max-w-3xl mx-auto">
-      <Heading text="Technologies" />
-      <Languages variant="vertical" languages={languages} />
-      <!-- Fixed: Missing languages prop -->
-    </div>
-  </section>
+<Layout pageTitle={pageTitle} bare>
+  <div class="flex min-h-screen flex-col bg-journal-bg text-journal-ink font-inter transition-colors duration-200">
+    <JournalHeader lang={currentLang} activeSection="tags" />
+
+    <main class="flex-1 py-14 sm:py-20">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-journal-accent">
+          {isEn ? "STACK // TECHNOLOGIES" : "STACK // TECNOLOGÍAS"}
+        </p>
+        <h1 class="mt-2 font-journal-serif text-4xl font-semibold tracking-tight text-journal-ink sm:text-5xl">
+          {isEn ? "Technologies covered" : "Tecnologías tratadas"}
+        </h1>
+
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+          {techs.map(([tech, count]) => (
+            <a
+              href={`/${currentLang}/blog/techs/${encodeURIComponent(tech)}/`}
+              class="journal-card group flex items-center justify-between rounded-2xl p-5"
+            >
+              <span class="font-journal-serif text-xl font-semibold text-journal-ink transition-colors group-hover:text-journal-accent">
+                {tech}
+              </span>
+              <span class="rounded-full border border-journal-border bg-journal-subtle px-2.5 py-0.5 font-mono text-xs text-journal-muted">
+                {count}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </main>
+
+    <JournalFooter lang={currentLang} />
+  </div>
 </Layout>

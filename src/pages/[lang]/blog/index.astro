@@ -9,12 +9,12 @@ export async function getStaticPaths() {
 const lang = Astro.params.lang === "en" ? "en" : "es";
 const pageTitle =
   lang === "es"
-    ? "Blog de Desarrollo, Datos & Automatización | Jonatthan Medalla"
-    : "Development, Data & Automation Blog | Jonatthan Medalla";
+    ? "Medalcode Journal | Ingeniería, Seguridad & Automatización"
+    : "Medalcode Journal | Engineering, Security & Automation";
 const description =
   lang === "es"
-    ? "Artículos sobre desarrollo full stack, análisis de datos, Python, SQL, Power BI y automatización."
-    : "Articles on full stack development, data analytics, Python, SQL, Power BI, and automation.";
+    ? "Ensayos técnicos y guías prácticas sobre ingeniería de software, Python, APIs, seguridad defensiva y automatización por Jonatthan Medalla."
+    : "Technical essays and practical guides on software engineering, Python, APIs, defensive security, and automation by Jonatthan Medalla.";
 const ogimage = {
   url: "/images/blogimage.webp",
   alt: pageTitle,

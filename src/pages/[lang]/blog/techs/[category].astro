@@ -1,36 +1,26 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import JournalHeader from "@features/blog/components/JournalHeader.astro";
+import JournalFooter from "@features/blog/components/JournalFooter.astro";
 import BlogPost from "@features/blog/components/BlogPost.astro";
-import Heading from "@shared/components/ui/Heading.astro";
-
 import { getCollection, type CollectionEntry } from "astro:content";
 
 export async function getStaticPaths() {
   const allPosts = await getCollection("blog");
-
   const languages = ["es", "en"];
-  let paths: any[] = [];
+  let paths: { params: { lang: string; category: string }; props: { posts: CollectionEntry<"blog">[] } }[] = [];
 
   for (const lang of languages) {
-    // Filter posts for this language
-    const langPosts = allPosts.filter((post) => {
-      const [postLang] = post.slug.split("/");
-      return postLang === lang;
-    });
+    const langPosts = allPosts
+      .filter((post) => post.slug.split("/")[0] === lang)
+      .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-    const uniqueCategories = [
-      ...new Set(langPosts.map((post) => post.data.languages || []).flat()),
-    ];
+    const uniqueCategories = [...new Set(langPosts.flatMap((post) => post.data.languages || []))];
 
-    const langPaths = uniqueCategories.map((category) => {
-      const filteredPosts = langPosts.filter((post) =>
-        (post.data.languages || []).includes(category)
-      );
-      return {
-        params: { lang, category },
-        props: { posts: filteredPosts },
-      };
-    });
+    const langPaths = uniqueCategories.map((category) => ({
+      params: { lang, category },
+      props: { posts: langPosts.filter((post) => (post.data.languages || []).includes(category)) },
+    }));
 
     paths = paths.concat(langPaths);
   }
@@ -38,31 +28,54 @@ export async function getStaticPaths() {
   return paths;
 }
 
-const { category, lang } = Astro.params;
+const { category } = Astro.params;
+const currentLang = Astro.params.lang === "en" ? "en" : "es";
+const isEn = currentLang === "en";
 const { posts } = Astro.props as { posts: CollectionEntry<"blog">[] };
 ---
 
-<Layout pageTitle={category}>
-  <section class="py-8">
-    <div class="flex flex-col gap-8 max-w-4xl mx-auto">
-      <Heading text="Posts about" textGradient={category} />
+<Layout pageTitle={`${category} | Medalcode Journal`} bare>
+  <div class="flex min-h-screen flex-col bg-journal-bg text-journal-ink font-inter transition-colors duration-200">
+    <JournalHeader lang={currentLang} activeSection="tags" />
 
-      {
-        posts.map((post) => {
-          const [_, ...slugParts] = post.slug.split("/");
-          const cleanSlug = slugParts.join("/");
-          return (
-            <BlogPost
-              url={`/${lang}/blog/posts/${cleanSlug}`}
-              title={post.data.title}
-              date={post.data.pubDate}
-              tags={post.data.tags}
-              languages={post.data.languages}
-              image={post.data.image}
-            />
-          );
-        })
-      }
-    </div>
-  </section>
+    <main class="flex-1 py-14 sm:py-20">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <a
+          href={`/${currentLang}/blog/techs/`}
+          class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-journal-muted transition-colors hover:text-journal-accent"
+        >
+          <span>←</span>
+          <span>{isEn ? "All technologies" : "Todas las tecnologías"}</span>
+        </a>
+
+        <div class="mt-4 border-b border-journal-border pb-8">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-journal-accent">
+            {isEn ? `TECHNOLOGY // ${posts.length} ESSAYS` : `TECNOLOGÍA // ${posts.length} ARTÍCULOS`}
+          </p>
+          <h1 class="mt-2 font-journal-serif text-4xl font-semibold tracking-tight text-journal-ink sm:text-5xl">
+            {category}
+          </h1>
+        </div>
+
+        <div class="mt-10 space-y-5">
+          {posts.map((post) => {
+            const [_, ...slugParts] = post.slug.split("/");
+            const cleanSlug = slugParts.join("/");
+            return (
+              <BlogPost
+                url={`/${currentLang}/blog/posts/${cleanSlug}/`}
+                title={post.data.title}
+                date={post.data.pubDate}
+                tags={post.data.tags}
+                languages={post.data.languages}
+                image={post.data.image}
+              />
+            );
+          })}
+        </div>
+      </div>
+    </main>
+
+    <JournalFooter lang={currentLang} />
+  </div>
 </Layout>
