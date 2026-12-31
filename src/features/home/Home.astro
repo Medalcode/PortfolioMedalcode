@@ -216,11 +216,10 @@ const navLinks = [
           {t.labs.map((lab) => (
             <LabCard
               title={lab.title}
-              category={lab.category}
+              category="Blue Team Lab"
               status={lab.status}
-              tools={lab.tools}
-              objective={lab.objective}
-              mitre={lab.mitre}
+              tools={[]}
+              objective={lab.note}
             />
           ))}
         </div>
@@ -242,8 +241,11 @@ const navLinks = [
         </div>
 
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {t.skillGroups.map((group) => (
-            <SkillGroup category={group.category} items={group.items} />
+          {t.skills.map(([category, itemsStr]) => (
+            <SkillGroup
+              category={category}
+              items={itemsStr.split(",").map((s) => s.trim()).filter(Boolean)}
+            />
           ))}
         </div>
       </div>
@@ -251,15 +253,29 @@ const navLinks = [
 
     <CertificationList
       title={t.certsTitle}
-      educationTitle={t.educationTitle}
-      certsTitle={t.certsSubtitle}
-      education={t.education}
-      certifications={t.certifications}
+      educationTitle={isEn ? "Academic Background" : "Formación Académica"}
+      certsTitle={t.certsTitle}
+      education={t.education.map(([title, details]) => ({
+        title,
+        org: details,
+        year: details.match(/\d{4}(?:\s*[–a-]\s*\d{4})?/)?.[0] ?? "",
+      }))}
+      certifications={t.certs.map((cert) => ({
+        name: cert,
+        issuer: cert.includes("Microsoft")
+          ? "Microsoft"
+          : cert.includes("Google")
+          ? "Google"
+          : cert.includes("AWS")
+          ? "AWS"
+          : "Certification",
+        year: cert.match(/\((\d{4})\)/)?.[1] ?? "",
+      }))}
     />
 
     <ContactSection
       title={t.contactTitle}
-      subtitle={t.contactSubtitle}
+      subtitle={t.contactText}
       email={PROFILE_DATA.email}
       githubUrl={PROFILE_DATA.social.github.url}
       linkedinUrl={PROFILE_DATA.social.linkedin.url}
