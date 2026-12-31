@@ -6,16 +6,29 @@ interface Props {
   tools: string[];
   objective: string;
   mitre?: string;
+  index?: number;
 }
 
-const { title, category, status, tools, objective, mitre } = Astro.props;
+const { title, category, status, tools, objective, mitre, index } = Astro.props;
+
+const statusLower = status.toLowerCase();
+let statusClasses = "border-soc-border bg-soc-bg text-soc-muted";
+if (statusLower.includes("exploring")) {
+  statusClasses = "border-soc-accent/35 bg-soc-accent/10 text-soc-accent";
+} else if (statusLower.includes("planned")) {
+  statusClasses = "border-soc-warn/35 bg-soc-warn/10 text-soc-warn";
+} else if (statusLower.includes("completed") || statusLower.includes("done")) {
+  statusClasses = "border-soc-ok/35 bg-soc-ok/10 text-soc-ok";
+}
+
+const labCode = typeof index === "number" ? `LAB-${String(index + 1).padStart(2, "0")}` : category;
 ---
 
-<article class="flex h-full flex-col justify-between rounded-xl border border-soc-border bg-soc-bg2 p-5">
+<article class="soc-card flex h-full flex-col justify-between rounded-xl p-5">
   <div>
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <span class="font-mono text-xs text-soc-accent">{category}</span>
-      <span class="rounded border border-soc-warn/30 bg-soc-warn/10 px-2 py-0.5 font-mono text-[11px] text-soc-warn">
+      <span class="font-mono text-xs font-semibold text-soc-muted">{labCode}</span>
+      <span class={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] ${statusClasses}`}>
         {status}
       </span>
     </div>
@@ -24,18 +37,22 @@ const { title, category, status, tools, objective, mitre } = Astro.props;
     <p class="mt-2 text-sm leading-relaxed text-soc-muted">{objective}</p>
   </div>
 
-  <div class="mt-4 space-y-3 border-t border-soc-border/60 pt-3">
-    <div class="flex flex-wrap gap-1.5">
-      {tools.map((tool) => (
-        <span class="rounded border border-soc-border bg-soc-bg px-2 py-0.5 font-mono text-[11px] text-soc-text/80">
-          {tool}
-        </span>
-      ))}
+  {(tools.length > 0 || mitre) && (
+    <div class="mt-4 space-y-3 border-t border-soc-border/60 pt-3">
+      {tools.length > 0 && (
+        <div class="flex flex-wrap gap-1.5">
+          {tools.map((tool) => (
+            <span class="rounded border border-soc-border bg-soc-bg px-2 py-0.5 font-mono text-[11px] text-soc-text/80">
+              {tool}
+            </span>
+          ))}
+        </div>
+      )}
+      {mitre && (
+        <p class="font-mono text-[11px] text-soc-muted">
+          MITRE ATT&amp;CK: <span class="text-soc-accent">{mitre}</span>
+        </p>
+      )}
     </div>
-    {mitre && (
-      <p class="font-mono text-[11px] text-soc-muted">
-        MITRE ATT&amp;CK: <span class="text-soc-accent">{mitre}</span>
-      </p>
-    )}
-  </div>
+  )}
 </article>

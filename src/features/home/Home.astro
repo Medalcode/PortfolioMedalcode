@@ -78,13 +78,21 @@ const navLinks = [
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
       <a
         href={`/${lang}/`}
-        class="flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soc-accent"
+        class="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soc-accent"
       >
-        <span class="font-mono text-base font-bold tracking-wider text-soc-text">
-          MEDALCODE
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-soc-accent/40 bg-soc-accent/10 text-soc-accent" aria-hidden="true">
+          <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="m9.5 12 1.8 1.8 3.2-3.6" />
+          </svg>
         </span>
-        <span class="font-mono text-[10px] tracking-widest text-soc-accent">
-          SECURITY OPERATIONS / BLUE TEAM
+        <span class="flex flex-col">
+          <span class="font-mono text-base font-bold tracking-wider text-soc-text leading-tight">
+            MEDALCODE
+          </span>
+          <span class="font-mono text-[10px] tracking-widest text-soc-accent leading-tight">
+            SECURITY OPS / BLUE TEAM
+          </span>
         </span>
       </a>
 
@@ -93,7 +101,7 @@ const navLinks = [
         {navLinks.map((item) => (
           <a
             href={item.href}
-            class="text-xs font-medium text-soc-muted transition-colors hover:text-soc-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soc-accent"
+            class="soc-nav-link text-xs font-medium text-soc-muted transition-colors hover:text-soc-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soc-accent"
           >
             {item.label}
           </a>
@@ -122,7 +130,7 @@ const navLinks = [
         </a>
 
         <a
-          href="/cv.pdf"
+          href="/cv/Jonatthan-Medalla-CV.pdf"
           target="_blank"
           rel="noopener noreferrer"
           class="hidden sm:inline-flex rounded-md border border-soc-border bg-soc-surface px-3 py-1.5 text-xs font-semibold text-soc-text transition-colors hover:border-soc-accent hover:text-soc-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soc-accent"
@@ -189,14 +197,17 @@ const navLinks = [
     <section
       id="projects"
       aria-labelledby="projects-title"
-      class="border-b border-soc-border/70 bg-soc-bg2/40 py-16 sm:py-20"
+      class="scroll-mt-20 border-b border-soc-border/70 bg-soc-bg2/35 py-16 sm:py-20"
     >
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mb-4 flex items-center gap-3">
-          <span class="font-mono text-xs uppercase tracking-widest text-soc-accent">03 //</span>
+          <span class="rounded border border-soc-accent/30 bg-soc-accent/10 px-2 py-0.5 font-mono text-xs font-semibold text-soc-accent">
+            03
+          </span>
           <h2 id="projects-title" class="text-2xl font-bold tracking-tight text-soc-text sm:text-3xl">
             {t.projTitle}
           </h2>
+          <div class="hidden h-px flex-1 bg-gradient-to-r from-soc-border to-transparent sm:block" aria-hidden="true"></div>
         </div>
         <p class="mb-10 max-w-2xl text-sm text-soc-muted">{t.projNote}</p>
 
@@ -219,25 +230,29 @@ const navLinks = [
     <section
       id="labs"
       aria-labelledby="labs-title"
-      class="border-b border-soc-border/70 bg-soc-bg py-16 sm:py-20"
+      class="scroll-mt-20 border-b border-soc-border/70 bg-soc-bg py-16 sm:py-20"
     >
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mb-4 flex items-center gap-3">
-          <span class="font-mono text-xs uppercase tracking-widest text-soc-accent">04 //</span>
+          <span class="rounded border border-soc-accent/30 bg-soc-accent/10 px-2 py-0.5 font-mono text-xs font-semibold text-soc-accent">
+            04
+          </span>
           <h2 id="labs-title" class="text-2xl font-bold tracking-tight text-soc-text sm:text-3xl">
             {t.labsTitle}
           </h2>
+          <div class="hidden h-px flex-1 bg-gradient-to-r from-soc-border to-transparent sm:block" aria-hidden="true"></div>
         </div>
         <p class="mb-10 max-w-2xl text-sm text-soc-muted">{t.labsNote}</p>
 
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {t.labs.map((lab) => (
+          {t.labs.map((lab, idx) => (
             <LabCard
               title={lab.title}
               category="Blue Team Lab"
               status={lab.status}
               tools={[]}
               objective={lab.note}
+              index={idx}
             />
           ))}
         </div>
@@ -248,14 +263,17 @@ const navLinks = [
     <section
       id="skills"
       aria-labelledby="skills-title"
-      class="border-b border-soc-border/70 bg-soc-bg2/40 py-16 sm:py-20"
+      class="scroll-mt-20 border-b border-soc-border/70 bg-soc-bg2/35 py-16 sm:py-20"
     >
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mb-10 flex items-center gap-3">
-          <span class="font-mono text-xs uppercase tracking-widest text-soc-accent">05 //</span>
+          <span class="rounded border border-soc-accent/30 bg-soc-accent/10 px-2 py-0.5 font-mono text-xs font-semibold text-soc-accent">
+            05
+          </span>
           <h2 id="skills-title" class="text-2xl font-bold tracking-tight text-soc-text sm:text-3xl">
             {t.skillsTitle}
           </h2>
+          <div class="hidden h-px flex-1 bg-gradient-to-r from-soc-border to-transparent sm:block" aria-hidden="true"></div>
         </div>
 
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -327,6 +345,36 @@ const navLinks = [
       openTermBtn.addEventListener("click", () => {
         window.dispatchEvent(new CustomEvent("medalcode:open-terminal"));
       });
+    }
+
+    // Active section highlight in sticky navbar
+    const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".soc-nav-link"));
+    const sectionIds = navLinks
+      .map((a) => a.getAttribute("href")?.replace("#", ""))
+      .filter((id): id is string => Boolean(id));
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (sections.length > 0 && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navLinks.forEach((link) => {
+                if (link.getAttribute("href") === `#${id}`) {
+                  link.setAttribute("aria-current", "true");
+                } else {
+                  link.removeAttribute("aria-current");
+                }
+              });
+            }
+          });
+        },
+        { rootMargin: "-30% 0px -60% 0px", threshold: 0 }
+      );
+      sections.forEach((sec) => observer.observe(sec));
     }
   };
 

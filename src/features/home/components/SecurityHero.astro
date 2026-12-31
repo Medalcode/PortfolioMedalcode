@@ -26,7 +26,7 @@ const {
   locationLabel,
   tags,
   lang,
-  cvUrl = "/cv.pdf",
+  cvUrl = "/cv/Jonatthan-Medalla-CV.pdf",
 } = Astro.props;
 
 const isEn = lang === "en";
@@ -35,25 +35,36 @@ const isEn = lang === "en";
 <section
   id="overview"
   aria-labelledby="hero-title"
-  class="relative border-b border-soc-border/70 bg-soc-bg py-16 sm:py-24"
+  class="relative scroll-mt-20 overflow-hidden border-b border-soc-border/80 bg-soc-bg py-16 sm:py-24 lg:py-28"
 >
-  <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8">
+  <!-- Subtle tactical grid + ambient glow -->
+  <div class="soc-grid-bg pointer-events-none absolute inset-0 opacity-50" aria-hidden="true"></div>
+  <div class="soc-hero-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+  <div class="relative mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8">
     <!-- Left column: Identity & Value Proposition -->
     <div class="lg:col-span-7">
-      <div class="mb-5 flex flex-wrap items-center gap-3 font-mono text-xs">
-        <span class="inline-flex items-center gap-2 rounded-md border border-soc-ok/30 bg-soc-ok/10 px-2.5 py-1 text-soc-ok">
-          <span class="h-2 w-2 rounded-full bg-soc-ok" aria-hidden="true"></span>
+      <div class="mb-6 flex flex-wrap items-center gap-2.5 font-mono text-xs">
+        <span class="inline-flex items-center gap-2 rounded-full border border-soc-ok/40 bg-soc-ok/10 px-3 py-1 text-soc-ok">
+          <span class="h-2 w-2 rounded-full bg-soc-ok shadow-[0_0_8px_#22c55e]" aria-hidden="true"></span>
           {availableLabel}
         </span>
-        <span class="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-bg2 px-2.5 py-1 text-soc-muted">
-          <span aria-hidden="true">⌖</span>
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-soc-border bg-soc-bg2/90 px-3 py-1 text-soc-muted">
+          <svg class="h-3.5 w-3.5 text-soc-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
           {locationLabel}
         </span>
       </div>
 
+      <p class="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-soc-accent">
+        {isEn ? "// DEFENSIVE CYBERSECURITY PROFILE" : "// PERFIL DE CIBERSEGURIDAD DEFENSIVA"}
+      </p>
+
       <h1
         id="hero-title"
-        class="text-4xl font-bold tracking-tight text-soc-text sm:text-5xl lg:text-6xl"
+        class="text-4xl font-extrabold tracking-tight text-soc-text sm:text-5xl lg:text-6xl"
       >
         {headline.join(" ")}
       </h1>
@@ -62,7 +73,7 @@ const isEn = lang === "en";
         {subheadline}
       </p>
 
-      <p class="mt-5 max-w-2xl text-base leading-relaxed text-soc-text/95 sm:text-lg">
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-soc-text/95 sm:text-lg">
         {role}
       </p>
 
@@ -73,77 +84,112 @@ const isEn = lang === "en";
       <!-- Tags -->
       <ul class="mt-6 flex flex-wrap gap-2" aria-label={isEn ? "Core areas" : "Áreas principales"}>
         {tags.map((tag) => (
-          <li class="rounded border border-soc-border bg-soc-bg2 px-2.5 py-1 font-mono text-xs text-soc-accent">
-            {tag}
+          <li class="rounded-md border border-soc-accent/25 bg-soc-bg2/90 px-3 py-1 font-mono text-xs text-soc-accent">
+            #{tag}
           </li>
         ))}
       </ul>
 
       <!-- CTAs -->
-      <div class="mt-8 flex flex-wrap items-center gap-3">
+      <div class="mt-9 flex flex-wrap items-center gap-3">
         <a
           href="#projects"
-          class="inline-flex items-center justify-center rounded-lg bg-soc-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-soc-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soc-accent"
+          class="inline-flex items-center justify-center gap-2 rounded-lg bg-soc-primary px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-soc-primary/25 transition-all hover:bg-soc-deep hover:shadow-soc-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soc-accent"
         >
-          {ctaProjects}
+          <span>{ctaProjects}</span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+          </svg>
         </a>
         <a
           href={cvUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center rounded-lg border border-soc-border bg-soc-surface px-5 py-2.5 text-sm font-semibold text-soc-text transition-colors hover:border-soc-accent hover:text-soc-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soc-accent"
+          class="inline-flex items-center justify-center gap-2 rounded-lg border border-soc-border bg-soc-surface px-5 py-2.5 text-sm font-semibold text-soc-text transition-colors hover:border-soc-accent hover:text-soc-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soc-accent"
         >
-          {ctaCv}
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16" />
+          </svg>
+          <span>{ctaCv}</span>
         </a>
         <a
           href="#contact"
-          class="inline-flex items-center justify-center rounded-lg border border-soc-border bg-transparent px-5 py-2.5 text-sm font-semibold text-soc-muted transition-colors hover:border-soc-text hover:text-soc-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soc-accent"
+          class="inline-flex items-center justify-center rounded-lg border border-soc-border/80 bg-soc-bg2/60 px-5 py-2.5 text-sm font-semibold text-soc-muted transition-colors hover:border-soc-text hover:text-soc-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soc-accent"
         >
           {ctaContact}
         </a>
       </div>
     </div>
 
-    <!-- Right column: Static Terminal Profile Card -->
+    <!-- Right column: Operator Console Card -->
     <div class="lg:col-span-5">
-      <div class="overflow-hidden rounded-xl border border-soc-border bg-soc-bg2 shadow-2xl">
-        <div class="flex items-center justify-between border-b border-soc-border bg-soc-surface/80 px-4 py-2.5">
+      <div class="relative overflow-hidden rounded-xl border border-soc-border bg-soc-bg2/95 shadow-2xl shadow-black/50 backdrop-blur-sm">
+        <!-- Subtle top accent bar -->
+        <div class="h-0.5 w-full bg-gradient-to-r from-soc-primary via-soc-accent to-soc-ok/70" aria-hidden="true"></div>
+
+        <!-- Window Chrome -->
+        <div class="flex items-center justify-between border-b border-soc-border bg-soc-surface/90 px-4 py-2.5">
           <div class="flex items-center gap-1.5" aria-hidden="true">
             <span class="h-2.5 w-2.5 rounded-full bg-soc-alert/80"></span>
             <span class="h-2.5 w-2.5 rounded-full bg-soc-warn/80"></span>
             <span class="h-2.5 w-2.5 rounded-full bg-soc-ok/80"></span>
           </div>
-          <span class="font-mono text-xs text-soc-muted">medalcode — bash</span>
-          <span class="font-mono text-[11px] text-soc-accent">SOC-WS</span>
+          <span class="font-mono text-xs text-soc-muted">analyst@medalcode:~</span>
+          <span class="rounded border border-soc-accent/30 bg-soc-accent/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-soc-accent">
+            BLUE TEAM
+          </span>
         </div>
 
-        <div class="space-y-3 p-5 font-mono text-xs leading-relaxed sm:text-sm">
-          <div>
-            <span class="text-soc-ok">root@medalcode</span><span class="text-soc-muted">:~$</span>{" "}
-            <span class="text-soc-text">whoami</span>
+        <div class="space-y-4 p-5 font-mono text-xs leading-relaxed sm:text-sm">
+          <!-- Profile Header inside terminal -->
+          <div class="flex items-center gap-3.5 rounded-lg border border-soc-border/70 bg-soc-bg/80 p-3">
+            <img
+              src="/images/jonatthan-profile.webp"
+              alt="Jonatthan Medalla (Medalcode)"
+              width="52"
+              height="52"
+              loading="eager"
+              class="h-13 w-13 rounded-lg border border-soc-accent/40 object-cover"
+            />
+            <div class="min-w-0">
+              <p class="truncate text-sm font-bold text-soc-text">Jonatthan Medalla</p>
+              <p class="truncate text-xs text-soc-accent">@Medalcode</p>
+              <p class="mt-0.5 truncate text-[11px] text-soc-muted">
+                {isEn ? "Computer Engineer · Defensive Sec" : "Ing. en Informática · Seg. Defensiva"}
+              </p>
+            </div>
           </div>
-          <div class="rounded-md border border-soc-border/60 bg-soc-bg/70 p-3 text-soc-muted">
-            <p class="text-soc-text font-semibold">Jonatthan Medalla (Medalcode)</p>
-            <p class="mt-1">
+
+          <!-- Command 1 -->
+          <div>
+            <span class="text-soc-ok">analyst@medalcode</span><span class="text-soc-muted">:~$</span>{" "}
+            <span class="text-soc-text">whoami</span>
+            <p class="mt-1.5 pl-3 border-l-2 border-soc-accent/40 text-xs text-soc-muted">
               {isEn
-                ? "Computer Engineer · Blue Team & Defensive Security"
-                : "Ingeniero en Informática · Blue Team & Ciberseguridad Defensiva"}
-            </p>
-            <p class="mt-1 text-soc-accent">
-              {isEn ? "Location: Santiago, Chile" : "Ubicación: Santiago, Chile"}
+                ? "13+ years in telecom troubleshooting + software & automation engineering, transitioning toward SOC / Blue Team operations."
+                : "13+ años en diagnóstico de telecomunicaciones + ingeniería de software y automatización, orientado a operaciones SOC / Blue Team."}
             </p>
           </div>
 
+          <!-- Command 2 -->
           <div>
-            <span class="text-soc-ok">root@medalcode</span><span class="text-soc-muted">:~$</span>{" "}
-            <span class="text-soc-text">cat focus.txt</span>
+            <span class="text-soc-ok">analyst@medalcode</span><span class="text-soc-muted">:~$</span>{" "}
+            <span class="text-soc-text">cat focus.cfg</span>
+            <ul class="mt-1.5 space-y-1 pl-2 text-xs text-soc-muted">
+              <li><span class="text-soc-accent">[01]</span> Security Monitoring &amp; Log Triage</li>
+              <li><span class="text-soc-accent">[02]</span> Incident Response &amp; Evidence</li>
+              <li><span class="text-soc-accent">[03]</span> Network Security (TCP/IP, DNS, ACLs)</li>
+              <li><span class="text-soc-accent">[04]</span> Security Automation (Python, FastAPI)</li>
+            </ul>
           </div>
-          <ul class="space-y-1 pl-2 text-soc-muted">
-            <li><span class="text-soc-accent">[+]</span> Security Monitoring & Log Triage</li>
-            <li><span class="text-soc-accent">[+]</span> Incident Response & Evidence Analysis</li>
-            <li><span class="text-soc-accent">[+]</span> Network Security (TCP/IP, DNS, ACLs)</li>
-            <li><span class="text-soc-accent">[+]</span> Security Automation (Python, FastAPI)</li>
-          </ul>
+
+          <!-- Shortcut hint -->
+          <div class="flex items-center justify-between border-t border-soc-border/60 pt-3 text-[11px] text-soc-muted">
+            <span>{isEn ? "Interactive CLI ready" : "CLI interactiva disponible"}</span>
+            <kbd class="rounded border border-soc-border bg-soc-surface px-1.5 py-0.5 font-mono text-[10px] text-soc-accent">
+              Ctrl+K
+            </kbd>
+          </div>
         </div>
       </div>
     </div>

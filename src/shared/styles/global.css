@@ -294,3 +294,43 @@ a.inline-block.leading-5.pl-12 {
   navigation: auto;
 }
 
+/* Blue Team / SOC subtle tactical surface utilities */
+.soc-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(51, 65, 85, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(51, 65, 85, 0.22) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.soc-hero-glow {
+  background:
+    radial-gradient(ellipse 60% 45% at 20% 10%, rgba(37, 99, 235, 0.18), transparent 65%),
+    radial-gradient(ellipse 45% 40% at 85% 25%, rgba(56, 189, 248, 0.12), transparent 65%);
+}
+
+.soc-card {
+  border: 1px solid rgba(51, 65, 85, 0.85);
+  background-color: rgba(17, 28, 46, 0.88);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.soc-card:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 12px 32px -12px rgba(2, 6, 23, 0.8), 0 0 24px -10px rgba(56, 189, 248, 0.28);
+}
+
+.soc-nav-link[aria-current="true"] {
+  color: #38bdf8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .soc-card,
+  .reveal-on-scroll {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
