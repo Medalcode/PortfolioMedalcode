@@ -6,6 +6,7 @@
 
 @theme {
   --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+  --font-outfit: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
 
   /* Blue Team / SOC palette tokens (medalcode brand) */
