@@ -30,8 +30,26 @@ const jobs = expEntries.map(({ id, data }) => ({
     .split("\n")
     .map((line) => line.replace(/^•\s*/, "").trim())
     .filter(Boolean),
-  tags: data.skills ?? [],
+  tags: [] as string[],
 }));
+
+const educationItems = t.education.map(([title, details]) => ({
+  title,
+  org: details,
+  year: details.match(/\d{4}(?:\s*[–a-]\s*\d{4})?/)?.[0] ?? "",
+}));
+
+const certItems = t.certs.map((cert) => {
+  let issuer = "Certification";
+  if (cert.includes("Microsoft")) issuer = "Microsoft";
+  else if (cert.includes("Google")) issuer = "Google";
+  else if (cert.includes("AWS")) issuer = "AWS";
+  return {
+    name: cert,
+    issuer,
+    year: cert.match(/\((\d{4})\)/)?.[1] ?? "",
+  };
+});
 
 const navLinks = [
   { href: "#overview", label: t.nav.overview },
@@ -255,22 +273,8 @@ const navLinks = [
       title={t.certsTitle}
       educationTitle={isEn ? "Academic Background" : "Formación Académica"}
       certsTitle={t.certsTitle}
-      education={t.education.map(([title, details]) => ({
-        title,
-        org: details,
-        year: details.match(/\d{4}(?:\s*[–a-]\s*\d{4})?/)?.[0] ?? "",
-      }))}
-      certifications={t.certs.map((cert) => ({
-        name: cert,
-        issuer: cert.includes("Microsoft")
-          ? "Microsoft"
-          : cert.includes("Google")
-          ? "Google"
-          : cert.includes("AWS")
-          ? "AWS"
-          : "Certification",
-        year: cert.match(/\((\d{4})\)/)?.[1] ?? "",
-      }))}
+      education={educationItems}
+      certifications={certItems}
     />
 
     <ContactSection
