@@ -7,15 +7,22 @@ interface Props {
 const { category, items } = Astro.props;
 ---
 
-<article class="soc-card rounded-xl p-5">
-  <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-soc-accent">
-    {category}
-  </h3>
-  <ul class="mt-3.5 flex flex-wrap gap-2">
-    {items.map((item) => (
-      <li class="rounded-md border border-soc-border bg-soc-bg/90 px-2.5 py-1 font-mono text-xs text-soc-text transition-colors hover:border-soc-accent/40 hover:text-soc-accent">
-        {item}
-      </li>
-    ))}
-  </ul>
+<article class="soc-card flex flex-col justify-between rounded-2xl p-6">
+  <div>
+    <div class="flex items-center justify-between gap-2 border-b border-soc-border/60 pb-3">
+      <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-soc-accent">
+        {category}
+      </h3>
+      <span class="rounded-full border border-soc-border bg-soc-surface px-2 py-0.5 font-mono text-[10px] font-semibold text-soc-muted">
+        {items.length}
+      </span>
+    </div>
+    <ul class="mt-4 flex flex-wrap gap-2">
+      {items.map((item) => (
+        <li class="rounded-lg border border-soc-border bg-soc-surface/75 px-3 py-1 font-mono text-xs font-medium text-soc-text transition-colors hover:border-soc-accent/50 hover:text-soc-accent">
+          {item}
+        </li>
+      ))}
+    </ul>
+  </div>
 </article>

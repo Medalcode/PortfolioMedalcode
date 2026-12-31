@@ -17,60 +17,74 @@ interface Props {
   certsTitle: string;
   education: EducationItem[];
   certifications: CertItem[];
+  lang?: "es" | "en";
 }
 
-const { title, educationTitle, certsTitle, education, certifications } = Astro.props;
+const { title, educationTitle, certsTitle, education, certifications, lang = "es" } = Astro.props;
+const isEn = lang === "en";
 ---
 
 <section
   id="certifications"
   aria-labelledby="certifications-title"
-  class="scroll-mt-20 border-b border-soc-border/70 bg-soc-bg2/35 py-16 sm:py-20"
+  class="scroll-mt-20 border-b border-soc-border/70 bg-soc-surface/40 py-16 sm:py-22"
 >
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="mb-10 flex items-center gap-3">
-      <span class="rounded border border-soc-accent/30 bg-soc-accent/10 px-2 py-0.5 font-mono text-xs font-semibold text-soc-accent">
-        06
-      </span>
-      <h2 id="certifications-title" class="text-2xl font-bold tracking-tight text-soc-text sm:text-3xl">
-        {title}
-      </h2>
-      <div class="hidden h-px flex-1 bg-gradient-to-r from-soc-border to-transparent sm:block" aria-hidden="true"></div>
+    <div class="mb-10">
+      <p class="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-soc-accent">
+        {isEn ? "06 // CREDENTIALS & EDUCATION" : "06 // FORMACIÓN Y CREDENCIALES"}
+      </p>
+      <div class="flex items-center gap-4">
+        <h2 id="certifications-title" class="text-2xl font-extrabold tracking-tight text-soc-text sm:text-3xl">
+          {title}
+        </h2>
+        <div class="hidden h-px flex-1 bg-gradient-to-r from-soc-border to-transparent sm:block" aria-hidden="true"></div>
+      </div>
     </div>
 
-    <div class="grid gap-8 lg:grid-cols-2">
+    <div class="grid gap-8 lg:grid-cols-12">
       <!-- Education -->
-      <div>
-        <h3 class="mb-4 font-mono text-xs font-bold uppercase tracking-wider text-soc-accent">
-          {educationTitle}
+      <div class="lg:col-span-5">
+        <h3 class="mb-4 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-soc-accent">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 2 8l10 5 10-5-10-5Zm-7 8.5V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.5" />
+          </svg>
+          <span>{educationTitle}</span>
         </h3>
-        <div class="space-y-3">
+        <div class="space-y-3.5">
           {education.map((edu) => (
-            <div class="soc-card flex items-start justify-between gap-4 rounded-xl p-4">
+            <div class="soc-card flex items-start justify-between gap-4 rounded-2xl p-5">
               <div>
-                <p class="font-semibold text-soc-text">{edu.title}</p>
-                <p class="mt-0.5 text-sm text-soc-muted">{edu.org}</p>
+                <p class="font-bold text-soc-text">{edu.title}</p>
+                <p class="mt-1 text-sm text-soc-muted">{edu.org}</p>
               </div>
-              <span class="shrink-0 rounded border border-soc-border bg-soc-surface px-2 py-0.5 font-mono text-xs text-soc-muted">
-                {edu.year}
-              </span>
+              {edu.year && (
+                <span class="shrink-0 rounded-md border border-soc-accent/30 bg-soc-accent/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-soc-accent">
+                  {edu.year}
+                </span>
+              )}
             </div>
           ))}
         </div>
       </div>
 
       <!-- Certifications -->
-      <div>
-        <h3 class="mb-4 font-mono text-xs font-bold uppercase tracking-wider text-soc-accent">
-          {certsTitle}
+      <div class="lg:col-span-7">
+        <h3 class="mb-4 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-soc-accent">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+          </svg>
+          <span>{certsTitle}</span>
         </h3>
-        <div class="grid gap-3 sm:grid-cols-2">
+        <div class="grid gap-3.5 sm:grid-cols-2">
           {certifications.map((cert) => (
-            <div class="soc-card rounded-xl p-4">
-              <p class="text-sm font-semibold text-soc-text">{cert.name}</p>
-              <div class="mt-2 flex items-center justify-between gap-2 font-mono text-xs text-soc-muted">
-                <span>{cert.issuer}</span>
-                {cert.year && <span class="text-soc-accent">{cert.year}</span>}
+            <div class="soc-card flex flex-col justify-between rounded-2xl p-5">
+              <p class="text-sm font-bold leading-snug text-soc-text">{cert.name}</p>
+              <div class="mt-4 flex items-center justify-between gap-2 border-t border-soc-border/60 pt-3 font-mono text-xs">
+                <span class="rounded border border-soc-border bg-soc-surface px-2 py-0.5 text-soc-muted">
+                  {cert.issuer}
+                </span>
+                {cert.year && <span class="font-semibold text-soc-accent">{cert.year}</span>}
               </div>
             </div>
           ))}

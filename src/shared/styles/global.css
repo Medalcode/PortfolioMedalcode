@@ -63,6 +63,22 @@
   initial-value: 0deg;
 }
 
+/* Light theme overrides for SOC tokens (Enterprise Security / Executive Audit theme) */
+:root:not(.dark) {
+  --color-soc-bg: #f8fafc;
+  --color-soc-bg2: #ffffff;
+  --color-soc-surface: #eef2f7;
+  --color-soc-accent: #0284c7;
+  --color-soc-primary: #1d4ed8;
+  --color-soc-deep: #1e40af;
+  --color-soc-text: #0f172a;
+  --color-soc-muted: #475569;
+  --color-soc-ok: #15803d;
+  --color-soc-warn: #b45309;
+  --color-soc-alert: #dc2626;
+  --color-soc-border: #cbd5e1;
+}
+
 ::selection {
   @apply text-white bg-mint-500;
 }
@@ -297,30 +313,61 @@ a.inline-block.leading-5.pl-12 {
 /* Blue Team / SOC subtle tactical surface utilities */
 .soc-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(51, 65, 85, 0.22) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(51, 65, 85, 0.22) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 55%, transparent 100%);
+}
+
+.dark .soc-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(51, 65, 85, 0.3) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(51, 65, 85, 0.3) 1px, transparent 1px);
 }
 
 .soc-hero-glow {
   background:
-    radial-gradient(ellipse 60% 45% at 20% 10%, rgba(37, 99, 235, 0.18), transparent 65%),
-    radial-gradient(ellipse 45% 40% at 85% 25%, rgba(56, 189, 248, 0.12), transparent 65%);
+    radial-gradient(ellipse 55% 45% at 18% 12%, rgba(2, 132, 199, 0.12), transparent 68%),
+    radial-gradient(ellipse 45% 40% at 82% 22%, rgba(29, 78, 216, 0.08), transparent 68%);
+}
+
+.dark .soc-hero-glow {
+  background:
+    radial-gradient(ellipse 60% 48% at 18% 12%, rgba(37, 99, 235, 0.22), transparent 68%),
+    radial-gradient(ellipse 48% 42% at 84% 25%, rgba(56, 189, 248, 0.15), transparent 68%);
 }
 
 .soc-card {
-  border: 1px solid rgba(51, 65, 85, 0.85);
+  border: 1px solid var(--color-soc-border);
+  background-color: var(--color-soc-bg2);
+  box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .soc-card {
+  border-color: rgba(51, 65, 85, 0.85);
   background-color: rgba(17, 28, 46, 0.88);
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  box-shadow: 0 10px 28px -12px rgba(2, 6, 23, 0.75);
 }
 
 .soc-card:hover {
-  border-color: rgba(56, 189, 248, 0.55);
-  box-shadow: 0 12px 32px -12px rgba(2, 6, 23, 0.8), 0 0 24px -10px rgba(56, 189, 248, 0.28);
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--color-soc-accent) 60%, transparent);
+  box-shadow: 0 16px 32px -12px rgba(2, 132, 199, 0.16), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+}
+
+.dark .soc-card:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+  box-shadow: 0 18px 36px -12px rgba(2, 6, 23, 0.9), 0 0 28px -8px rgba(56, 189, 248, 0.28);
 }
 
 .soc-nav-link[aria-current="true"] {
-  color: #38bdf8;
+  color: var(--color-soc-accent);
+  background-color: color-mix(in srgb, var(--color-soc-accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--color-soc-accent) 30%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -328,9 +375,11 @@ a.inline-block.leading-5.pl-12 {
     scroll-behavior: auto;
   }
   .soc-card,
+  .soc-card:hover,
   .reveal-on-scroll {
     animation: none !important;
     transition: none !important;
+    transform: none !important;
   }
 }
 
