@@ -1,0 +1,78 @@
+---
+interface EducationItem {
+  title: string;
+  org: string;
+  year: string;
+}
+
+interface CertItem {
+  name: string;
+  issuer: string;
+  year?: string;
+}
+
+interface Props {
+  title: string;
+  educationTitle: string;
+  certsTitle: string;
+  education: EducationItem[];
+  certifications: CertItem[];
+}
+
+const { title, educationTitle, certsTitle, education, certifications } = Astro.props;
+---
+
+<section
+  id="certifications"
+  aria-labelledby="certifications-title"
+  class="border-b border-soc-border/70 bg-soc-bg2/40 py-16 sm:py-20"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mb-10 flex items-center gap-3">
+      <span class="font-mono text-xs uppercase tracking-widest text-soc-accent">06 //</span>
+      <h2 id="certifications-title" class="text-2xl font-bold tracking-tight text-soc-text sm:text-3xl">
+        {title}
+      </h2>
+    </div>
+
+    <div class="grid gap-8 lg:grid-cols-2">
+      <!-- Education -->
+      <div>
+        <h3 class="mb-4 font-mono text-xs font-bold uppercase tracking-wider text-soc-accent">
+          {educationTitle}
+        </h3>
+        <div class="space-y-3">
+          {education.map((edu) => (
+            <div class="flex items-start justify-between gap-4 rounded-xl border border-soc-border bg-soc-bg2 p-4">
+              <div>
+                <p class="font-semibold text-soc-text">{edu.title}</p>
+                <p class="mt-0.5 text-sm text-soc-muted">{edu.org}</p>
+              </div>
+              <span class="shrink-0 rounded border border-soc-border bg-soc-surface px-2 py-0.5 font-mono text-xs text-soc-muted">
+                {edu.year}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Certifications -->
+      <div>
+        <h3 class="mb-4 font-mono text-xs font-bold uppercase tracking-wider text-soc-accent">
+          {certsTitle}
+        </h3>
+        <div class="grid gap-3 sm:grid-cols-2">
+          {certifications.map((cert) => (
+            <div class="rounded-xl border border-soc-border bg-soc-bg2 p-4">
+              <p class="text-sm font-semibold text-soc-text">{cert.name}</p>
+              <div class="mt-2 flex items-center justify-between gap-2 font-mono text-xs text-soc-muted">
+                <span>{cert.issuer}</span>
+                {cert.year && <span class="text-soc-accent">{cert.year}</span>}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

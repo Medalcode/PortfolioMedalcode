@@ -1,6 +1,7 @@
 // src/shared/utils/profile.ts
 /**
  * Centralized Single Source of Truth for Jonatthan Medalla (Medalcode) Profile Data
+ * Positioning: Blue Team / SOC Analyst / Defensive Cybersecurity
  */
 
 export interface SocialLink {
@@ -38,12 +39,12 @@ export const PROFILE_DATA: ProfileInfo = {
   name: "Jonatthan Medalla",
   alias: "Medalcode",
   title: {
-    es: "Ingeniero en Informática | IA Aplicada, Automatización y Datos",
-    en: "Computer Engineer | Applied AI, Automation and Data",
+    es: "Ingeniero en Informática | Blue Team & Ciberseguridad Defensiva",
+    en: "Computer Engineer | Blue Team & Defensive Cybersecurity",
   },
   bio: {
-    es: "Ingeniero en Informática especializado en IA aplicada, automatización de procesos y datos / BI, con más de 13 años analizando sistemas y datos con SQL.",
-    en: "Computer engineer specialised in applied AI, process automation and data / BI, with over 13 years analysing systems and data with SQL.",
+    es: "Ingeniero en Informática enfocado en ciberseguridad defensiva, análisis de incidentes, seguridad de redes y automatización de controles de seguridad. Combinó más de 13 años de experiencia en telecomunicaciones y análisis técnico con desarrollo de software.",
+    en: "Computer Engineer focused on defensive cybersecurity, incident analysis, network security and security automation. Combines over 13 years of telecommunications and technical troubleshooting experience with software development.",
   },
   location: "Santiago de Chile",
   timezone: "America/Santiago",
@@ -72,18 +73,23 @@ export const PROFILE_DATA: ProfileInfo = {
   },
   skills: [
     "Python",
-    "JavaScript",
+    "FastAPI",
     "TypeScript",
-    "SQL",
-    "PL/SQL",
-    "Power BI",
-    "Astro",
     "React",
-    "Django",
-    "Node.js",
-    "AWS",
-    "TailwindCSS",
-    "Docker",
+    "SQL",
     "Git",
+    "REST APIs",
+    "Power BI",
+    "Power Automate",
+    "Linux",
+    "Docker",
+    "TCP/IP",
+    "DNS",
+    "Network Analysis",
+    "Security Controls",
+    "Log Analysis",
+    "Incident Response",
+    "Security Automation",
+    "Machine Learning",
   ],
 };

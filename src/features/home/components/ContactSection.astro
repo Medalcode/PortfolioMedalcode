@@ -1,0 +1,203 @@
+---
+interface Props {
+  title: string;
+  subtitle: string;
+  email: string;
+  githubUrl: string;
+  linkedinUrl: string;
+  lang: "es" | "en";
+  web3formsKey: string;
+}
+
+const { title, subtitle, email, githubUrl, linkedinUrl, lang, web3formsKey } = Astro.props;
+const isEn = lang === "en";
+
+const labels = {
+  name: isEn ? "Name" : "Nombre",
+  namePh: isEn ? "Your name" : "Tu nombre",
+  email: isEn ? "Email" : "Correo electrónico",
+  emailPh: isEn ? "you@company.com" : "tu@empresa.com",
+  message: isEn ? "Message" : "Mensaje",
+  messagePh: isEn ? "Tell me about the role, team, or project..." : "Cuéntame sobre el rol, equipo o proyecto...",
+  send: isEn ? "Send message" : "Enviar mensaje",
+  sending: isEn ? "Sending..." : "Enviando...",
+  success: isEn ? "Message sent successfully. I will reply soon." : "Mensaje enviado correctamente. Responderé pronto.",
+  error: isEn ? "Could not send message. Please try again or use direct email." : "No se pudo enviar el mensaje. Intenta nuevamente o usa el correo directo.",
+  missingKey: isEn ? "Contact form is not configured in this environment. Please use direct email." : "El formulario no está configurado en este entorno. Usa el correo directo.",
+};
+---
+
+<section
+  id="contact"
+  aria-labelledby="contact-title"
+  class="bg-soc-bg py-16 sm:py-20"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mb-10 flex items-center gap-3">
+      <span class="font-mono text-xs uppercase tracking-widest text-soc-accent">07 //</span>
+      <h2 id="contact-title" class="text-2xl font-bold tracking-tight text-soc-text sm:text-3xl">
+        {title}
+      </h2>
+    </div>
+
+    <div class="grid gap-10 lg:grid-cols-12">
+      <!-- Direct Channels -->
+      <div class="space-y-6 lg:col-span-5">
+        <p class="text-base leading-relaxed text-soc-muted">{subtitle}</p>
+
+        <div class="space-y-3 rounded-xl border border-soc-border bg-soc-bg2 p-5 font-mono text-sm">
+          <div>
+            <span class="text-xs text-soc-muted">EMAIL</span>
+            <p class="mt-1">
+              <a
+                href={`mailto:${email}`}
+                class="text-soc-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soc-accent"
+              >
+                {email}
+              </a>
+            </p>
+          </div>
+          <div class="border-t border-soc-border/60 pt-3">
+            <span class="text-xs text-soc-muted">GITHUB</span>
+            <p class="mt-1">
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-soc-text hover:text-soc-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soc-accent"
+              >
+                github.com/Medalcode ↗
+              </a>
+            </p>
+          </div>
+          <div class="border-t border-soc-border/60 pt-3">
+            <span class="text-xs text-soc-muted">LINKEDIN</span>
+            <p class="mt-1">
+              <a
+                href={linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-soc-text hover:text-soc-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soc-accent"
+              >
+                linkedin.com/in/medalcode ↗
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Web3Forms Contact Form -->
+      <div class="lg:col-span-7">
+        <form
+          id="soc-contact-form"
+          action="https://api.web3forms.com/submit"
+          method="POST"
+          data-sending={labels.sending}
+          data-success={labels.success}
+          data-error={labels.error}
+          data-missing={labels.missingKey}
+          data-has-key={web3formsKey ? "true" : "false"}
+          class="space-y-4 rounded-xl border border-soc-border bg-soc-bg2 p-6 sm:p-8"
+        >
+          <input type="hidden" name="access_key" value={web3formsKey} />
+          <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-mono text-xs font-medium text-soc-text">{labels.name}</span>
+              <input
+                type="text"
+                name="name"
+                required
+                placeholder={labels.namePh}
+                class="rounded-lg border border-soc-border bg-soc-bg px-3.5 py-2.5 text-sm text-soc-text placeholder:text-soc-muted/60 focus:border-soc-accent focus:outline-none focus:ring-1 focus:ring-soc-accent"
+              />
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-mono text-xs font-medium text-soc-text">{labels.email}</span>
+              <input
+                type="email"
+                name="email"
+                required
+                placeholder={labels.emailPh}
+                class="rounded-lg border border-soc-border bg-soc-bg px-3.5 py-2.5 text-sm text-soc-text placeholder:text-soc-muted/60 focus:border-soc-accent focus:outline-none focus:ring-1 focus:ring-soc-accent"
+              />
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-mono text-xs font-medium text-soc-text">{labels.message}</span>
+            <textarea
+              name="message"
+              rows="4"
+              required
+              placeholder={labels.messagePh}
+              class="resize-y rounded-lg border border-soc-border bg-soc-bg px-3.5 py-2.5 text-sm text-soc-text placeholder:text-soc-muted/60 focus:border-soc-accent focus:outline-none focus:ring-1 focus:ring-soc-accent"
+            ></textarea>
+          </label>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <button
+              type="submit"
+              id="soc-contact-submit"
+              class="inline-flex items-center justify-center rounded-lg bg-soc-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-soc-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-soc-accent disabled:opacity-60"
+            >
+              {labels.send}
+            </button>
+            <p id="soc-contact-status" role="status" aria-live="polite" class="font-mono text-xs text-soc-muted"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const initContactForm = () => {
+    const form = document.getElementById("soc-contact-form") as HTMLFormElement | null;
+    const statusEl = document.getElementById("soc-contact-status");
+    const submitBtn = document.getElementById("soc-contact-submit") as HTMLButtonElement | null;
+    if (!form || !statusEl || !submitBtn || form.hasAttribute("data-init")) return;
+    form.setAttribute("data-init", "true");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (form.dataset.hasKey !== "true") {
+        statusEl.textContent = form.dataset.missing || "";
+        statusEl.className = "font-mono text-xs text-soc-warn";
+        return;
+      }
+
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = form.dataset.sending || "Sending...";
+      statusEl.textContent = "";
+
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          statusEl.textContent = form.dataset.success || "";
+          statusEl.className = "font-mono text-xs text-soc-ok";
+          form.reset();
+        } else {
+          throw new Error("submit_failed");
+        }
+      } catch {
+        statusEl.textContent = form.dataset.error || "";
+        statusEl.className = "font-mono text-xs text-soc-alert";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    });
+  };
+
+  initContactForm();
+  document.addEventListener("astro:page-load", initContactForm);
+</script>

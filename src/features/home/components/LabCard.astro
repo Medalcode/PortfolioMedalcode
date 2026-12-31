@@ -1,0 +1,41 @@
+---
+interface Props {
+  title: string;
+  category: string;
+  status: string;
+  tools: string[];
+  objective: string;
+  mitre?: string;
+}
+
+const { title, category, status, tools, objective, mitre } = Astro.props;
+---
+
+<article class="flex h-full flex-col justify-between rounded-xl border border-soc-border bg-soc-bg2 p-5">
+  <div>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <span class="font-mono text-xs text-soc-accent">{category}</span>
+      <span class="rounded border border-soc-warn/30 bg-soc-warn/10 px-2 py-0.5 font-mono text-[11px] text-soc-warn">
+        {status}
+      </span>
+    </div>
+
+    <h3 class="mt-3 text-base font-bold text-soc-text">{title}</h3>
+    <p class="mt-2 text-sm leading-relaxed text-soc-muted">{objective}</p>
+  </div>
+
+  <div class="mt-4 space-y-3 border-t border-soc-border/60 pt-3">
+    <div class="flex flex-wrap gap-1.5">
+      {tools.map((tool) => (
+        <span class="rounded border border-soc-border bg-soc-bg px-2 py-0.5 font-mono text-[11px] text-soc-text/80">
+          {tool}
+        </span>
+      ))}
+    </div>
+    {mitre && (
+      <p class="font-mono text-[11px] text-soc-muted">
+        MITRE ATT&amp;CK: <span class="text-soc-accent">{mitre}</span>
+      </p>
+    )}
+  </div>
+</article>

@@ -1,0 +1,21 @@
+---
+interface Props {
+  category: string;
+  items: string[];
+}
+
+const { category, items } = Astro.props;
+---
+
+<article class="rounded-xl border border-soc-border bg-soc-bg2 p-5">
+  <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-soc-accent">
+    {category}
+  </h3>
+  <ul class="mt-3 flex flex-wrap gap-2">
+    {items.map((item) => (
+      <li class="rounded-md border border-soc-border bg-soc-bg px-2.5 py-1 font-mono text-xs text-soc-text">
+        {item}
+      </li>
+    ))}
+  </ul>
+</article>
